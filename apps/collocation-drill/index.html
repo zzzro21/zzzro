@@ -2,7 +2,7 @@
 <title>콜로케이션 1000 드릴</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans:wght@400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
 <style>
 /* Layout: one narrow study column, sticky top bar, book-green ground with the textbook's mustard exam badges as the only accent */
 :root{
@@ -14,6 +14,8 @@
   --f-ui:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --f-en:"Space Grotesk","IBM Plex Sans KR",system-ui,sans-serif;
   --f-ipa:"Noto Sans","Charis SIL","Doulos SIL","Segoe UI","Lucida Grande",sans-serif;
+  --f-read:"Literata",Georgia,"Times New Roman",serif;
+  --postit:#ffe066; --postit-ink:#2a2300; --postit-edge:#d9b200;
   --r:12px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -21,13 +23,13 @@
   --ink:#e7eee9; --ink-2:#a9b8b0; --ink-3:#7d8c85;
   --brand:#6fbf98; --brand-ink:#0d1c15; --brand-soft:#1e3a2e;
   --badge:#e7bd45; --badge-ink:#2a2000;
-  --good:#6cc995; --good-soft:#173528; --bad:#ef8a78; --bad-soft:#3d1f1a; color-scheme:dark}}
+  --good:#6cc995; --good-soft:#173528; --bad:#ef8a78; --bad-soft:#3d1f1a; --postit:#e2c143; --postit-ink:#1a1500; --postit-edge:#a88a12; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1714; --surface:#17221d; --surface-2:#1f2d27; --line:#2c3d35;
   --ink:#e7eee9; --ink-2:#a9b8b0; --ink-3:#7d8c85;
   --brand:#6fbf98; --brand-ink:#0d1c15; --brand-soft:#1e3a2e;
   --badge:#e7bd45; --badge-ink:#2a2000;
-  --good:#6cc995; --good-soft:#173528; --bad:#ef8a78; --bad-soft:#3d1f1a; color-scheme:dark}
+  --good:#6cc995; --good-soft:#173528; --bad:#ef8a78; --bad-soft:#3d1f1a; --postit:#e2c143; --postit-ink:#1a1500; --postit-edge:#a88a12; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{min-height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55;
@@ -134,8 +136,8 @@ h2{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);margin
 .item .ex{font-family:var(--f-en);font-size:14px;color:var(--ink-2)}
 .item .play{border:0;background:none;color:var(--brand);font-size:13px;padding:0}
 .box{font-size:11px;color:var(--ink-3)}
-.area{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--line)}
-.area button{border:0;background:none;padding:10px 4px 12px;font-weight:700;font-size:15px;color:var(--ink-3);border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.area{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--line)}
+.area button{border:0;background:none;padding:10px 2px 12px;font-weight:700;font-size:14px;line-height:1.3;color:var(--ink-3);border-bottom:2.5px solid transparent;margin-bottom:-1px}
 .area button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--brand)}
 .noteform{display:flex;flex-direction:column;gap:10px}
 .noteform label{font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.04em}
@@ -157,6 +159,58 @@ h2{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);margin
 .rangeseg button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink-2)}
 .rangeseg button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .rangeseg button[disabled]{opacity:.4;cursor:default}
+.col{display:flex;flex-direction:column;gap:10px}
+.house{background:var(--brand);color:var(--brand-ink);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.house .bar{background:color-mix(in srgb,var(--brand-ink) 25%,transparent)}
+.house .bar span{background:var(--badge)}
+.house-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.house-n{font-family:var(--f-en);font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.house-k{font-size:12px;opacity:.85}
+.house-rank{text-align:right;display:flex;flex-direction:column}
+.house-rank small{opacity:.85;font-size:12px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.bdg{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px dashed var(--line);color:var(--ink-3);background:var(--surface)}
+.bdg.on{background:var(--badge);color:var(--badge-ink);border:1px solid var(--badge)}
+.howto{gap:10px}
+.howto summary{cursor:pointer;font-weight:700}
+.flash .play{border:0;background:none;color:var(--brand);font-size:13px;padding:2px 0}
+.howto ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink-2)}
+.secrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:12px 0}
+.secrow:first-child{border-top:0}
+.secrow .id{font-family:var(--f-en);font-weight:700;color:var(--ink-3);font-size:13px;width:36px;flex:none}
+.secrow .tt{flex:1;min-width:0;display:flex;flex-direction:column}
+.secrow .tt strong{font-size:15px}
+.secrow .tt small{font-family:var(--f-en);color:var(--ink-3);font-size:12px}
+.pips{display:flex;gap:3px;flex:none}
+.pips span{font-family:var(--f-en);font-size:10px;font-weight:700;padding:2px 5px;border-radius:4px;border:1px solid var(--line);color:var(--ink-3)}
+.pips span.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.hook{font-size:14px;color:var(--ink-2);background:var(--surface-2);border-radius:10px;padding:10px 12px;margin:0}
+.readcard{gap:18px}
+.para{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start}
+.pplay{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:26px;height:26px;font-size:10px;color:var(--brand);margin-top:5px;padding:0}
+.rtext{font-family:var(--f-read);font-size:18px;line-height:1.85;margin:0}
+.w{cursor:pointer;border-radius:3px;padding:1px 0}
+@media (hover:hover){.w:hover{background:var(--surface-2)}}
+.w.on{background:var(--postit);color:var(--postit-ink);box-shadow:0 2px 0 var(--postit-edge)}
+.readbar{position:sticky;bottom:0;z-index:4;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.postit-count{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.postit-count i{width:16px;height:16px;background:var(--postit);border-radius:2px;box-shadow:0 2px 0 var(--postit-edge);transform:rotate(-4deg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip-w{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;font-family:var(--f-read);font-size:15px}
+.chip-w.on{background:var(--postit);color:var(--postit-ink);border-color:var(--postit-edge)}
+.dialect summary{cursor:pointer;font-weight:700}
+.dl{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.dl div{display:flex;flex-direction:column;border-left:3px solid var(--badge);padding-left:10px}
+.dl .o{font-family:var(--f-read);font-style:italic}
+.dl .p{font-size:13px;color:var(--ink-2);font-family:var(--f-en)}
+.ctx{font-family:var(--f-read);font-size:17px;line-height:1.65;color:var(--ink-2)}
+.ctx mark{background:var(--postit);color:var(--postit-ink);border-radius:3px;padding:0 2px}
+.meaning{font-size:22px;font-weight:700}
+.levelup{border-color:var(--badge);box-shadow:inset 0 0 0 1px var(--badge)}
+.flash{text-align:center;align-items:stretch}
+.flash .wd{font-family:var(--f-read);font-size:34px;font-weight:600}
+.note .acts .del{border:0;background:none;padding:2px 0;font-size:13px;color:var(--ink-3)}
+.note .acts .del.arm{color:var(--bad);font-weight:700}
 .loading{padding:60px 0;text-align:center;color:var(--ink-3)}
 @media (max-width:420px){.levels{grid-template-columns:1fr}.lv{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.phrase{font-size:23px}.sent{font-size:18px}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{transform:translateY(4px);opacity:.6}to{transform:none;opacity:1}}}
@@ -334,9 +388,14 @@ function fmtDate(s) {
   return `${m}월 ${d}일 (${w})${rel}`;
 }
 function sortNotes(list) { return list.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.created || 0) - (a.created || 0)); }
+let notesReadyResolve;
+const notesReady = new Promise(r => { notesReadyResolve = r; });
 function useLocalNotes() {
   notesState.backend = "local";
+  notesReadyResolve();
   NOTES = sortNotes((store.notes || []).slice());
+  WORDS = (store.words || []).slice();
+  RPROG = store.rprog || { sections: {} };
   NOTES_CHANGED();
 }
 function initNotes() {
@@ -346,10 +405,15 @@ function initNotes() {
     if (!db || !uid) return useLocalNotes();
     notesState.backend = "db";
     notesState.col = db.collection("data/users/" + uid);
+    notesReadyResolve();
     const timer = setTimeout(() => { notesState.slow = true; NOTES_CHANGED(); }, 10000);
     notesState.col.onSnapshot(snap => {
       if (!snap.metadata || !snap.metadata.fromCache) { clearTimeout(timer); notesState.slow = false; }
-      NOTES = sortNotes(snap.docs.map(d => Object.assign({ id: d.id }, d.data())).filter(n => n.kind === "note" && typeof n.en === "string"));
+      const docs = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+      NOTES = sortNotes(docs.filter(n => n.kind === "note" && typeof n.en === "string"));
+      WORDS = docs.filter(w => w.kind === "word" && typeof w.w === "string");
+      const rp = docs.find(d => d.id === "reading_progress");
+      RPROG = rp && rp.sections ? { sections: rp.sections } : { sections: {} };
       NOTES_CHANGED();
     }, err => {
       clearTimeout(timer); notesState.slow = false;
@@ -358,6 +422,450 @@ function initNotes() {
     });
   }).catch(useLocalNotes);
 }
+// ---------- Harry Potter graded reading ----------
+let READ = null, READ_LOADING = null;
+let WORDS = [];
+let RPROG = { sections: {} };
+let RD = null, FC = null;
+const LV = { b1: { name: "B1", pts: 10, ko: "쉬운 버전" }, b2: { name: "B2", pts: 20, ko: "원문에 한 걸음 더" }, orig: { name: "원문", pts: 30, ko: "책으로 읽기" } };
+const LV_ORDER = ["b1", "b2", "orig"];
+function loadReading() {
+  if (READ) return Promise.resolve(READ);
+  if (!READ_LOADING) READ_LOADING = fetch("reading.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    d.byId = {}; d.gloss = new Map();
+    d.sections.forEach(s => { d.byId[s.id] = s; s.vocab.forEach(([w, ko, en]) => { const k = w.toLowerCase(); if (!d.gloss.has(k)) d.gloss.set(k, { ko, en }); }); });
+    READ = d; return d;
+  }).catch(e => { READ_LOADING = null; throw e; });
+  return READ_LOADING;
+}
+const keyW = w => w.toLowerCase().replace(/’/g, "'").replace(/'s$/, "").replace(/^'+|'+$/g, "");
+function lemmaKeys(k) {
+  const out = [k];
+  if (k.endsWith("ies")) out.push(k.slice(0, -3) + "y");
+  if (k.endsWith("es")) out.push(k.slice(0, -2));
+  if (k.endsWith("s")) out.push(k.slice(0, -1));
+  if (k.endsWith("ed")) out.push(k.slice(0, -2), k.slice(0, -1));
+  if (k.endsWith("ing")) out.push(k.slice(0, -3), k.slice(0, -3) + "e");
+  if (k.endsWith("ly")) out.push(k.slice(0, -2));
+  return out;
+}
+function glossFor(k) { if (!READ) return null; for (const x of lemmaKeys(k)) if (READ.gloss.has(x)) return READ.gloss.get(x); return null; }
+let sampleCap;
+async function askClaude(word, ctx) {
+  if (sampleCap === undefined) sampleCap = window.claude && window.claude.use ? await window.claude.use("sample") : null;
+  if (!sampleCap) return null;
+  try {
+    const v = await sampleCap.json(`A Korean middle-school student is reading a simplified Harry Potter story in English and marked a word they did not know. Explain the word as it is used in this sentence.\nWord: ${word}\nSentence: ${ctx}\nReply with JSON only, no other text: {"ko": "문맥에 맞는 짧은 한국어 뜻 (20자 이내)", "en": "a very simple English definition (max 12 words)"}`, { modelTier: "quick" });
+    if (v && typeof v.ko === "string") return { ko: v.ko, en: String(v.en || "") };
+  } catch (e) { if (e && e.code === "not_granted") sampleCap = null; }
+  return null;
+}
+
+// progress
+const secProg = id => (RPROG.sections || {})[id] || {};
+const doneLv = (id, l) => !!(secProg(id)[l] && secProg(id)[l].done);
+const bestLv = id => LV_ORDER.slice().reverse().find(l => doneLv(id, l)) || null;
+function readPoints() {
+  let p = 0;
+  Object.values(RPROG.sections || {}).forEach(sp => LV_ORDER.forEach(l => { if (sp[l] && sp[l].done) p += LV[l].pts + (sp[l].quiz || 0) * 5; }));
+  WORDS.forEach(w => { if (w.judged === "ok") p += 2; else if (w.judged === "close") p += 1; });
+  return p;
+}
+const RANKS = [[0, "호그와트 신입생"], [80, "그리핀도르 1학년"], [200, "퀴디치 예비 선수"], [400, "그리핀도르 반장"], [700, "수석 학생"], [1000, "마법사의 돌 수호자"]];
+function rankOf(p) { let i = 0; RANKS.forEach((r, j) => { if (p >= r[0]) i = j; }); return { cur: RANKS[i], next: RANKS[i + 1] || null }; }
+function badgeList() {
+  const S = READ ? READ.sections : [];
+  const any = l => S.some(s => doneLv(s.id, l));
+  const chAll = ch => S.filter(s => s.ch === ch).every(s => doneLv(s.id, "b2") || doneLv(s.id, "orig"));
+  const clean = Object.values(RPROG.sections || {}).some(sp => ["b2", "orig"].some(l => sp[l] && sp[l].done && sp[l].marks === 0));
+  return [
+    ["첫 장면 완료", "아무 장면이나 끝까지 읽기", S.some(s => bestLv(s.id))],
+    ["레벨 업!", "B2로 한 장면 읽기", any("b2")],
+    ["원문 도전자", "책으로 원문 한 장면 읽기", any("orig")],
+    ["드래곤 구출 작전", "14장 전체를 B2 이상으로", !!S.length && chAll(14)],
+    ["금지된 숲 생존자", "15장 전체를 B2 이상으로", !!S.length && chAll(15)],
+    ["단어 탐정", "뜻 추측 10번 성공", WORDS.filter(w => w.judged === "ok").length >= 10],
+    ["포스트잇 0장", "B2 이상을 모르는 단어 없이 읽기", clean],
+  ];
+}
+function comfortLevel() {
+  const good = Object.values(RPROG.sections || {}).filter(sp => sp.b2 && sp.b2.done && (sp.b2.marks || 0) <= 4 && (sp.b2.quiz || 0) >= 2).length;
+  return good >= 2 ? "b2" : "b1";
+}
+function levelFor(id) { const b = bestLv(id); if (!b) return comfortLevel(); return LV_ORDER[Math.min(2, LV_ORDER.indexOf(b) + 1)]; }
+function recommend() {
+  const S = READ.sections;
+  const up = S.find(s => doneLv(s.id, "b1") && !doneLv(s.id, "b2") && !doneLv(s.id, "orig"));
+  if (up) return { s: up, l: "b2", why: "B1으로 읽은 장면이에요. 줄거리를 이미 아니까 B2도 술술 읽혀요." };
+  const fresh = S.find(s => !bestLv(s.id));
+  if (fresh) { const l = comfortLevel(); return { s: fresh, l, why: l === "b2" ? "요즘 B2를 잘 읽고 있어요. 새 장면도 B2로 시작해 봐요!" : "다음 장면이에요. 먼저 B1으로 줄거리를 잡아요." }; }
+  const o = S.find(s => !doneLv(s.id, "orig"));
+  if (o) return { s: o, l: "orig", why: "모든 장면을 읽었어요! 이제 책을 펴고 원문에 도전해요." };
+  return null;
+}
+async function saveProgress() {
+  await notesReady;
+  if (notesState.backend === "db") await notesState.col.doc("reading_progress").set({ kind: "rprogress", sections: RPROG.sections });
+  else { store.rprog = RPROG; save(); }
+}
+const wordId = k => "w_" + k.replace(/[^a-z0-9]+/g, "_").slice(0, 60);
+async function saveWord(w) {
+  await notesReady;
+  const i = WORDS.findIndex(x => x.id === w.id);
+  if (i >= 0) WORDS[i] = w; else WORDS.push(w);
+  if (notesState.backend === "db") { const { id, ...body } = w; await notesState.col.doc(id).set(body); }
+  else { store.words = WORDS.slice(); save(); }
+}
+async function deleteWord(id) {
+  await notesReady;
+  WORDS = WORDS.filter(w => w.id !== id);
+  if (notesState.backend === "db") await notesState.col.doc(id).delete();
+  else { store.words = WORDS.slice(); save(); }
+}
+
+// ----- home -----
+function renderReadHome() {
+  view = "home"; keyHandler = null;
+  const frag = [areaTabs()];
+  if (!READ) {
+    frag.push(h("div", { class: "loading", text: "해리포터 리딩을 불러오는 중…" }));
+    app.replaceChildren(h("div", { class: "wrap" }, frag));
+    loadReading().then(() => { if (view === "home" && prefs.area === "read") renderReadHome(); })
+      .catch(() => { if (prefs.area === "read") app.replaceChildren(h("div", { class: "wrap" }, areaTabs(), h("div", { class: "loading", text: "읽기 자료(reading.json)를 불러오지 못했어요. 새로고침해 보세요." }))); });
+    return;
+  }
+  const pts = readPoints(), { cur, next } = rankOf(pts);
+  const pct = next ? Math.round((pts - cur[0]) / (next[0] - cur[0]) * 100) : 100;
+  frag.push(h("section", { class: "house" },
+    h("div", { class: "house-top" },
+      h("div", null, h("div", { class: "house-k", text: "내 기숙사 점수" }), h("div", { class: "house-n", text: pts })),
+      h("div", { class: "house-rank" }, h("strong", { text: cur[1] }), h("small", { text: next ? `${next[1]}까지 ${next[0] - pts}점` : "최고 등급이에요!" }))),
+    h("div", { class: "bar" }, h("span", { style: `width:${pct}%` })),
+    h("div", { class: "house-k", text: "B1 +10 · B2 +20 · 원문 +30 · 퀴즈 정답 +5 · 뜻 추측 성공 +2" })));
+
+  const rec = recommend();
+  if (rec) frag.push(h("button", { class: "review", onclick: () => openReader(rec.s.id, rec.l) },
+    h("div", { class: "t" }, h("strong", { text: `${rec.s.id} ${rec.s.ko} · ${LV[rec.l].name}로 읽기` }), h("small", { text: rec.why })),
+    h("span", { class: "go", text: "→" })));
+
+  const due = WORDS.filter(w => (w.due || 0) <= Date.now() && (w.b || 0) < 6).length;
+  frag.push(h("div", { class: "row" },
+    h("button", { class: "btn grow", disabled: WORDS.length ? null : true, onclick: () => startCards(due === 0) }, `플래시카드 ${due ? `복습 ${due}장` : `전체 ${WORDS.length}장`}`),
+    h("button", { class: "btn grow", disabled: WORDS.length ? null : true, onclick: renderWordList }, `내 단어장 ${WORDS.length}`)));
+
+  frag.push(h("section", null, h("h2", { text: "배지" }),
+    h("div", { class: "badges" }, badgeList().map(([n, d, on]) => h("span", { class: "bdg" + (on ? " on" : ""), title: d }, n)))));
+
+  frag.push(h("details", { class: "card howto" },
+    h("summary", { text: "이렇게 읽어요" }),
+    h("ol", null,
+      h("li", { text: "B1으로 줄거리를 먼저 잡아요. 모르는 단어는 눌러서 노란 포스트잇만 붙이고, 뜻은 찾지 말고 계속 읽어요." }),
+      h("li", { text: "다 읽으면 포스트잇 붙인 단어의 뜻을 문장을 보고 추측한 뒤 정답을 확인해요. 모두 플래시카드로 모여요." }),
+      h("li", { text: "같은 장면을 B2로, 그다음 책(원문)으로 다시 읽어요. 내용을 이미 알아서 어려운 버전도 읽혀요." }),
+      h("li", { text: "B2와 원문에는 해그리드 말투 해독기가 있어요. yeh = you, ter = to 같은 영국 사투리를 풀어 줘요." }))));
+
+  READ.chapters.forEach(ch => {
+    const list = READ.sections.filter(s => s.ch === ch.n);
+    frag.push(h("section", null,
+      h("h2", { text: `Chapter ${ch.n} · ${ch.ko}` }),
+      h("div", { class: "card", style: "padding:4px 16px;gap:0" }, list.map(s => h("button", { class: "secrow", onclick: () => openReader(s.id, levelFor(s.id)) },
+        h("span", { class: "id", text: s.id }),
+        h("span", { class: "tt" }, h("strong", { text: s.ko }), h("small", { text: `${s.title} · p.${s.pages}` })),
+        h("span", { class: "pips" }, LV_ORDER.map(l => h("span", { class: doneLv(s.id, l) ? "on" : "", text: LV[l].name }))))))));
+  });
+  app.replaceChildren(h("div", { class: "wrap" }, frag));
+}
+
+// ----- reader -----
+function openReader(id, lvl) { RD = { id, lvl, marks: new Map() }; renderReader(); window.scrollTo(0, 0); }
+function postitCount() { return h("span", { class: "postit-count" }, h("i"), h("span", { id: "pcount", text: `포스트잇 ${RD.marks.size}장` })); }
+function toggleMark(key, w, ctx) {
+  if (RD.marks.has(key)) RD.marks.delete(key); else RD.marks.set(key, { w: w.replace(/['’]s$/, ""), ctx });
+  const on = RD.marks.has(key);
+  app.querySelectorAll(`[data-k="${CSS.escape(key)}"]`).forEach(el => el.classList.toggle("on", on));
+  const c = $("#pcount"); if (c) c.textContent = `포스트잇 ${RD.marks.size}장`;
+}
+function renderPara(text) {
+  const p = h("p", { class: "rtext" });
+  const sentences = text.match(/[^.!?…]+(?:[.!?…]+['’"]*|$)\s*/g) || [text];
+  sentences.forEach(sent => {
+    const re = /[A-Za-z][A-Za-z'’-]*[A-Za-z]|[A-Za-z]/g; let last = 0, m;
+    while ((m = re.exec(sent))) {
+      if (m.index > last) p.append(sent.slice(last, m.index));
+      const w = m[0], key = keyW(w);
+      const ctx = sent.trim();
+      p.append(h("span", { class: "w" + (RD.marks.has(key) ? " on" : ""), "data-k": key, onclick: () => toggleMark(key, w, ctx) }, w));
+      last = m.index + w.length;
+    }
+    if (last < sent.length) p.append(sent.slice(last));
+  });
+  return p;
+}
+function dialectBox(s) {
+  if (!s.dialect || !s.dialect.length) return null;
+  return h("details", { class: "card dialect" },
+    h("summary", { text: "해그리드 말투 해독기" }),
+    h("p", { class: "hint", style: "margin:8px 0 0", text: "해그리드는 영국 시골 사투리로 말해요. 소리 나는 대로 적혀 있어서 낯설어요." }),
+    h("div", { class: "dl" }, s.dialect.map(([o, pl]) => h("div", null, h("span", { class: "o", text: o }), h("span", { class: "p", text: "→ " + pl })))));
+}
+function origCard(s) {
+  const wIn = h("input", { class: "field", id: "ownWord", placeholder: "모르는 단어", autocomplete: "off", autocapitalize: "off" });
+  const cIn = h("input", { class: "field", id: "ownCtx", placeholder: "그 단어가 나온 문장 (선택)", autocomplete: "off" });
+  const addOwn = () => {
+    const w = wIn.value.trim(); if (!/[A-Za-z]/.test(w)) { wIn.focus(); return; }
+    const key = keyW(w);
+    if (!RD.marks.has(key)) RD.marks.set(key, { w, ctx: cIn.value.trim() || `(책 p.${s.pages})` });
+    wIn.value = ""; cIn.value = ""; renderReader();
+  };
+  return h("section", { class: "card" },
+    h("h2", { style: "margin:0", text: "책으로 원문 읽기" }),
+    h("p", { style: "margin:0", text: `책 p.${s.pages} (${s.pdf})를 펴고 읽어요. 모르는 단어는 아래 목록에서 누르거나 직접 적어 포스트잇을 붙여요.` }),
+    s.missing ? h("p", { class: "hint", style: "margin:0", text: s.missing }) : null,
+    h("div", { class: "hint", text: "이 장면에 나오는 어려운 원문 단어" }),
+    h("div", { class: "chips" }, s.vocab.map(([w, , , ctx]) => {
+      const key = keyW(w);
+      return h("button", { class: "chip-w" + (RD.marks.has(key) ? " on" : ""), "data-k": key, onclick: () => toggleMark(key, w, ctx) }, w);
+    })),
+    h("div", { class: "hint", text: "목록에 없는 단어 추가" }),
+    wIn, cIn,
+    h("button", { class: "btn", onclick: addOwn }, "포스트잇 붙이기"),
+    RD.marks.size ? h("div", { class: "chips" }, [...RD.marks.entries()].filter(([k]) => !s.vocab.some(([w]) => keyW(w) === k)).map(([k, m]) => h("span", { class: "chip-w on", text: m.w }))) : null);
+}
+function renderReader() {
+  view = "reader"; keyHandler = null; stopSpeaking(); $("#homeBtn").hidden = false;
+  const s = READ.byId[RD.id];
+  const lvSeg = h("div", { class: "seg", role: "group", "aria-label": "난이도" },
+    LV_ORDER.map(l => h("button", { "aria-pressed": String(RD.lvl === l), onclick: () => { RD.lvl = l; renderReader(); } }, LV[l].name, doneLv(s.id, l) ? " ✓" : "")));
+  const body = [];
+  if (RD.lvl === "orig") body.push(origCard(s));
+  else body.push(h("section", { class: "card readcard" },
+    s[RD.lvl].map(p => h("div", { class: "para" },
+      canSpeak() ? h("button", { class: "pplay", "aria-label": "이 문단 듣기", onclick: () => speak(p) }, "▶") : h("span"),
+      renderPara(p)))));
+  if (RD.lvl !== "b1") body.push(dialectBox(s));
+  app.replaceChildren(h("div", { class: "wrap" },
+    h("div", { class: "meta" }, h("strong", { text: `Chapter ${s.ch} · ${s.id}` }), h("span", { text: `p.${s.pages}` })),
+    h("div", null, h("div", { class: "phrase", style: "font-size:22px", text: s.ko }), h("div", { class: "hint", text: s.title })),
+    lvSeg,
+    h("p", { class: "hook", text: s.hook }),
+    RD.lvl !== "orig" ? h("p", { class: "hint", style: "margin:0", text: "모르는 단어를 누르면 노란 포스트잇이 붙어요. 뜻은 다 읽은 뒤에 추측해 봐요." }) : null,
+    body,
+    h("div", { class: "readbar" }, postitCount(), h("span", { style: "flex:1" }), h("button", { class: "btn primary", onclick: startGuess }, "다 읽었어요 →"))));
+}
+
+// ----- guess -----
+function ctxView(ctx, w) {
+  const el = h("div", { class: "ctx" });
+  const i = ctx.toLowerCase().indexOf(w.toLowerCase());
+  if (i < 0) { el.textContent = ctx; return el; }
+  el.append(ctx.slice(0, i), h("mark", { text: ctx.slice(i, i + w.length) }), ctx.slice(i + w.length));
+  return el;
+}
+function startGuess() {
+  RD.queue = [...RD.marks.entries()].map(([k, m]) => Object.assign({ k }, m));
+  RD.gpts = 0; RD.total = RD.queue.length; RD.answers = null;
+  if (!RD.queue.length) return renderQuiz();
+  renderGuess();
+}
+function renderGuess() {
+  view = "reader"; stopSpeaking();
+  const it = RD.queue[0];
+  if (!it) return renderQuiz();
+  const idx = RD.total - RD.queue.length + 1;
+  const input = h("input", { class: "field ko-field", id: "guess", autocomplete: "off", placeholder: "예: 길들이다, 숨막히게 더운…" });
+  const area = h("div", { class: "col" });
+  const card = h("section", { class: "card" },
+    h("div", { class: "meta" }, h("strong", { text: "뜻 추측하기" }), h("span", { text: `${idx} / ${RD.total}` })),
+    h("div", { class: "phrase", text: it.w }),
+    ctxView(it.ctx, it.w),
+    area);
+  const go = guess => { input.disabled = true; reveal(it, guess.trim(), area); };
+  area.append(
+    h("p", { class: "hint", style: "margin:0", text: "문장을 다시 읽고 어떤 뜻일지 한국어로 적어 보세요. 틀려도 괜찮아요!" }),
+    input,
+    h("div", { class: "row" },
+      h("button", { class: "btn", onclick: () => go("") }, "전혀 모르겠어요"),
+      h("button", { class: "btn primary grow", onclick: () => { if (!input.value.trim()) { input.focus(); return; } go(input.value); } }, "추측 완료")));
+  keyHandler = e => { if (e.key === "Enter" && !input.disabled && input.value.trim()) go(input.value); };
+  app.replaceChildren(h("div", { class: "wrap" }, card));
+  if (matchMedia("(hover:hover)").matches) input.focus({ preventScroll: true });
+}
+async function reveal(it, guess, area) {
+  keyHandler = null;
+  area.replaceChildren(h("p", { class: "hint", text: "뜻을 찾는 중…" }));
+  let m = glossFor(it.k);
+  if (!m) m = await askClaude(it.w, it.ctx);
+  const finish = (mean, judged) => {
+    const prev = WORDS.find(x => x.id === wordId(it.k));
+    const now = Date.now();
+    const b = judged === "ok" ? 2 : 1;
+    const w = Object.assign({}, prev || {}, { id: wordId(it.k), kind: "word", w: it.w, ctx: it.ctx, sec: RD.id, lvl: RD.lvl, guess, ko: mean.ko, en: mean.en || "", judged, b, due: now + INTERVALS[b], created: (prev && prev.created) || now, updated: now });
+    if (judged === "ok") RD.gpts += 2; else if (judged === "close") RD.gpts += 1;
+    saveWord(w).catch(() => {});
+    RD.queue.shift(); renderGuess();
+  };
+  if (!m) {
+    const mIn = h("input", { class: "field ko-field", id: "manualMean", placeholder: "사전에서 찾은 뜻을 적어 두세요" });
+    area.replaceChildren(
+      guess ? h("p", { style: "margin:0", text: `내 추측: ${guess}` }) : null,
+      h("p", { class: "hint", style: "margin:0", text: "이 단어는 준비된 뜻이 없어요. 사전이나 부모님께 물어보고 적어 두면 플래시카드에 들어가요." }),
+      mIn,
+      h("div", { class: "row" },
+        h("button", { class: "btn", onclick: () => finish({ ko: mIn.value.trim() || "(뜻을 적지 않음)", en: "" }, "no") }, "틀렸어요"),
+        h("button", { class: "btn", onclick: () => finish({ ko: mIn.value.trim() || "(뜻을 적지 않음)", en: "" }, "close") }, "비슷해요"),
+        h("button", { class: "btn primary", onclick: () => finish({ ko: mIn.value.trim() || "(뜻을 적지 않음)", en: "" }, "ok") }, "맞췄어요")));
+    return;
+  }
+  area.replaceChildren(
+    h("div", { class: "feedback ok", style: "background:var(--surface-2);color:var(--ink)" },
+      h("div", { class: "meaning", text: m.ko }), m.en ? h("div", { class: "heard", text: m.en }) : null),
+    h("p", { style: "margin:0", text: guess ? `내 추측: ${guess}` : "추측하지 않았어요." }),
+    guess ? h("div", { class: "self" },
+      h("button", { class: "btn", onclick: () => finish(m, "no") }, "틀렸어요", h("small", { text: "+0" })),
+      h("button", { class: "btn", onclick: () => finish(m, "close") }, "비슷해요", h("small", { text: "+1" })),
+      h("button", { class: "btn primary", onclick: () => finish(m, "ok") }, "맞췄어요", h("small", { style: "color:inherit;opacity:.8", text: "+2" })))
+      : h("button", { class: "btn primary", onclick: () => finish(m, "no") }, "다음 →"));
+}
+
+// ----- quiz & result -----
+function renderQuiz() {
+  view = "reader"; keyHandler = null;
+  const s = READ.byId[RD.id];
+  RD.answers = RD.answers || s.quiz.map(() => null);
+  const box = h("section", { class: "card" }, h("div", { class: "meta" }, h("strong", { text: "이해했는지 확인" }), h("span", { text: `${s.quiz.length}문제 · 정답마다 +5` })));
+  const doneBtn = h("button", { class: "btn primary", disabled: RD.answers.every(a => a !== null) ? null : true, onclick: finishReading }, "결과 보기 →");
+  s.quiz.forEach((qq, qi) => {
+    const fb = h("div");
+    const opts = h("div", { class: "choices" });
+    qq.o.forEach((o, oi) => {
+      const b = h("button", { class: "choice", onclick: () => {
+        if (RD.answers[qi] !== null) return;
+        RD.answers[qi] = oi;
+        opts.querySelectorAll("button").forEach((x, xi) => { x.disabled = true; if (xi === qq.a) x.classList.add("ok"); });
+        if (oi !== qq.a) b.classList.add("no");
+        fb.replaceChildren(h("div", { class: "feedback " + (oi === qq.a ? "ok" : "no") }, h("strong", { text: oi === qq.a ? "정답!" : "아쉬워요" }), h("span", { text: qq.why })));
+        if (RD.answers.every(a => a !== null)) doneBtn.disabled = false;
+      } }, h("kbd", { text: "ABC"[oi] }), o);
+      if (RD.answers[qi] !== null) { b.disabled = true; if (oi === qq.a) b.classList.add("ok"); else if (oi === RD.answers[qi]) b.classList.add("no"); }
+      opts.append(b);
+    });
+    box.append(h("div", { style: "display:flex;flex-direction:column;gap:8px" }, h("div", { class: "ko", style: "font-family:var(--f-en)", text: `${qi + 1}. ${qq.q}` }), opts, fb));
+  });
+  box.append(doneBtn);
+  app.replaceChildren(h("div", { class: "wrap" }, box));
+}
+function finishReading() {
+  const s = READ.byId[RD.id];
+  const correct = RD.answers.filter((a, i) => a === s.quiz[i].a).length;
+  const before = new Set(badgeList().filter(b => b[2]).map(b => b[0]));
+  const sp = Object.assign({}, secProg(s.id));
+  const prev = sp[RD.lvl] || {};
+  const earned = (prev.done ? 0 : LV[RD.lvl].pts) + Math.max(0, correct - (prev.quiz || 0)) * 5 + (RD.gpts || 0);
+  sp[RD.lvl] = { done: true, quiz: Math.max(prev.quiz || 0, correct), marks: prev.done ? Math.min(prev.marks ?? 99, RD.total) : RD.total, at: Date.now() };
+  RPROG.sections = Object.assign({}, RPROG.sections, { [s.id]: sp });
+  saveProgress().catch(() => {});
+  const fresh = badgeList().filter(b => b[2] && !before.has(b[0]));
+  renderReadResult(s, earned, correct, fresh);
+}
+function renderReadResult(s, earned, correct, fresh) {
+  view = "reader";
+  const pts = readPoints(), { cur } = rankOf(pts);
+  const idx = READ.sections.findIndex(x => x.id === s.id);
+  const nextSec = READ.sections[idx + 1];
+  const lvl = RD.lvl;
+  let nudge;
+  if (lvl === "b1") nudge = h("section", { class: "card levelup" },
+    h("strong", { text: "같은 장면을 B2로 읽어 볼까요? +20점" }),
+    h("p", { style: "margin:0", text: "줄거리를 이미 알아서 생각보다 훨씬 쉽게 읽혀요. 원문에 나오는 단어도 더 많이 만나요." }),
+    h("div", { class: "row" }, h("button", { class: "btn primary grow", onclick: () => openReader(s.id, "b2") }, "B2로 다시 읽기"),
+      nextSec ? h("button", { class: "btn", onclick: () => openReader(nextSec.id, levelFor(nextSec.id)) }, "다음 장면") : null));
+  else if (lvl === "b2") nudge = h("section", { class: "card levelup" },
+    h("strong", { text: `이제 책으로 원문에 도전! +30점` }),
+    h("p", { style: "margin:0", text: `책 p.${s.pages}를 펴 보세요. 방금 B2에서 본 단어들이 원문에 그대로 나와요.` }),
+    h("div", { class: "row" }, h("button", { class: "btn primary grow", onclick: () => openReader(s.id, "orig") }, "원문 도전"),
+      nextSec ? h("button", { class: "btn", onclick: () => openReader(nextSec.id, levelFor(nextSec.id)) }, "다음 장면") : null));
+  else nudge = h("section", { class: "card levelup" },
+    h("strong", { text: "원문까지 정복했어요!" }),
+    h("p", { style: "margin:0", text: nextSec ? "다음 장면은 B2부터 바로 시작해 볼까요?" : "두 장을 모두 끝까지 왔어요. 플래시카드로 단어를 다져 봐요." }),
+    h("div", { class: "row" }, nextSec ? h("button", { class: "btn primary grow", onclick: () => openReader(nextSec.id, "b2") }, "다음 장면 B2로") : null,
+      h("button", { class: "btn", onclick: renderHome }, "목록으로")));
+  app.replaceChildren(h("div", { class: "wrap" },
+    h("section", { class: "house" },
+      h("div", { class: "house-k", text: `${s.id} ${s.ko} · ${LV[lvl].name} 완료` }),
+      h("div", { class: "house-n", text: `+${earned}점` }),
+      h("div", { class: "house-k", text: `퀴즈 ${correct}/${s.quiz.length} · 포스트잇 ${RD.total}장 · 총 ${pts}점 · ${cur[1]}` })),
+    fresh.length ? h("section", null, h("h2", { text: "새 배지" }), h("div", { class: "badges" }, fresh.map(b => h("span", { class: "bdg on", text: b[0] })))) : null,
+    h("section", { class: "card" }, h("h2", { style: "margin:0", text: "이 장면 한 줄 정리" }), h("p", { style: "margin:0", text: s.sum })),
+    nudge,
+    WORDS.length ? h("button", { class: "btn", onclick: () => startCards(false) }, `플래시카드로 단어 복습 (${WORDS.length}장)`) : null));
+  window.scrollTo(0, 0);
+}
+
+// ----- flashcards -----
+function startCards(all) {
+  const now = Date.now();
+  let list = WORDS.filter(w => all || ((w.due || 0) <= now && (w.b || 0) < 6));
+  if (!list.length) list = WORDS.slice();
+  if (!list.length) return;
+  FC = { queue: shuffle(list).slice(0, 30), known: 0, seen: 0 };
+  FC.total = FC.queue.length;
+  $("#homeBtn").hidden = false;
+  renderCard();
+}
+function renderCard() {
+  view = "reader"; keyHandler = null;
+  const w = FC.queue[0];
+  if (!w) {
+    app.replaceChildren(h("div", { class: "wrap" }, h("section", { class: "card" },
+      h("div", { class: "big", text: `${FC.known}/${FC.total}` }),
+      h("p", { class: "hint", text: "처음에 바로 알았던 단어 수예요. 모르는 단어는 내일 다시 나와요." }),
+      h("div", { class: "row" }, h("button", { class: "btn primary grow", onclick: renderHome }, "목록으로"), h("button", { class: "btn grow", onclick: renderWordList }, "내 단어장")))));
+    return;
+  }
+  const back = h("div", { class: "col", hidden: true },
+    h("div", { class: "meaning", text: w.ko }),
+    w.en ? h("div", { class: "heard", text: w.en }) : null,
+    h("div", { class: "hint", text: `내 추측: ${w.guess || "(없음)"} · ${w.sec} ${LV[w.lvl] ? LV[w.lvl].name : ""}` }),
+    h("div", { class: "self", style: "grid-template-columns:1fr 1fr" },
+      h("button", { class: "btn", onclick: () => grade2(false) }, "다시 볼래요"),
+      h("button", { class: "btn primary", onclick: () => grade2(true) }, "알아요")));
+  const flip = h("button", { class: "btn primary", onclick: () => { back.hidden = false; flip.remove(); } }, "뒤집기");
+  const grade2 = ok => {
+    const now = Date.now();
+    const b = ok ? Math.min(6, (w.b || 0) + 1) : 1;
+    if (ok && !w._seen) FC.known++;
+    saveWord(Object.assign({}, w, { b, due: now + INTERVALS[b], updated: now })).catch(() => {});
+    FC.queue.shift();
+    if (!ok && !w._seen) FC.queue.splice(Math.min(FC.queue.length, 3), 0, Object.assign({}, w, { _seen: true }));
+    renderCard();
+  };
+  keyHandler = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (back.hidden) flip.click(); } };
+  app.replaceChildren(h("div", { class: "wrap" }, h("section", { class: "card flash" },
+    h("div", { class: "meta", style: "justify-content:center" }, h("strong", { text: "플래시카드" }), h("span", { text: `${FC.total - FC.queue.length + 1} / ${FC.total}` })),
+    h("div", { class: "wd", text: w.w }),
+    canSpeak() ? h("button", { class: "play", style: "align-self:center", onclick: () => speak(w.w) }, "▶ 발음 듣기") : null,
+    ctxView(w.ctx, w.w),
+    flip, back)));
+}
+function renderWordList() {
+  view = "reader"; keyHandler = null; $("#homeBtn").hidden = false;
+  const list = WORDS.slice().sort((a, b) => (b.created || 0) - (a.created || 0));
+  app.replaceChildren(h("div", { class: "wrap" },
+    h("div", { class: "sesh-top" }, h("strong", { class: "prog", text: `내 단어장 ${list.length}개` }), list.length ? h("button", { class: "btn primary", onclick: () => startCards(true) }, "전체 카드 보기") : null),
+    h("section", { class: "card" }, list.length ? list.map(w => {
+      const del = h("button", { class: "del" }, "삭제");
+      let armed = null;
+      del.addEventListener("click", () => {
+        if (!armed) { del.textContent = "정말 삭제할까요?"; del.classList.add("arm"); armed = setTimeout(() => { armed = null; del.textContent = "삭제"; del.classList.remove("arm"); }, 3000); return; }
+        clearTimeout(armed); deleteWord(w.id).then(renderWordList).catch(() => { del.textContent = "삭제하지 못했어요"; });
+      });
+      return h("div", { class: "note" },
+        h("div", { class: "s", text: w.w }),
+        h("div", { class: "m", text: `${w.ko}${w.guess ? ` · 내 추측: ${w.guess}` : ""}` }),
+        h("div", { class: "acts" }, canSpeak() ? h("button", { onclick: () => speak(w.w) }, "▶ 듣기") : null, h("span", { class: "box", text: `${w.sec} · 기억 ${w.b || 0}단계` }), del));
+    }) : h("p", { class: "empty", text: "아직 모은 단어가 없어요." }))));
+}
+
 const newId = () => "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 async function addNotes(entries) {
   const now = Date.now();
@@ -543,7 +1051,7 @@ const MODES = [["blank", "빈칸 채우기"], ["speak", "따라 말하기"], ["l
 function dayItems(sec, day) { return DATA.filter(it => it.sec === sec && it.day === day); }
 function areaTabs() {
   return h("div", { class: "area", role: "tablist" },
-    [["book", "교재 1000"], ["notes", `내 문장 노트${NOTES.length ? " · " + NOTES.length : ""}`]].map(([k, label]) =>
+    [["book", "교재 1000"], ["notes", `문장 노트${NOTES.length ? " " + NOTES.length : ""}`], ["read", "해리포터 리딩"]].map(([k, label]) =>
       h("button", { role: "tab", "aria-pressed": String(prefs.area === k), onclick: () => { prefs.area = k; save(); renderHome(); } }, label)));
 }
 function levelPicker(mode, notes, onPick) {
@@ -562,6 +1070,7 @@ function renderHome() {
   stopSpeaking();
   $("#homeBtn").hidden = true;
   if (prefs.area === "notes") return renderNotes();
+  if (prefs.area === "read") return renderReadHome();
   const bookRecs = Object.entries(store.items).filter(([k]) => k[0] !== "n").map(([, r]) => r);
   const seen = bookRecs.length;
   const mastered = bookRecs.filter(r => r.b >= 4).length;
