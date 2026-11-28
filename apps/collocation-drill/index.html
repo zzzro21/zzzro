@@ -215,6 +215,18 @@ h2{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);margin
 .flash .wd{font-family:var(--f-read);font-size:34px;font-weight:600}
 .note .acts .del{border:0;background:none;padding:2px 0;font-size:13px;color:var(--ink-3)}
 .note .acts .del.arm{color:var(--bad);font-weight:700}
+.w.uk{text-decoration:underline dotted var(--brand);text-decoration-thickness:2px;text-underline-offset:4px}
+.ukmini{font-family:var(--f-ui);font-size:10px;font-weight:700;color:var(--brand);margin-left:4px;vertical-align:super}
+.uktag{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:14px;color:var(--ink-2)}
+.uktag small{flex-basis:100%;font-size:12px;color:var(--ink-3)}
+.ukbadge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--brand);color:var(--brand-ink)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tile{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 8px;min-height:54px;font-size:14px;font-weight:600;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.tile.en{font-family:var(--f-read);font-size:16px}
+.tile.sel{border-color:var(--brand);background:var(--brand-soft)}
+.tile.done{opacity:.25;border-style:dashed}
+.tile.bad{border-color:var(--bad);background:var(--bad-soft)}
 .loading{padding:60px 0;text-align:center;color:var(--ink-3)}
 @media (max-width:420px){.levels{grid-template-columns:1fr}.lv{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.phrase{font-size:23px}.sent{font-size:18px}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{transform:translateY(4px);opacity:.6}to{transform:none;opacity:1}}}
@@ -461,13 +473,38 @@ function lemmaKeys(k) {
   return out;
 }
 function glossFor(k) { if (!READ) return null; for (const x of lemmaKeys(k)) if (READ.gloss.has(x)) return READ.gloss.get(x); return null; }
+function ukFor(k) {
+  if (!READ || !READ.uk || !k) return null;
+  k = k.toLowerCase().replace(/’/g, "'");
+  for (const x of lemmaKeys(k)) if (READ.uk[x]) return Object.assign({ key: x }, READ.uk[x]);
+  return null;
+}
+function ukOfWord(w) { if (w.uk && w.us) return { us: w.us, note: w.ukNote || "" }; return ukFor(keyW(w.w || "")); }
+function ukTag(uk) {
+  if (!uk) return null;
+  return h("div", { class: "uktag" }, h("span", { class: "ukbadge", text: "영국식 영어" }), h("span", { text: `미국식: ${uk.us}` }), uk.note ? h("small", { text: uk.note }) : null);
+}
+function ukInScene(s, lvl) {
+  if (!READ || !READ.uk) return [];
+  const src = (lvl === "orig" ? s.b2.concat(s.vocab.map(v => v[0] + " " + v[3]), s.dialect.map(d => d[0])) : s[lvl]).join(" ").toLowerCase().replace(/’/g, "'");
+  return Object.keys(READ.uk).filter(k => k.includes(" ") ? src.includes(k) : new RegExp("(^|[^a-z'-])" + k.replace(/[-]/g, "\\-") + "([^a-z'-]|$)").test(src))
+    .filter((k, i, arr) => !arr.some(o => o !== k && o.includes(" ") && o.includes(k) && READ.uk[o].us === READ.uk[k].us));
+}
+function ukBox(s, lvl) {
+  const keys = ukInScene(s, lvl);
+  if (!keys.length) return null;
+  return h("details", { class: "card dialect" },
+    h("summary", { text: `영국식 영어 ↔ 미국식 (${keys.length})` }),
+    h("p", { class: "hint", style: "margin:8px 0 0", text: "이 장면에 나오는 영국식 단어예요. 본문에서 점선 밑줄이 그어진 단어가 영국식 영어예요." }),
+    h("div", { class: "dl" }, keys.map(k => h("div", null, h("span", { class: "o", text: k }), h("span", { class: "p", text: `→ 미국식 ${READ.uk[k].us} · ${READ.uk[k].note}` })))));
+}
 let sampleCap;
 async function askClaude(word, ctx) {
   if (sampleCap === undefined) sampleCap = window.claude && window.claude.use ? await window.claude.use("sample") : null;
   if (!sampleCap) return null;
   try {
-    const v = await sampleCap.json(`A Korean middle-school student is reading a simplified Harry Potter story in English and marked a word they did not know. Explain the word as it is used in this sentence.\nWord: ${word}\nSentence: ${ctx}\nReply with JSON only, no other text: {"ko": "문맥에 맞는 짧은 한국어 뜻 (20자 이내)", "en": "a very simple English definition (max 12 words)"}`, { modelTier: "quick" });
-    if (v && typeof v.ko === "string") return { ko: v.ko, en: String(v.en || "") };
+    const v = await sampleCap.json(`A Korean middle-school student is reading a simplified Harry Potter story in English and marked a word they did not know. Explain the word as it is used in this sentence.\nWord: ${word}\nSentence: ${ctx}\nAlso say whether this word, meaning or spelling is mainly British English (not normally used in American English); if so, give the usual American English word or spelling.\nReply with JSON only, no other text: {"ko": "문맥에 맞는 짧은 한국어 뜻 (20자 이내)", "en": "a very simple English definition (max 12 words)", "uk": false, "us": ""}`, { modelTier: "quick" });
+    if (v && typeof v.ko === "string") return { ko: v.ko, en: String(v.en || ""), uk: v.uk === true && !!v.us ? { us: String(v.us), note: "" } : null };
   } catch (e) { if (e && e.code === "not_granted") sampleCap = null; }
   return null;
 }
@@ -560,9 +597,13 @@ function renderReadHome() {
     h("span", { class: "go", text: "→" })));
 
   const due = WORDS.filter(w => (w.due || 0) <= Date.now() && (w.b || 0) < 6).length;
-  frag.push(h("div", { class: "row" },
-    h("button", { class: "btn grow", disabled: WORDS.length ? null : true, onclick: () => startCards(due === 0) }, `플래시카드 ${due ? `복습 ${due}장` : `전체 ${WORDS.length}장`}`),
-    h("button", { class: "btn grow", disabled: WORDS.length ? null : true, onclick: renderWordList }, `내 단어장 ${WORDS.length}`)));
+  const unknownN = WORDS.filter(w => !isKnown(w)).length;
+  frag.push(h("section", { class: "card", style: "gap:10px" },
+    h("div", { class: "meta" }, h("strong", { text: "모르는 단어 모음" }), h("span", { text: WORDS.length ? `모르는 단어 ${unknownN} · 외운 단어 ${WORDS.length - unknownN}` : "포스트잇 붙인 단어가 여기 모여요" })),
+    h("div", { class: "row" },
+      h("button", { class: "btn primary", style: "flex-basis:100%", disabled: WORDS.length ? null : true, onclick: startMatchMenu }, "단어 맞추기"),
+      h("button", { class: "btn grow", disabled: WORDS.length ? null : true, onclick: () => startCards(due === 0) }, `플래시카드${due ? ` ${due}` : ""}`),
+      h("button", { class: "btn grow", disabled: WORDS.length ? null : true, onclick: renderWordList }, "단어장"))));
 
   frag.push(h("section", null, h("h2", { text: "배지" }),
     h("div", { class: "badges" }, badgeList().map(([n, d, on]) => h("span", { class: "bdg" + (on ? " on" : ""), title: d }, n)))));
@@ -638,22 +679,28 @@ async function readAlong(paras, start) {
 // ----- reader -----
 function openReader(id, lvl) { RD = { id, lvl, marks: new Map() }; renderReader(); window.scrollTo(0, 0); }
 function postitCount() { return h("span", { class: "postit-count" }, h("i"), h("span", { id: "pcount", text: `포스트잇 ${RD.marks.size}장` })); }
-function toggleMark(key, w, ctx) {
-  if (RD.marks.has(key)) RD.marks.delete(key); else RD.marks.set(key, { w: w.replace(/['’]s$/, ""), ctx });
+function toggleMark(key, w, ctx, uk) {
+  if (RD.marks.has(key)) RD.marks.delete(key); else RD.marks.set(key, { w: w.replace(/['’]s$/, ""), ctx, uk: uk || null });
   const on = RD.marks.has(key);
   app.querySelectorAll(`[data-k="${CSS.escape(key)}"]`).forEach(el => el.classList.toggle("on", on));
   const c = $("#pcount"); if (c) c.textContent = `포스트잇 ${RD.marks.size}장`;
 }
 function renderPara(text) {
   const p = h("p", { class: "rtext" });
+  const phrases = READ && READ.uk ? Object.keys(READ.uk).filter(k => k.includes(" ")) : [];
   const sentences = text.match(/[^.!?…]+(?:[.!?…]+['’"]*|$)\s*/g) || [text];
   sentences.forEach(sent => {
+    const low = sent.toLowerCase().replace(/’/g, "'");
+    const ranges = [];
+    phrases.forEach(ph => { let i = low.indexOf(ph); while (i >= 0) { ranges.push([i, i + ph.length, ph]); i = low.indexOf(ph, i + 1); } });
     const re = /[A-Za-z][A-Za-z'’-]*[A-Za-z]|[A-Za-z]/g; let last = 0, m;
     while ((m = re.exec(sent))) {
       if (m.index > last) p.append(sent.slice(last, m.index));
       const w = m[0], key = keyW(w);
       const ctx = sent.trim();
-      p.append(h("span", { class: "w" + (RD.marks.has(key) ? " on" : ""), "data-k": key, onclick: () => toggleMark(key, w, ctx) }, w));
+      const r = ranges.find(x => m.index >= x[0] && m.index < x[1]);
+      const uk = READ && READ.uk && READ.uk[key] ? key : r ? r[2] : null;
+      p.append(h("span", { class: "w" + (uk ? " uk" : "") + (RD.marks.has(key) ? " on" : ""), title: uk ? `영국식 영어 (미국식: ${READ.uk[uk].us})` : null, "data-k": key, onclick: () => toggleMark(key, w, ctx, uk) }, w));
       last = m.index + w.length;
     }
     if (last < sent.length) p.append(sent.slice(last));
@@ -673,7 +720,7 @@ function origCard(s) {
   const addOwn = () => {
     const w = wIn.value.trim(); if (!/[A-Za-z]/.test(w)) { wIn.focus(); return; }
     const key = keyW(w);
-    if (!RD.marks.has(key)) RD.marks.set(key, { w, ctx: cIn.value.trim() || `(책 p.${s.pages})` });
+    if (!RD.marks.has(key)) { const uk = ukFor(key); RD.marks.set(key, { w, ctx: cIn.value.trim() || `(책 p.${s.pages})`, uk: uk ? uk.key : null }); }
     wIn.value = ""; cIn.value = ""; renderReader();
   };
   return h("section", { class: "card" },
@@ -683,7 +730,8 @@ function origCard(s) {
     h("div", { class: "hint", text: "이 장면에 나오는 어려운 원문 단어" }),
     h("div", { class: "chips" }, s.vocab.map(([w, , , ctx]) => {
       const key = keyW(w);
-      return h("button", { class: "chip-w" + (RD.marks.has(key) ? " on" : ""), "data-k": key, onclick: () => toggleMark(key, w, ctx) }, w);
+      const uk = ukFor(key);
+      return h("button", { class: "chip-w" + (RD.marks.has(key) ? " on" : ""), "data-k": key, title: uk ? "영국식 영어" : null, onclick: () => toggleMark(key, w, ctx, uk ? uk.key : null) }, w, uk ? h("sup", { class: "ukmini", text: "영국식" }) : null);
     })),
     h("div", { class: "hint", text: "목록에 없는 단어 추가" }),
     wIn, cIn,
@@ -702,6 +750,7 @@ function renderReader() {
       h("button", { class: "pplay", "aria-label": "여기서부터 듣기", title: "여기서부터 듣기", onclick: () => canSpeak() ? readAlong(s[RD.lvl], i) : showAudioNote() }, "▶"),
       renderPara(p)))));
   if (RD.lvl !== "b1") body.push(dialectBox(s));
+  body.push(ukBox(s, RD.lvl));
   app.replaceChildren(h("div", { class: "wrap" },
     h("div", { class: "meta" }, h("strong", { text: `Chapter ${s.ch} · ${s.id}` }), h("span", { text: `p.${s.pages}` })),
     h("div", null, h("div", { class: "phrase", style: "font-size:22px", text: s.ko }), h("div", { class: "hint", text: s.title })),
@@ -757,12 +806,14 @@ async function reveal(it, guess, area) {
   keyHandler = null;
   area.replaceChildren(h("p", { class: "hint", text: "뜻을 찾는 중…" }));
   let m = glossFor(it.k);
-  if (!m) m = await askClaude(it.w, it.ctx);
+  let uk = ukFor(it.uk || it.k);
+  if (!m && uk && uk.ko) m = { ko: uk.ko, en: "" };
+  if (!m) { m = await askClaude(it.w, it.ctx); if (m && !uk && m.uk) uk = m.uk; }
   const finish = (mean, judged) => {
     const prev = WORDS.find(x => x.id === wordId(it.k));
     const now = Date.now();
     const b = judged === "ok" ? 2 : 1;
-    const w = Object.assign({}, prev || {}, { id: wordId(it.k), kind: "word", w: it.w, ctx: it.ctx, sec: RD.id, lvl: RD.lvl, guess, ko: mean.ko, en: mean.en || "", judged, b, due: now + INTERVALS[b], created: (prev && prev.created) || now, updated: now });
+    const w = Object.assign({}, prev || {}, { id: wordId(it.k), kind: "word", w: it.w, ctx: it.ctx, sec: RD.id, lvl: RD.lvl, guess, ko: mean.ko, en: mean.en || "", judged, b, due: now + INTERVALS[b], created: (prev && prev.created) || now, updated: now, uk: !!uk, us: uk ? uk.us : "", ukNote: uk ? (uk.note || "") : "" });
     if (judged === "ok") RD.gpts += 2; else if (judged === "close") RD.gpts += 1;
     saveWord(w).catch(() => {});
     RD.queue.shift(); renderGuess();
@@ -770,6 +821,7 @@ async function reveal(it, guess, area) {
   if (!m) {
     const mIn = h("input", { class: "field ko-field", id: "manualMean", placeholder: "사전에서 찾은 뜻을 적어 두세요" });
     area.replaceChildren(
+      ukTag(uk),
       guess ? h("p", { style: "margin:0", text: `내 추측: ${guess}` }) : null,
       h("p", { class: "hint", style: "margin:0", text: "이 단어는 준비된 뜻이 없어요. 사전이나 부모님께 물어보고 적어 두면 플래시카드에 들어가요." }),
       mIn,
@@ -782,6 +834,7 @@ async function reveal(it, guess, area) {
   area.replaceChildren(
     h("div", { class: "feedback ok", style: "background:var(--surface-2);color:var(--ink)" },
       h("div", { class: "meaning", text: m.ko }), m.en ? h("div", { class: "heard", text: m.en }) : null),
+    ukTag(uk),
     h("p", { style: "margin:0", text: guess ? `내 추측: ${guess}` : "추측하지 않았어요." }),
     guess ? h("div", { class: "self" },
       h("button", { class: "btn", onclick: () => finish(m, "no") }, "틀렸어요", h("small", { text: "+0" })),
@@ -888,6 +941,7 @@ function renderCard() {
   const back = h("div", { class: "col", hidden: true },
     h("div", { class: "meaning", text: w.ko }),
     w.en ? h("div", { class: "heard", text: w.en }) : null,
+    ukTag(ukOfWord(w)),
     h("div", { class: "hint", text: `내 추측: ${w.guess || "(없음)"} · ${w.sec} ${LV[w.lvl] ? LV[w.lvl].name : ""}` }),
     h("div", { class: "self", style: "grid-template-columns:1fr 1fr" },
       h("button", { class: "btn", onclick: () => grade2(false) }, "다시 볼래요"),
@@ -910,11 +964,21 @@ function renderCard() {
     ctxView(w.ctx, w.w),
     flip, back)));
 }
+const isKnown = w => (w.b || 0) >= 4;
 function renderWordList() {
   view = "reader"; keyHandler = null; $("#homeBtn").hidden = false;
-  const list = WORDS.slice().sort((a, b) => (b.created || 0) - (a.created || 0));
+  const f = prefs.wfilter || "unknown";
+  const all = WORDS.slice().sort((a, b) => (b.created || 0) - (a.created || 0));
+  const groups = { unknown: all.filter(w => !isKnown(w)), known: all.filter(isKnown), uk: all.filter(w => ukOfWord(w)), all };
+  const list = groups[f] || groups.unknown;
+  const tabs = h("div", { class: "rangeseg", role: "group", "aria-label": "단어 보기" },
+    [["unknown", "모르는 단어"], ["known", "외운 단어"], ["uk", "영국식 영어"], ["all", "전체"]].map(([k, l]) =>
+      h("button", { "aria-pressed": String(f === k), onclick: () => { prefs.wfilter = k; save(); renderWordList(); } }, `${l} ${groups[k].length}`)));
   app.replaceChildren(h("div", { class: "wrap" },
-    h("div", { class: "sesh-top" }, h("strong", { class: "prog", text: `내 단어장 ${list.length}개` }), list.length ? h("button", { class: "btn primary", onclick: () => startCards(true) }, "전체 카드 보기") : null),
+    h("div", { class: "sesh-top" }, h("strong", { class: "prog", text: "내 단어장" }),
+      groups.unknown.length || all.length ? h("button", { class: "btn primary", onclick: startMatchMenu }, "단어 맞추기") : null),
+    h("p", { class: "hint", style: "margin:0", text: "포스트잇 붙인 단어가 모두 모여요. 단어 맞추기와 플래시카드에서 4단계 이상 기억하면 '외운 단어'로 옮겨져요." }),
+    tabs,
     h("section", { class: "card" }, list.length ? list.map(w => {
       const del = h("button", { class: "del" }, "삭제");
       let armed = null;
@@ -925,8 +989,129 @@ function renderWordList() {
       return h("div", { class: "note" },
         h("div", { class: "s", text: w.w }),
         h("div", { class: "m", text: `${w.ko}${w.guess ? ` · 내 추측: ${w.guess}` : ""}` }),
+        ukTag(ukOfWord(w)),
         h("div", { class: "acts" }, canSpeak() ? h("button", { onclick: () => speak(w.w) }, "▶ 듣기") : null, h("span", { class: "box", text: `${w.sec} · 기억 ${w.b || 0}단계` }), del));
-    }) : h("p", { class: "empty", text: "아직 모은 단어가 없어요." }))));
+    }) : h("p", { class: "empty", text: f === "unknown" && all.length ? "모르는 단어를 모두 외웠어요!" : "아직 모은 단어가 없어요. 리딩에서 모르는 단어에 포스트잇을 붙여 보세요." }))));
+}
+
+// ----- word matching games -----
+let MG = null;
+const shortKo = ko => (ko || "").replace(/\s*\([^)]*\)\s*/g, " ").trim() || ko;
+function matchPool() { const u = WORDS.filter(w => !isKnown(w)); return u.length ? u : WORDS.slice(); }
+function startMatchMenu() {
+  view = "reader"; keyHandler = null; stopSpeaking(); $("#homeBtn").hidden = false;
+  const pool = matchPool();
+  const fromUnknown = WORDS.some(w => !isKnown(w));
+  app.replaceChildren(h("div", { class: "wrap" },
+    h("div", null, h("div", { class: "phrase", style: "font-size:22px", text: "단어 맞추기" }),
+      h("p", { class: "hint", style: "margin:4px 0 0", text: `${fromUnknown ? "모르는 단어" : "모은 단어"} ${pool.length}개로 연습해요. 맞히면 기억 단계가 올라가요.` })),
+    h("button", { class: "review", onclick: () => startQuizGame(pool) },
+      h("div", { class: "t" }, h("strong", { text: "뜻 고르기" }), h("small", { text: "영어를 보고 뜻 고르기, 뜻을 보고 영어 고르기가 섞여 나와요 (최대 10문제)" })), h("span", { class: "go", text: "→" })),
+    h("button", { class: "review", style: "background:var(--surface);color:var(--ink);border:1px solid var(--line)", disabled: pool.length < 2 ? true : null, onclick: () => startPairGame(pool) },
+      h("div", { class: "t" }, h("strong", { text: "짝 맞추기" }), h("small", { text: pool.length < 2 ? "단어가 2개 이상 모이면 할 수 있어요" : "영어 단어와 뜻 카드를 짝지어 지워요. 빨리, 실수 없이!" })), h("span", { class: "go", text: "→" })),
+    h("button", { class: "btn", onclick: renderWordList }, "내 단어장 보기")));
+}
+function koOptions(w, n) {
+  const mine = shortKo(w.ko);
+  const pool = WORDS.filter(x => x.id !== w.id).map(x => shortKo(x.ko));
+  if (READ) READ.gloss.forEach(v => pool.push(shortKo(v.ko)));
+  const uniq = [...new Set(shuffle(pool))].filter(k => k && k !== mine).slice(0, n - 1);
+  return shuffle([mine, ...uniq]);
+}
+function enOptions(w, n) {
+  const pool = WORDS.filter(x => x.id !== w.id).map(x => x.w);
+  if (READ) READ.gloss.forEach((v, k) => pool.push(k));
+  const uniq = [...new Set(shuffle(pool))].filter(k => k && k.toLowerCase() !== w.w.toLowerCase()).slice(0, n - 1);
+  return shuffle([w.w, ...uniq]);
+}
+function startQuizGame(pool) {
+  const q = shuffle(pool).slice(0, 10);
+  MG = { queue: q.map(w => ({ w, dir: Math.random() < 0.5 ? "en" : "ko" })), total: q.length, right: 0, wrongIds: new Set() };
+  renderQuizGame();
+}
+function renderQuizGame() {
+  view = "reader"; keyHandler = null;
+  const item = MG.queue[0];
+  if (!item) {
+    app.replaceChildren(h("div", { class: "wrap" }, h("section", { class: "card" },
+      h("div", { class: "meta" }, h("strong", { text: "뜻 고르기 결과" })),
+      h("div", { class: "big", text: `${MG.right}/${MG.total}` }),
+      h("p", { class: "hint", text: MG.wrongIds.size ? "틀린 단어는 기억 1단계로 돌아가서 플래시카드에 다시 나와요." : "한 번도 안 틀렸어요! 이 단어들은 곧 '외운 단어'로 옮겨져요." }),
+      h("div", { class: "row" }, h("button", { class: "btn primary grow", onclick: () => startQuizGame(matchPool()) }, "한 번 더"), h("button", { class: "btn grow", onclick: startMatchMenu }, "다른 게임"), h("button", { class: "btn grow", onclick: renderWordList }, "단어장")))));
+    return;
+  }
+  const w = item.w, toKo = item.dir === "en";
+  const answer = toKo ? shortKo(w.ko) : w.w;
+  const opts = toKo ? koOptions(w, 4) : enOptions(w, 4);
+  const fb = h("div");
+  const box = h("div", { class: "choices" });
+  const pick = (o, btn) => {
+    const ok = o === answer;
+    box.querySelectorAll("button").forEach(b => { b.disabled = true; if (b.dataset.v === answer) b.classList.add("ok"); });
+    if (!ok) btn.classList.add("no");
+    const first = !MG.wrongIds.has(w.id);
+    if (ok && first) MG.right++;
+    const now = Date.now();
+    const b = ok ? Math.min(6, (w.b || 0) + (first ? 1 : 0)) : 1;
+    saveWord(Object.assign({}, w, { b, due: now + INTERVALS[b], updated: now })).catch(() => {});
+    if (!ok && first) { MG.wrongIds.add(w.id); MG.queue.splice(Math.min(MG.queue.length, 3), 0, { w: Object.assign({}, w, { b: 1 }), dir: item.dir === "en" ? "ko" : "en" }); }
+    fb.replaceChildren(h("div", { class: "feedback " + (ok ? "ok" : "no") },
+      h("strong", { text: ok ? "정답!" : "아쉬워요 · 잠시 뒤 다시 나와요" }),
+      h("div", { class: "ans", text: `${w.w} = ${w.ko}` }),
+      ukTag(ukOfWord(w))),
+      h("button", { class: "btn primary", style: "width:100%;margin-top:10px", onclick: () => { MG.queue.shift(); renderQuizGame(); } }, "다음 →"));
+    keyHandler = e => { if (e.key === "Enter") { MG.queue.shift(); renderQuizGame(); } };
+  };
+  opts.forEach((o, i) => box.append(h("button", { class: "choice", "data-v": o, style: toKo ? "font-family:var(--f-ui)" : "font-family:var(--f-read)", onclick: e => pick(o, e.currentTarget) }, h("kbd", { text: i + 1 }), o)));
+  keyHandler = e => { const n = +e.key; if (n >= 1 && n <= 4 && !box.querySelector("button").disabled) box.querySelectorAll("button")[n - 1].click(); };
+  app.replaceChildren(h("div", { class: "wrap" },
+    h("div", { class: "meta" }, h("strong", { text: "뜻 고르기" }), h("span", { text: `맞힌 수 ${MG.right} · 남은 문제 ${MG.queue.length}` })),
+    h("section", { class: "card" },
+      h("div", { class: "hint", text: toKo ? "이 단어의 뜻은?" : "이 뜻의 영어 단어는?" }),
+      toKo ? h("div", { class: "flash" }, h("div", { class: "wd", text: w.w })) : h("div", { class: "meaning", style: "text-align:center;padding:12px 0", text: shortKo(w.ko) }),
+      toKo && canSpeak() ? h("button", { class: "play", style: "align-self:center;border:0;background:none;color:var(--brand)", onclick: () => speak(w.w) }, "▶ 발음 듣기") : null,
+      toKo && w.ctx ? ctxView(w.ctx, w.w) : null,
+      box, fb)));
+}
+function startPairGame(pool) {
+  const words = shuffle(pool).slice(0, 6);
+  MG = { pairs: words, left: shuffle(words.map(w => w.id)), right: shuffle(words.map(w => w.id)), done: new Set(), miss: 0, sel: null, t0: Date.now() };
+  renderPairGame();
+}
+function renderPairGame() {
+  view = "reader"; keyHandler = null;
+  const byId = Object.fromEntries(MG.pairs.map(w => [w.id, w]));
+  if (MG.done.size === MG.pairs.length) {
+    const sec = Math.round((Date.now() - MG.t0) / 1000);
+    app.replaceChildren(h("div", { class: "wrap" }, h("section", { class: "card" },
+      h("div", { class: "meta" }, h("strong", { text: "짝 맞추기 완료!" })),
+      h("div", { class: "big", text: `${sec}초` }),
+      h("p", { class: "hint", text: `실수 ${MG.miss}번 · ${MG.pairs.length}쌍` }),
+      h("div", { class: "row" }, h("button", { class: "btn primary grow", onclick: () => startPairGame(matchPool()) }, "한 판 더"), h("button", { class: "btn grow", onclick: startMatchMenu }, "다른 게임")))));
+    return;
+  }
+  const tile = (side, id) => {
+    const w = byId[id], done = MG.done.has(id);
+    const sel = MG.sel && MG.sel.side === side && MG.sel.id === id;
+    return h("button", { class: "tile" + (done ? " done" : "") + (sel ? " sel" : "") + (side === "en" ? " en" : ""), disabled: done ? true : null, onclick: e => tap(side, id, e.currentTarget) }, side === "en" ? w.w : shortKo(w.ko));
+  };
+  const tap = (side, id, el) => {
+    if (!MG.sel || MG.sel.side === side) { MG.sel = { side, id }; return renderPairGame(); }
+    if (MG.sel.id === id) { MG.done.add(id); MG.sel = null; return renderPairGame(); }
+    MG.miss++;
+    const other = MG.sel; MG.sel = null;
+    el.classList.add("bad");
+    app.querySelectorAll(".tile.sel").forEach(x => x.classList.add("bad"));
+    setTimeout(() => renderPairGame(), 450);
+    const w1 = byId[other.id];
+    if (w1) saveWord(Object.assign({}, w1, { b: 1, due: Date.now(), updated: Date.now() })).catch(() => {});
+  };
+  app.replaceChildren(h("div", { class: "wrap" },
+    h("div", { class: "meta" }, h("strong", { text: "짝 맞추기" }), h("span", { text: `${MG.done.size}/${MG.pairs.length}쌍 · 실수 ${MG.miss}` })),
+    h("p", { class: "hint", style: "margin:0", text: "왼쪽 영어 단어와 오른쪽 뜻을 차례로 눌러 짝을 지어요." }),
+    h("div", { class: "pairs" },
+      h("div", { class: "pcol" }, MG.left.map(id => tile("en", id))),
+      h("div", { class: "pcol" }, MG.right.map(id => tile("ko", id))))));
 }
 
 const newId = () => "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
