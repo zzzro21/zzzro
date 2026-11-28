@@ -77,6 +77,7 @@
 | 효과음을 박자 분석해 착지 순간에 | 클로드는 소리를 못 듣지만 파형 숫자로 맞춘다 → `tools/synth_sfx.py` |
 | Lernok 제로샷, 이미지 에셋 0 | 코드 영상 = 세밀한 제어 + 결정적 출력 → 교육용 최적 |
 | 일본 팝 티저 | 1.5초 컷, 외곽선 팝 글자 → `PopTeaser` (단, 인스타 본편은 덮지 말 것) |
+| 뉴스 해설 + 영어 공부 릴스 (1·2부) | 흑백 '기밀 문서' 톤, 자막 3겹(한국어 노랑 / 영어 원문 덩어리 / 단어장), 조준선 라벨·가린 메모·점 지구본·큰 숫자·한 단어 인용 → `DossierNews`, `references/dossier-news.md` |
 | 대포 도록 원본 | 양피지 도록 페이지, 동판화 도면, 1/50 슬로모션 → 대포 v2 아티팩트 |
 
 ---
@@ -95,6 +96,7 @@
 | 분류 | 템플릿 |
 | --- | --- |
 | 인스타 토킹 | `TalkingOverlay` (자막·스티커·말풍선·검색창·카운터) + `InfoWidgets` (위젯 8종) + `CutoutStage` (배경 교체·뒤 글자) |
+| 뉴스·영어 공부 | `DossierNews` (조준선·메모·지구본·숫자·인용 + 3겹 자막) |
 | 숏폼 그래픽 | `KineticHook` · `BeatDayAnswer` · `StatsLaunch` · `PopTeaser` |
 | 효과 라이브러리 | `PhysicsWords`(Matter) · `SketchDiagram`(Rough) · `PixiGlitch`(Pixi) · `AnimeTimeline`(Anime) · `BrushHighlight`(p5.brush) · `ThinkingOrbs` |
 | 데이터 | `ForecastChart` (실적 실선 / 전망 점선+범위 / 출처 필수) |
@@ -113,6 +115,8 @@
 - 반투명 입자 과다 → 브라우저 멈춤. 입자 수·크기 상한.
 - 셀카 누끼 모델은 뒤쪽 작은 사람을 반쯤 잡아 깜빡임 → 주인공만 남기기 (경계 다듬기 **전** 원래 마스크로 분리).
 - 효과음 위주 짧은 영상은 -2 dBTP 한도 때문에 -14 LUFS 까지 못 올라갈 수 있음 → 측정값 그대로 보고.
+- 고정폭 글꼴을 포함하지 않으면 픽셀 글꼴로 대체됨 → `FONTS.mono` (IBM Plex Mono) 포함.
+- 밝은 배경 장면(지구본 등)에서는 흰 자막이 안 읽힘 → 아래쪽 옅은 어두운 띠.
 - 헤드리스 브라우저에서 WebGPU 화면 출력 불가 → WebGL 로 검증, 실기기는 자동 전환.
 
 ---
