@@ -593,6 +593,7 @@ function markReading(i) {
 }
 function raButtons() {
   const box = $("#raBox"); if (!box) return;
+  if (!canSpeak()) { box.replaceChildren(h("span", { class: "hint", text: "이 화면에서는 소리를 낼 수 없어요. Chrome이나 Safari 브라우저로 이 링크를 열면 들을 수 있어요." })); return; }
   const state = !RA ? "idle" : RA.paused ? "paused" : "playing";
   box.replaceChildren(
     state === "idle" ? h("button", { class: "btn primary", onclick: () => readAlong(RD ? READ.byId[RD.id][RD.lvl] : [], 0) }, "▶ 장면 전체 듣기")
@@ -700,10 +701,10 @@ function renderReader() {
     lvSeg,
     h("p", { class: "hook", text: s.hook }),
     RD.lvl !== "orig" ? h("p", { class: "hint", style: "margin:0", text: "모르는 단어를 누르면 노란 포스트잇이 붙어요. 뜻은 다 읽은 뒤에 추측해 봐요." }) : null,
-    RD.lvl !== "orig" && canSpeak() ? h("p", { class: "hint", style: "margin:0", text: "아래 ▶ 장면 전체 듣기를 누르면 영국식 발음으로 읽어 줘요. 지금 읽는 문단에 색이 칠해지니 눈으로 따라가며 들어요. 문단 앞 ▶는 그 문단부터 듣기예요." }) : null,
+    RD.lvl !== "orig" ? h("p", { class: "hint", style: "margin:0", text: "아래 ▶ 장면 전체 듣기를 누르면 영국식 발음으로 읽어 줘요. 지금 읽는 문단에 색이 칠해지니 눈으로 따라가며 들어요. 문단 앞 ▶는 그 문단부터 듣기예요." }) : null,
     body,
     h("div", { class: "readbar" },
-      RD.lvl !== "orig" && canSpeak() ? h("div", { class: "row rabox", id: "raBox" }) : null,
+      RD.lvl !== "orig" ? h("div", { class: "row rabox", id: "raBox" }) : null,
       postitCount(), h("span", { style: "flex:1" }), h("button", { class: "btn primary", onclick: () => { readAlongStop(); startGuess(); } }, "다 읽었어요 →"))));
   raButtons();
 }
@@ -1455,7 +1456,7 @@ let keyHandler = null;
 document.addEventListener("keydown", e => { if (keyHandler && !e.metaKey && !e.ctrlKey && !e.altKey) keyHandler(e); });
 $("#homeBtn").addEventListener("click", () => { keyHandler = null; renderHome(); });
 let view = "";
-function rerenderAudio() { if (DATA.length && view === "home") renderHome(); }
+function rerenderAudio() { if (DATA.length && view === "home") renderHome(); else if (view === "reader" && $("#raBox") && !RA) raButtons(); }
 NOTES_CHANGED = () => { if (DATA.length && view === "home") renderHome(); };
 
 fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(rows => {
