@@ -227,6 +227,17 @@ h2{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);margin
 .tile.sel{border-color:var(--brand);background:var(--brand-soft)}
 .tile.done{opacity:.25;border-style:dashed}
 .tile.bad{border-color:var(--bad);background:var(--bad-soft)}
+.pron{display:flex;flex-direction:column;gap:8px}
+.pron.center{align-items:center}
+.ipa-big{font-family:var(--f-ipa);font-size:18px;color:var(--ink)}
+.ipa-big small{font-family:var(--f-ui);font-size:11px;color:var(--ink-3)}
+.pron-ctrls{align-items:center;gap:6px}
+.pron.center .pron-ctrls{justify-content:center}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.linkbtn{border:0;background:none;color:var(--brand);font-size:13px;font-weight:600;padding:2px 0}
+.ok-t{color:var(--good);font-weight:700}
+.no-t{color:var(--bad);font-weight:700}
+.pron .reps i{width:16px}
 .loading{padding:60px 0;text-align:center;color:var(--ink-3)}
 @media (max-width:420px){.levels{grid-template-columns:1fr}.lv{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.phrase{font-size:23px}.sent{font-size:18px}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{transform:translateY(4px);opacity:.6}to{transform:none;opacity:1}}}
@@ -479,6 +490,70 @@ function ukFor(k) {
   for (const x of lemmaKeys(k)) if (READ.uk[x]) return Object.assign({ key: x }, READ.uk[x]);
   return null;
 }
+function ipaFor(w) {
+  if (w && w.ipa) return w.ipa;
+  if (!READ || !READ.ipa) return "";
+  const k = keyW((w && w.w) || "");
+  for (const x of lemmaKeys(k)) if (READ.ipa[x]) return READ.ipa[x];
+  return "";
+}
+function speakAccent(text, lang) {
+  stopSpeaking();
+  if (tts) return tts.speak(text, { language: lang, rate: Math.max(0.7, Math.min(1.5, prefs.rate)) }).catch(e => { if (e && (e.code === "not_granted" || e.code === "unavailable")) { tts = null; return webSpeak(text, prefs.rate, lang); } });
+  return webSpeak(text, prefs.rate, lang);
+}
+async function askIpa(word) {
+  if (sampleCap === undefined) sampleCap = window.claude && window.claude.use ? await window.claude.use("sample") : null;
+  if (!sampleCap) return "";
+  try {
+    const v = await sampleCap.json(`Give the British English (RP) IPA pronunciation of this English word or phrase, in slashes.\nWord: ${word}\nReply with JSON only: {"ipa": "/.../"}`, { modelTier: "quick" });
+    if (v && typeof v.ipa === "string" && v.ipa.length < 80) return v.ipa.trim();
+  } catch (e) { if (e && e.code === "not_granted") sampleCap = null; }
+  return "";
+}
+// Pronunciation row: IPA + British/American playback + repeat-after check.
+function pronBox(w, opts = {}) {
+  const box = h("div", { class: "pron" + (opts.center ? " center" : "") });
+  const ipaEl = h("span", { class: "ipa-big" });
+  const ipa = ipaFor(w);
+  if (ipa) ipaEl.append(ipa, h("small", { text: " 영국식" }));
+  else ipaEl.append(h("button", { class: "linkbtn", onclick: async e => {
+    const b = e.currentTarget; b.disabled = true; b.textContent = "발음기호 찾는 중…";
+    const got = await askIpa(w.w);
+    if (got) { ipaEl.replaceChildren(got, h("small", { text: " 영국식" })); if (w.id) saveWord(Object.assign({}, w, { ipa: got })).catch(() => {}); }
+    else b.textContent = "발음기호를 찾지 못했어요";
+  } }, "발음기호 보기"));
+  const heard = h("div", { class: "heard" });
+  const reps = h("span", { class: "reps" }, [0, 1, 2].map(() => h("i")));
+  let n = 0;
+  const bump = () => { n = Math.min(3, n + 1); reps.querySelectorAll("i").forEach((el, i) => el.classList.toggle("on", i < n)); };
+  const ctrls = h("div", { class: "row pron-ctrls" },
+    h("button", { class: "btn sm", onclick: () => canSpeak() ? speakAccent(w.w, "en-GB") : (heard.textContent = NO_AUDIO) }, "▶ 영국"),
+    h("button", { class: "btn sm", onclick: () => canSpeak() ? speakAccent(w.w, "en-US") : (heard.textContent = NO_AUDIO) }, "▶ 미국"));
+  if (canListen()) {
+    let rec = null;
+    const mic = h("button", { class: "btn sm primary" }, "● 따라 말하기");
+    mic.addEventListener("click", () => {
+      if (rec) { rec.stop(); return; }
+      heard.textContent = "듣는 중… 단어를 말해 보세요";
+      mic.textContent = "■ 다 말했어요";
+      rec = listen(t => { heard.textContent = "인식: " + t; }, (text, err) => {
+        rec = null; mic.textContent = "● 다시 말하기";
+        if (!text) { heard.textContent = err ? "마이크를 쓸 수 없어요. 소리 내어 따라 말한 뒤 ✓를 눌러 주세요." : "말소리를 듣지 못했어요. 다시 눌러 말해 보세요."; return; }
+        const exp = words(w.w), hit = lcsMatch(exp, words(text));
+        const ok = hit.every(Boolean);
+        heard.replaceChildren(h("span", { class: ok ? "ok-t" : "no-t", text: ok ? "정확해요! " : "조금 달라요. " }), `인식: ${text}`);
+        if (ok) bump();
+      });
+    });
+    ctrls.append(mic);
+  } else {
+    ctrls.append(h("button", { class: "btn sm", title: "따라 말할 때마다 누르기", onclick: bump }, "✓ 따라 말했어요"));
+  }
+  ctrls.append(reps);
+  box.append(ipaEl, ctrls, heard);
+  return box;
+}
 function ukOfWord(w) { if (w.uk && w.us) return { us: w.us, note: w.ukNote || "" }; return ukFor(keyW(w.w || "")); }
 function ukTag(uk) {
   if (!uk) return null;
@@ -503,8 +578,8 @@ async function askClaude(word, ctx) {
   if (sampleCap === undefined) sampleCap = window.claude && window.claude.use ? await window.claude.use("sample") : null;
   if (!sampleCap) return null;
   try {
-    const v = await sampleCap.json(`A Korean middle-school student is reading a simplified Harry Potter story in English and marked a word they did not know. Explain the word as it is used in this sentence.\nWord: ${word}\nSentence: ${ctx}\nAlso say whether this word, meaning or spelling is mainly British English (not normally used in American English); if so, give the usual American English word or spelling.\nReply with JSON only, no other text: {"ko": "문맥에 맞는 짧은 한국어 뜻 (20자 이내)", "en": "a very simple English definition (max 12 words)", "uk": false, "us": ""}`, { modelTier: "quick" });
-    if (v && typeof v.ko === "string") return { ko: v.ko, en: String(v.en || ""), uk: v.uk === true && !!v.us ? { us: String(v.us), note: "" } : null };
+    const v = await sampleCap.json(`A Korean middle-school student is reading a simplified Harry Potter story in English and marked a word they did not know. Explain the word as it is used in this sentence.\nWord: ${word}\nSentence: ${ctx}\nAlso say whether this word, meaning or spelling is mainly British English (not normally used in American English); if so, give the usual American English word or spelling.\nReply with JSON only, no other text: {"ko": "문맥에 맞는 짧은 한국어 뜻 (20자 이내)", "en": "a very simple English definition (max 12 words)", "uk": false, "us": "", "ipa": "British IPA in slashes"}`, { modelTier: "quick" });
+    if (v && typeof v.ko === "string") return { ko: v.ko, en: String(v.en || ""), ipa: typeof v.ipa === "string" && v.ipa.startsWith("/") ? v.ipa : "", uk: v.uk === true && !!v.us ? { us: String(v.us), note: "" } : null };
   } catch (e) { if (e && e.code === "not_granted") sampleCap = null; }
   return null;
 }
@@ -813,7 +888,7 @@ async function reveal(it, guess, area) {
     const prev = WORDS.find(x => x.id === wordId(it.k));
     const now = Date.now();
     const b = judged === "ok" ? 2 : 1;
-    const w = Object.assign({}, prev || {}, { id: wordId(it.k), kind: "word", w: it.w, ctx: it.ctx, sec: RD.id, lvl: RD.lvl, guess, ko: mean.ko, en: mean.en || "", judged, b, due: now + INTERVALS[b], created: (prev && prev.created) || now, updated: now, uk: !!uk, us: uk ? uk.us : "", ukNote: uk ? (uk.note || "") : "" });
+    const w = Object.assign({}, prev || {}, { id: wordId(it.k), kind: "word", w: it.w, ctx: it.ctx, sec: RD.id, lvl: RD.lvl, guess, ko: mean.ko, en: mean.en || "", judged, b, due: now + INTERVALS[b], created: (prev && prev.created) || now, updated: now, uk: !!uk, us: uk ? uk.us : "", ukNote: uk ? (uk.note || "") : "", ipa: mean.ipa || ipaFor({ w: it.w }) || (prev && prev.ipa) || "" });
     if (judged === "ok") RD.gpts += 2; else if (judged === "close") RD.gpts += 1;
     saveWord(w).catch(() => {});
     RD.queue.shift(); renderGuess();
@@ -821,6 +896,7 @@ async function reveal(it, guess, area) {
   if (!m) {
     const mIn = h("input", { class: "field ko-field", id: "manualMean", placeholder: "사전에서 찾은 뜻을 적어 두세요" });
     area.replaceChildren(
+      pronBox({ w: it.w }),
       ukTag(uk),
       guess ? h("p", { style: "margin:0", text: `내 추측: ${guess}` }) : null,
       h("p", { class: "hint", style: "margin:0", text: "이 단어는 준비된 뜻이 없어요. 사전이나 부모님께 물어보고 적어 두면 플래시카드에 들어가요." }),
@@ -834,6 +910,7 @@ async function reveal(it, guess, area) {
   area.replaceChildren(
     h("div", { class: "feedback ok", style: "background:var(--surface-2);color:var(--ink)" },
       h("div", { class: "meaning", text: m.ko }), m.en ? h("div", { class: "heard", text: m.en }) : null),
+    pronBox({ w: it.w, ipa: m.ipa || "" }),
     ukTag(uk),
     h("p", { style: "margin:0", text: guess ? `내 추측: ${guess}` : "추측하지 않았어요." }),
     guess ? h("div", { class: "self" },
@@ -960,7 +1037,7 @@ function renderCard() {
   app.replaceChildren(h("div", { class: "wrap" }, h("section", { class: "card flash" },
     h("div", { class: "meta", style: "justify-content:center" }, h("strong", { text: "플래시카드" }), h("span", { text: `${FC.total - FC.queue.length + 1} / ${FC.total}` })),
     h("div", { class: "wd", text: w.w }),
-    canSpeak() ? h("button", { class: "play", style: "align-self:center", onclick: () => speak(w.w) }, "▶ 발음 듣기") : null,
+    pronBox(w, { center: true }),
     ctxView(w.ctx, w.w),
     flip, back)));
 }
@@ -990,7 +1067,8 @@ function renderWordList() {
         h("div", { class: "s", text: w.w }),
         h("div", { class: "m", text: `${w.ko}${w.guess ? ` · 내 추측: ${w.guess}` : ""}` }),
         ukTag(ukOfWord(w)),
-        h("div", { class: "acts" }, canSpeak() ? h("button", { onclick: () => speak(w.w) }, "▶ 듣기") : null, h("span", { class: "box", text: `${w.sec} · 기억 ${w.b || 0}단계` }), del));
+        pronBox(w),
+        h("div", { class: "acts" }, h("span", { class: "box", text: `${w.sec} · 기억 ${w.b || 0}단계` }), del));
     }) : h("p", { class: "empty", text: f === "unknown" && all.length ? "모르는 단어를 모두 외웠어요!" : "아직 모은 단어가 없어요. 리딩에서 모르는 단어에 포스트잇을 붙여 보세요." }))));
 }
 
@@ -1009,7 +1087,36 @@ function startMatchMenu() {
       h("div", { class: "t" }, h("strong", { text: "뜻 고르기" }), h("small", { text: "영어를 보고 뜻 고르기, 뜻을 보고 영어 고르기가 섞여 나와요 (최대 10문제)" })), h("span", { class: "go", text: "→" })),
     h("button", { class: "review", style: "background:var(--surface);color:var(--ink);border:1px solid var(--line)", disabled: pool.length < 2 ? true : null, onclick: () => startPairGame(pool) },
       h("div", { class: "t" }, h("strong", { text: "짝 맞추기" }), h("small", { text: pool.length < 2 ? "단어가 2개 이상 모이면 할 수 있어요" : "영어 단어와 뜻 카드를 짝지어 지워요. 빨리, 실수 없이!" })), h("span", { class: "go", text: "→" })),
+    h("button", { class: "review", style: "background:var(--surface);color:var(--ink);border:1px solid var(--line)", onclick: () => startPronDrill(pool) },
+      h("div", { class: "t" }, h("strong", { text: "발음 따라 읽기" }), h("small", { text: "발음기호를 보고 영국·미국 발음을 들은 뒤 3번씩 따라 말해요" })), h("span", { class: "go", text: "→" })),
     h("button", { class: "btn", onclick: renderWordList }, "내 단어장 보기")));
+}
+function startPronDrill(pool) { MG = { list: shuffle(pool).slice(0, 15), i: 0 }; renderPronDrill(); }
+function renderPronDrill() {
+  view = "reader"; keyHandler = null; stopSpeaking();
+  const w = MG.list[MG.i];
+  if (!w) {
+    app.replaceChildren(h("div", { class: "wrap" }, h("section", { class: "card" },
+      h("div", { class: "meta" }, h("strong", { text: "발음 따라 읽기 완료" })),
+      h("div", { class: "big", text: `${MG.list.length}단어` }),
+      h("div", { class: "row" }, h("button", { class: "btn primary grow", onclick: () => startPronDrill(matchPool()) }, "한 번 더"), h("button", { class: "btn grow", onclick: startMatchMenu }, "다른 게임")))));
+    return;
+  }
+  const go = d => { MG.i = Math.max(0, MG.i + d); renderPronDrill(); };
+  keyHandler = e => { if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); };
+  app.replaceChildren(h("div", { class: "wrap" },
+    h("div", { class: "meta" }, h("strong", { text: "발음 따라 읽기" }), h("span", { text: `${MG.i + 1} / ${MG.list.length}` })),
+    h("section", { class: "card flash" },
+      h("div", { class: "wd", text: w.w }),
+      h("div", { class: "hint", text: shortKo(w.ko) }),
+      pronBox(w, { center: true }),
+      ukTag(ukOfWord(w)),
+      w.ctx ? ctxView(w.ctx, w.w) : null,
+      w.ctx && canSpeak() ? h("button", { class: "linkbtn", style: "align-self:center", onclick: () => speakAccent(w.ctx, "en-GB") }, "▶ 문장으로 듣기") : null),
+    h("div", { class: "row" },
+      h("button", { class: "btn grow", disabled: MG.i === 0 ? true : null, onclick: () => go(-1) }, "← 이전"),
+      h("button", { class: "btn primary grow", onclick: () => go(1) }, MG.i + 1 < MG.list.length ? "다음 →" : "끝내기"))));
+  if (canSpeak()) setTimeout(() => speakAccent(w.w, "en-GB"), 250);
 }
 function koOptions(w, n) {
   const mine = shortKo(w.ko);
@@ -1058,6 +1165,7 @@ function renderQuizGame() {
     fb.replaceChildren(h("div", { class: "feedback " + (ok ? "ok" : "no") },
       h("strong", { text: ok ? "정답!" : "아쉬워요 · 잠시 뒤 다시 나와요" }),
       h("div", { class: "ans", text: `${w.w} = ${w.ko}` }),
+      pronBox(w),
       ukTag(ukOfWord(w))),
       h("button", { class: "btn primary", style: "width:100%;margin-top:10px", onclick: () => { MG.queue.shift(); renderQuizGame(); } }, "다음 →"));
     keyHandler = e => { if (e.key === "Enter") { MG.queue.shift(); renderQuizGame(); } };
@@ -1069,7 +1177,7 @@ function renderQuizGame() {
     h("section", { class: "card" },
       h("div", { class: "hint", text: toKo ? "이 단어의 뜻은?" : "이 뜻의 영어 단어는?" }),
       toKo ? h("div", { class: "flash" }, h("div", { class: "wd", text: w.w })) : h("div", { class: "meaning", style: "text-align:center;padding:12px 0", text: shortKo(w.ko) }),
-      toKo && canSpeak() ? h("button", { class: "play", style: "align-self:center;border:0;background:none;color:var(--brand)", onclick: () => speak(w.w) }, "▶ 발음 듣기") : null,
+      toKo && canSpeak() ? h("button", { class: "play", style: "align-self:center;border:0;background:none;color:var(--brand)", onclick: () => speakAccent(w.w, "en-GB") }, "▶ 발음 듣기") : null,
       toKo && w.ctx ? ctxView(w.ctx, w.w) : null,
       box, fb)));
 }
