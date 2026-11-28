@@ -188,11 +188,15 @@ h2{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);margin
 .readcard{gap:18px}
 .para{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start}
 .pplay{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:26px;height:26px;font-size:10px;color:var(--brand);margin-top:5px;padding:0}
+.para{border-radius:10px;transition:background .2s}
+.para.reading{background:var(--brand-soft);box-shadow:0 0 0 6px var(--brand-soft)}
 .rtext{font-family:var(--f-read);font-size:18px;line-height:1.85;margin:0}
 .w{cursor:pointer;border-radius:3px;padding:1px 0}
 @media (hover:hover){.w:hover{background:var(--surface-2)}}
 .w.on{background:var(--postit);color:var(--postit-ink);box-shadow:0 2px 0 var(--postit-edge)}
-.readbar{position:sticky;bottom:0;z-index:4;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.readbar{position:sticky;bottom:0;z-index:4;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.rabox{flex-basis:100%;align-items:center;gap:8px}
+.rabox .btn{padding:8px 12px;font-size:14px}
 .postit-count{display:inline-flex;align-items:center;gap:8px;font-weight:700}
 .postit-count i{width:16px;height:16px;background:var(--postit);border-radius:2px;box-shadow:0 2px 0 var(--postit-edge);transform:rotate(-4deg)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -247,21 +251,25 @@ if (window.claude && window.claude.use) {
 }
 const canSpeak = () => !!tts || hasWebTTS;
 const canListen = () => !!dict || (!!SR && !webSRBroken);
-let enVoice = null;
-function pickVoice() {
+let enVoice = null, gbVoice;
+function pickVoice(lang) {
   if (!hasWebTTS) return null;
+  if (lang === "en-GB") {
+    if (gbVoice === undefined) { const vs = speechSynthesis.getVoices(); gbVoice = vs.find(v => /en-GB/i.test(v.lang) && /Google|Daniel|Serena|Libby|Sonia|Natural/i.test(v.name)) || vs.find(v => /en-GB/i.test(v.lang)) || null; }
+    if (gbVoice) return gbVoice;
+  }
   if (enVoice) return enVoice;
   const vs = speechSynthesis.getVoices();
   enVoice = vs.find(v => /en-US/i.test(v.lang) && /Google|Samantha|Aria|Jenny|Natural/i.test(v.name)) || vs.find(v => /en-US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
   return enVoice;
 }
-if (hasWebTTS) speechSynthesis.onvoiceschanged = () => { enVoice = null; pickVoice(); };
-function webSpeak(text, rate) {
+if (hasWebTTS) speechSynthesis.onvoiceschanged = () => { enVoice = null; gbVoice = undefined; pickVoice(); };
+function webSpeak(text, rate, lang = "en-US") {
   return new Promise(res => {
     if (!hasWebTTS) return res();
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US"; u.rate = rate; const v = pickVoice(); if (v) u.voice = v;
+    const v = pickVoice(lang); u.lang = v ? v.lang : lang; u.rate = rate; if (v) u.voice = v;
     u.onend = res; u.onerror = res;
     speechSynthesis.speak(u);
   });
@@ -576,6 +584,49 @@ function renderReadHome() {
   app.replaceChildren(h("div", { class: "wrap" }, frag));
 }
 
+// ----- read-along -----
+let RA = null;
+function markReading(i) {
+  const els = app.querySelectorAll(".readcard .para");
+  els.forEach((el, j) => el.classList.toggle("reading", j === i));
+  if (i >= 0 && els[i]) els[i].scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+function raButtons() {
+  const box = $("#raBox"); if (!box) return;
+  const state = !RA ? "idle" : RA.paused ? "paused" : "playing";
+  box.replaceChildren(
+    state === "idle" ? h("button", { class: "btn primary", onclick: () => readAlong(RD ? READ.byId[RD.id][RD.lvl] : [], 0) }, "▶ 장면 전체 듣기")
+      : state === "playing" ? h("button", { class: "btn primary", onclick: raPause }, "⏸ 일시정지")
+      : h("button", { class: "btn primary", onclick: raResume }, "▶ 계속 듣기"),
+    state !== "idle" ? h("button", { class: "btn", onclick: readAlongStop }, "■ 멈춤") : null,
+    rateCtl());
+}
+function readAlongStop() { const had = RA; RA = null; if (had) stopSpeaking(); markReading(-1); raButtons(); }
+function raPause() { if (!RA) return; RA.paused = true; if (tts && RA.cap) tts.pause().catch(() => {}); else if (hasWebTTS) speechSynthesis.pause(); raButtons(); }
+function raResume() { if (!RA) return; RA.paused = false; if (tts && RA.cap) tts.resume().catch(() => {}); else if (hasWebTTS) speechSynthesis.resume(); raButtons(); }
+async function readAlong(paras, start) {
+  if (!paras || !paras.length) return;
+  if (RA) { const old = RA; RA = null; old.cancel = true; }
+  stopSpeaking();
+  const me = { paused: false, cap: !!tts }; RA = me; raButtons();
+  const done = () => { if (RA === me) { RA = null; markReading(-1); raButtons(); } };
+  if (tts) {
+    markReading(start);
+    let off = null;
+    try { off = tts.onLine(({ id }) => { if (RA === me && id) markReading(+id.slice(1)); }); } catch (_) {}
+    try { await tts.speak(paras.slice(start).map((t, i) => ({ text: t, id: "p" + (start + i) })), { language: "en-GB", rate: Math.max(0.7, Math.min(1.5, prefs.rate)) }); }
+    catch (e) { if (e && (e.code === "not_granted" || e.code === "unavailable")) tts = null; }
+    if (typeof off === "function") off();
+    return done();
+  }
+  for (let i = start; i < paras.length; i++) {
+    if (RA !== me) return;
+    markReading(i);
+    await webSpeak(paras[i], prefs.rate, "en-GB");
+  }
+  done();
+}
+
 // ----- reader -----
 function openReader(id, lvl) { RD = { id, lvl, marks: new Map() }; renderReader(); window.scrollTo(0, 0); }
 function postitCount() { return h("span", { class: "postit-count" }, h("i"), h("span", { id: "pcount", text: `포스트잇 ${RD.marks.size}장` })); }
@@ -632,15 +683,15 @@ function origCard(s) {
     RD.marks.size ? h("div", { class: "chips" }, [...RD.marks.entries()].filter(([k]) => !s.vocab.some(([w]) => keyW(w) === k)).map(([k, m]) => h("span", { class: "chip-w on", text: m.w }))) : null);
 }
 function renderReader() {
-  view = "reader"; keyHandler = null; stopSpeaking(); $("#homeBtn").hidden = false;
+  view = "reader"; keyHandler = null; RA = null; stopSpeaking(); $("#homeBtn").hidden = false;
   const s = READ.byId[RD.id];
   const lvSeg = h("div", { class: "seg", role: "group", "aria-label": "난이도" },
     LV_ORDER.map(l => h("button", { "aria-pressed": String(RD.lvl === l), onclick: () => { RD.lvl = l; renderReader(); } }, LV[l].name, doneLv(s.id, l) ? " ✓" : "")));
   const body = [];
   if (RD.lvl === "orig") body.push(origCard(s));
   else body.push(h("section", { class: "card readcard" },
-    s[RD.lvl].map(p => h("div", { class: "para" },
-      canSpeak() ? h("button", { class: "pplay", "aria-label": "이 문단 듣기", onclick: () => speak(p) }, "▶") : h("span"),
+    s[RD.lvl].map((p, i) => h("div", { class: "para" },
+      canSpeak() ? h("button", { class: "pplay", "aria-label": "여기서부터 듣기", title: "여기서부터 듣기", onclick: () => readAlong(s[RD.lvl], i) }, "▶") : h("span"),
       renderPara(p)))));
   if (RD.lvl !== "b1") body.push(dialectBox(s));
   app.replaceChildren(h("div", { class: "wrap" },
@@ -649,8 +700,12 @@ function renderReader() {
     lvSeg,
     h("p", { class: "hook", text: s.hook }),
     RD.lvl !== "orig" ? h("p", { class: "hint", style: "margin:0", text: "모르는 단어를 누르면 노란 포스트잇이 붙어요. 뜻은 다 읽은 뒤에 추측해 봐요." }) : null,
+    RD.lvl !== "orig" && canSpeak() ? h("p", { class: "hint", style: "margin:0", text: "아래 ▶ 장면 전체 듣기를 누르면 영국식 발음으로 읽어 줘요. 지금 읽는 문단에 색이 칠해지니 눈으로 따라가며 들어요. 문단 앞 ▶는 그 문단부터 듣기예요." }) : null,
     body,
-    h("div", { class: "readbar" }, postitCount(), h("span", { style: "flex:1" }), h("button", { class: "btn primary", onclick: startGuess }, "다 읽었어요 →"))));
+    h("div", { class: "readbar" },
+      RD.lvl !== "orig" && canSpeak() ? h("div", { class: "row rabox", id: "raBox" }) : null,
+      postitCount(), h("span", { style: "flex:1" }), h("button", { class: "btn primary", onclick: () => { readAlongStop(); startGuess(); } }, "다 읽었어요 →"))));
+  raButtons();
 }
 
 // ----- guess -----
@@ -1070,7 +1125,7 @@ function renderHome() {
   stopSpeaking();
   $("#homeBtn").hidden = true;
   if (prefs.area === "notes") return renderNotes();
-  if (prefs.area === "read") return renderReadHome();
+  if (prefs.area === "read") { if (typeof readAlongStop === "function" && RA) readAlongStop(); return renderReadHome(); }
   const bookRecs = Object.entries(store.items).filter(([k]) => k[0] !== "n").map(([, r]) => r);
   const seen = bookRecs.length;
   const mastered = bookRecs.filter(r => r.b >= 4).length;
@@ -1182,7 +1237,7 @@ function metaRow(it) {
   return h("div", { class: "meta" }, h("span", { class: "no", text: `${it.sec === "c" ? "" : "구동사 "}${pad(it.no)}` }), it.tag ? h("span", { class: "badge", text: "기출 " + it.tag }) : null);
 }
 function rateCtl() {
-  return h("div", { class: "rate" }, "속도", [0.8, 1, 1.2].map(r => h("button", { "aria-pressed": String(prefs.rate === r), onclick: e => { prefs.rate = r; save(); e.currentTarget.parentNode.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); } }, r + "×")));
+  return h("div", { class: "rate" }, "속도", [0.8, 1, 1.2].map(r => h("button", { "aria-pressed": String(prefs.rate === r), onclick: e => { prefs.rate = r; save(); try { tts && tts.setRate && tts.setRate(r); } catch (_) {} e.currentTarget.parentNode.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); } }, r + "×")));
 }
 function sentenceWithGap(it, gapEl) {
   return h("div", { class: "sent" }, it.ex.slice(0, it.a), gapEl, it.ex.slice(it.b));
