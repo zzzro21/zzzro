@@ -270,8 +270,11 @@ function webSpeak(text, rate, lang = "en-US") {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     const v = pickVoice(lang); u.lang = v ? v.lang : lang; u.rate = rate; if (v) u.voice = v;
-    u.onend = res; u.onerror = res;
+    let started = false;
+    u.onstart = () => { started = true; };
+    u.onend = () => res({}); u.onerror = () => res({ failed: !started });
     speechSynthesis.speak(u);
+    setTimeout(() => { if (!started && !speechSynthesis.speaking) { speechSynthesis.cancel(); res({ failed: true }); } }, 4000);
   });
 }
 function speak(text) {
@@ -591,16 +594,19 @@ function markReading(i) {
   els.forEach((el, j) => el.classList.toggle("reading", j === i));
   if (i >= 0 && els[i]) els[i].scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
+const NO_AUDIO = "이 화면에서는 소리를 낼 수 없어요. 휴대폰이나 컴퓨터의 Chrome·Safari 브라우저로 이 링크를 열면 들을 수 있어요. 소리가 꺼져 있지 않은지도 확인해 주세요.";
+function showAudioNote() { const n = $("#raNote"); if (n) { n.hidden = false; n.textContent = NO_AUDIO; } }
 function raButtons() {
   const box = $("#raBox"); if (!box) return;
-  if (!canSpeak()) { box.replaceChildren(h("span", { class: "hint", text: "이 화면에서는 소리를 낼 수 없어요. Chrome이나 Safari 브라우저로 이 링크를 열면 들을 수 있어요." })); return; }
+  if (!canSpeak()) { box.replaceChildren(h("button", { class: "btn primary", onclick: showAudioNote }, "▶ 장면 전체 듣기"), h("p", { class: "hint", id: "raNote", hidden: true, style: "margin:0;flex-basis:100%" })); return; }
   const state = !RA ? "idle" : RA.paused ? "paused" : "playing";
   box.replaceChildren(
     state === "idle" ? h("button", { class: "btn primary", onclick: () => readAlong(RD ? READ.byId[RD.id][RD.lvl] : [], 0) }, "▶ 장면 전체 듣기")
       : state === "playing" ? h("button", { class: "btn primary", onclick: raPause }, "⏸ 일시정지")
       : h("button", { class: "btn primary", onclick: raResume }, "▶ 계속 듣기"),
     state !== "idle" ? h("button", { class: "btn", onclick: readAlongStop }, "■ 멈춤") : null,
-    rateCtl());
+    rateCtl(),
+    h("p", { class: "hint", id: "raNote", hidden: true, style: "margin:0;flex-basis:100%" }));
 }
 function readAlongStop() { const had = RA; RA = null; if (had) stopSpeaking(); markReading(-1); raButtons(); }
 function raPause() { if (!RA) return; RA.paused = true; if (tts && RA.cap) tts.pause().catch(() => {}); else if (hasWebTTS) speechSynthesis.pause(); raButtons(); }
@@ -623,7 +629,8 @@ async function readAlong(paras, start) {
   for (let i = start; i < paras.length; i++) {
     if (RA !== me) return;
     markReading(i);
-    await webSpeak(paras[i], prefs.rate, "en-GB");
+    const r = await webSpeak(paras[i], prefs.rate, "en-GB");
+    if (r && r.failed && RA === me) { readAlongStop(); showAudioNote(); return; }
   }
   done();
 }
@@ -692,7 +699,7 @@ function renderReader() {
   if (RD.lvl === "orig") body.push(origCard(s));
   else body.push(h("section", { class: "card readcard" },
     s[RD.lvl].map((p, i) => h("div", { class: "para" },
-      canSpeak() ? h("button", { class: "pplay", "aria-label": "여기서부터 듣기", title: "여기서부터 듣기", onclick: () => readAlong(s[RD.lvl], i) }, "▶") : h("span"),
+      h("button", { class: "pplay", "aria-label": "여기서부터 듣기", title: "여기서부터 듣기", onclick: () => canSpeak() ? readAlong(s[RD.lvl], i) : showAudioNote() }, "▶"),
       renderPara(p)))));
   if (RD.lvl !== "b1") body.push(dialectBox(s));
   app.replaceChildren(h("div", { class: "wrap" },
