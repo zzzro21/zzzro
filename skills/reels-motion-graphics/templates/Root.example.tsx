@@ -16,6 +16,7 @@ import { PopTeaser, popTeaserDefaults, popTeaserDuration } from "./PopTeaser";
 import { TalkingOverlay, talkingOverlayDefaults, talkingOverlayDuration } from "./TalkingOverlay";
 import { CutoutStage, cutoutStageDefaults, cutoutStageDuration } from "./CutoutStage";
 import { DossierNews, dossierNewsDefaults, dossierNewsDuration } from "./DossierNews";
+import { AppWalkthrough, appWalkthroughDefaults, appWalkthroughDuration } from "./AppWalkthrough";
 import { ChapterCard, chapterCardDefaults, LowerThird, lowerThirdDefaults } from "./LongformKit";
 // 채널(brand.ts)에 따라 크기가 자동으로 바뀜
 const v = { fps: PROFILE.fps, width: PROFILE.width, height: PROFILE.height };
@@ -38,4 +39,5 @@ export const RemotionRoot = () => (<>
   <Composition id="TalkingOverlay" component={TalkingOverlay} durationInFrames={talkingOverlayDuration(talkingOverlayDefaults)} {...v} defaultProps={talkingOverlayDefaults} calculateMetadata={({ props }) => ({ durationInFrames: talkingOverlayDuration(props) })} />
   <Composition id="CutoutStage" component={CutoutStage} durationInFrames={cutoutStageDuration(cutoutStageDefaults)} {...v} defaultProps={cutoutStageDefaults} calculateMetadata={({ props }) => ({ durationInFrames: cutoutStageDuration(props) })} />
   <Composition id="DossierNews" component={DossierNews} durationInFrames={dossierNewsDuration(dossierNewsDefaults)} {...v} defaultProps={dossierNewsDefaults} />
+  <Composition id="AppWalkthrough" component={AppWalkthrough} durationInFrames={appWalkthroughDuration(appWalkthroughDefaults)} {...v} defaultProps={appWalkthroughDefaults} />
 </>);

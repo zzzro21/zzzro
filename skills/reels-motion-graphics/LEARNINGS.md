@@ -78,6 +78,7 @@
 | 효과음을 박자 분석해 착지 순간에 | 클로드는 소리를 못 듣지만 파형 숫자로 맞춘다 → `tools/synth_sfx.py` |
 | Lernok 제로샷, 이미지 에셋 0 | 코드 영상 = 세밀한 제어 + 결정적 출력 → 교육용 최적 |
 | 일본 팝 티저 | 1.5초 컷, 외곽선 팝 글자 → `PopTeaser` (단, 인스타 본편은 덮지 말 것) |
+| 도구 소개 릴스 ('클로드 영상편집 무료 프로그램') | 고정 제목 배지 + 챕터 진행 표시 + UI 패널(목록 확대 → 터미널 설치 체크 → 전후 비교) + 아래 말하는 사람·2줄 자막. 얼굴이 위면 패널을 아래로 → `AppWalkthrough`, `references/app-walkthrough.md` |
 | 뉴스 해설 + 영어 공부 릴스 (1·2부) | 흑백 '기밀 문서' 톤, 자막 3겹(한국어 노랑 / 영어 원문 덩어리 / 단어장), 조준선 라벨·가린 메모·점 지구본·큰 숫자·한 단어 인용 → `DossierNews`, `references/dossier-news.md` |
 | 대포 도록 원본 | 양피지 도록 페이지, 동판화 도면, 1/50 슬로모션 → 대포 v2 아티팩트 |
 | 효과 시연 릴스 2편 (orr.design 글자 12종 · justyn.ai 20종) | 효과 **이름 사전**. 같은 문장으로 나란히 보여 주면 고르기 쉬움, 진행 목록 "06/20" 을 띄우면 빠른 나열도 덜 어지러움, 사람 촬영본을 바꾸는 효과(지폐·신문·만화)가 더 눈에 걸림 → `references/effect-catalogs-2026-11.md` |
@@ -100,6 +101,7 @@
 | 분류 | 템플릿 |
 | --- | --- |
 | 인스타 토킹 | `TalkingOverlay` (자막·스티커·말풍선·검색창·카운터) + `InfoWidgets` (위젯 8종) + `CutoutStage` (배경 교체·뒤 글자) |
+| 도구·프로그램 소개 | `AppWalkthrough` (제목 배지·챕터 진행·목록/터미널/전후 비교 패널) |
 | 뉴스·영어 공부 | `DossierNews` (조준선·메모·지구본·숫자·인용 + 3겹 자막) |
 | 숏폼 그래픽 | `KineticHook` · `BeatDayAnswer` · `StatsLaunch` · `PopTeaser` |
 | 효과 라이브러리 | `PhysicsWords`(Matter) · `SketchDiagram`(Rough) · `PixiGlitch`(Pixi) · `AnimeTimeline`(Anime) · `BrushHighlight`(p5.brush) · `ThinkingOrbs` |

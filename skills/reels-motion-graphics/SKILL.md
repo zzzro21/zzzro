@@ -81,6 +81,7 @@ Remotion API 사용법은 `remotion-best-practices` 스킬을 따르고, 이 문
 | 예고, 티저, 본편 홍보, 무료자료 홍보 (인스타) | — | `templates/PopTeaser.tsx` |
 | 내 촬영본 위 자막·스티커·말풍선·검색창 | — | `templates/TalkingOverlay.tsx` (투명 렌더 또는 합성) |
 | 뉴스 해설, 시사, 영어 원문 + 단어장, 기밀 문서 톤 | — | `templates/DossierNews.tsx` |
+| 프로그램·도구 소개, 설치 과정, 전후 비교 | — | `templates/AppWalkthrough.tsx` |
 | 배경 교체, 사람 뒤로 지나가는 글자, 누끼 | MediaPipe (`tools/person_matte.py`) | `templates/CutoutStage.tsx` |
 
 ### BGM · 비트 싱크
