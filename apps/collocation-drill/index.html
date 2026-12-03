@@ -269,6 +269,11 @@ h2{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);margin
 .bub-ko{font-size:13px;color:var(--ink-2)}
 .bub .linkbtn{align-self:flex-start}
 .fixnote{align-self:flex-end;max-width:86%;border-left:3px solid var(--badge);padding:6px 10px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.hf-on{border-color:var(--brand)}
+.hf-dot{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.hf-dot.live{background:var(--bad);box-shadow:0 0 0 4px var(--bad-soft)}
+@media (prefers-reduced-motion:no-preference){.hf-dot.live{animation:hfpulse 1.2s ease-in-out infinite}@keyframes hfpulse{50%{box-shadow:0 0 0 8px var(--bad-soft)}}}
+.sugg .sugg-i{display:flex;flex-direction:column;gap:2px;padding-top:8px;border-top:1px solid var(--line)}
 .loading{padding:60px 0;text-align:center;color:var(--ink-3)}
 @media (max-width:420px){.levels{grid-template-columns:1fr}.lv{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.phrase{font-size:23px}.sent{font-size:18px}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{transform:translateY(4px);opacity:.6}to{transform:none;opacity:1}}}
@@ -370,6 +375,13 @@ function speak(text) {
   return webSpeak(text, rate, es ? "es-ES" : "en-US");
 }
 function stopSpeaking() { try { tts && tts.stop(); } catch (e) {} if (hasWebTTS) speechSynthesis.cancel(); }
+// Phones only let a page start sound from a tap; speaking a silent line during a tap unlocks later speech.
+let audioUnlocked = false;
+function unlockAudio() {
+  if (!hasWebTTS) return;
+  try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); audioUnlocked = true; } catch (_) {}
+}
+document.addEventListener("pointerdown", () => { if (!audioUnlocked) unlockAudio(); }, { capture: true });
 
 // listen(onUpdate) must be called synchronously from a click. Returns {stop}.
 function listen(onUpdate, onDone) {
@@ -2094,10 +2106,10 @@ function renderScript() {
   area.scrollIntoView({ block: "end", behavior: "smooth" });
 }
 // shared: a mic button (if available) plus a text box
-function micOrType(input, done, withAnswer = true) {
+function micOrType(input, done, withAnswer = true, noMic = false) {
   const row = h("div", { class: "row", style: "align-items:center" });
   const heard = h("div", { class: "heard" });
-  if (canListen()) {
+  if (canListen() && !noMic) {
     let rec = null;
     const mic = h("button", { class: "btn primary" }, "● 말하기");
     mic.addEventListener("click", () => {
@@ -2120,6 +2132,8 @@ function micOrType(input, done, withAnswer = true) {
 
 // --- free conversation with an AI neighbour ---
 async function startChat(sc) {
+  unlockAudio();
+  hfStop();
   CH = { sc, lang: stLang(), msgs: [], fixes: [], busy: false, ended: false };
   $("#homeBtn").hidden = false;
   renderChat();
@@ -2129,7 +2143,11 @@ const ROLE_EN = { elevator: "a friendly neighbour in the lift", weather: "a frie
 async function chatTurn(userText) {
   if (sampleCap === undefined) sampleCap = window.claude && window.claude.use ? await window.claude.use("sample") : null;
   if (!sampleCap) { CH.error = "이 화면에서는 AI 대화를 할 수 없어요. claude.ai에서 로그인한 상태로 열면 돼요. 대본 연습은 여기서도 할 수 있어요."; renderChat(); return; }
-  if (userText) CH.msgs.push({ who: "M", t: userText });
+  if (userText) {
+    const m = { who: "M", t: userText };
+    (CH.suggest || []).forEach(s => { const exp = words(s.t); if (!exp.length) return; const sc = lcsMatch(exp, words(userText)).filter(Boolean).length / Math.max(exp.length, words(userText).length); if (sc >= 0.6 && (!m.match || sc > m.match.score)) m.match = { t: s.t, score: sc }; });
+    CH.msgs.push(m);
+  }
   CH.busy = true; renderChat();
   const L = CH.lang === "es" ? "Spanish" : "English";
   const level = CH.lang === "es" ? "A1 beginner: very short, simple present-tense sentences, common words" : "B1: friendly, natural everyday English, short sentences";
@@ -2143,16 +2161,16 @@ ${facts}
 Conversation so far:
 ${transcript}
 Reply with JSON only, no other text:
-{"reply": "your next line in your role", "reply_ko": "Korean translation", "fix": "if the learner's last message had a mistake or sounded unnatural, a corrected natural version in ${L}; otherwise empty", "tip": "if fix is not empty, one short Korean explanation; otherwise empty", "suggest": ["3 short possible replies the learner could say next, in ${L}"]}`;
+{"reply": "your next line in your role", "reply_ko": "Korean translation", "fix": "if the learner's last message had a mistake or sounded unnatural, a corrected natural version in ${L}; otherwise empty", "tip": "if fix is not empty, one short Korean explanation; otherwise empty", "suggest": [{"t": "a short natural reply the learner could say next, in ${L}", "ko": "Korean meaning"}, {"t": "...", "ko": "..."}, {"t": "...", "ko": "..."}]}`;
   try {
     const v = await sampleCap.json(prompt, { modelTier: "quick", cache: false });
     if (!v || typeof v.reply !== "string") throw new Error("format");
     if (userText && v.fix && norm(v.fix) !== norm(userText)) { CH.msgs[CH.msgs.length - 1].fix = String(v.fix).slice(0, 300); CH.msgs[CH.msgs.length - 1].tip = String(v.tip || "").slice(0, 200); CH.fixes.push({ said: userText, fix: String(v.fix).slice(0, 300), tip: String(v.tip || "") }); }
     CH.msgs.push({ who: "N", t: v.reply.slice(0, 400), ko: String(v.reply_ko || "").slice(0, 400) });
-    CH.suggest = Array.isArray(v.suggest) ? v.suggest.filter(x => typeof x === "string").slice(0, 3).map(x => x.slice(0, 160)) : [];
+    CH.suggest = Array.isArray(v.suggest) ? v.suggest.map(x => typeof x === "string" ? { t: x, ko: "" } : x && typeof x.t === "string" ? { t: x.t, ko: String(x.ko || "") } : null).filter(Boolean).slice(0, 3).map(x => ({ t: x.t.slice(0, 160), ko: x.ko.slice(0, 160) })) : [];
     CH.error = "";
     CH.busy = false; renderChat();
-    if (canSpeak()) speakAccent(v.reply, stVoice(CH.lang));
+    await sayReply(v.reply);
   } catch (e) {
     if (e && e.code === "not_granted") sampleCap = null;
     CH.busy = false; CH.error = e && e.code === "rate_limited" ? "요청이 많아요. 잠시 후 다시 보내 주세요." : "답을 받지 못했어요. 다시 보내 주세요.";
@@ -2165,7 +2183,8 @@ function renderChat() {
   BUB_ROLE = CH.sc.role || "이웃";
   CH.msgs.forEach(m => {
     const b = bubble(m.who, m.t, m.ko, CH.lang);
-    if (m.who === "N" && canSpeak()) b.append(h("button", { class: "linkbtn", onclick: () => speakAccent(m.t, stVoice(CH.lang)) }, "▶"));
+    if (m.match) b.append(h("div", { class: "bub-ko", text: `예시 문장 따라 읽기 ${Math.round(m.match.score * 100)}%` }));
+    if (m.who === "N" && canSpeak()) b.append(h("button", { class: "linkbtn", onclick: () => speakAccent(m.t, stVoice(CH.lang)) }, "▶ 듣기"));
     log.append(b);
     if (m.fix) log.append(h("div", { class: "fixnote" }, h("strong", { text: "이렇게 말하면 더 자연스러워요" }), W("div", { class: "sent", style: "font-size:16px" }, m.fix, CH.lang), m.tip ? h("div", { class: "hint", text: m.tip }) : null,
       canSpeak() ? h("button", { class: "linkbtn", onclick: () => speakAccent(m.fix, stVoice(CH.lang)) }, "▶ 듣기") : null));
@@ -2184,15 +2203,117 @@ function renderChat() {
   } else if (!CH.busy && CH.msgs.length) {
     const input = h("input", { class: "field", id: "chatIn", autocomplete: "off", placeholder: CH.lang === "es" ? "스페인어로 대답해 보세요" : "영어로 대답해 보세요" });
     area.append(
-      CH.suggest && CH.suggest.length ? h("div", { class: "col", style: "gap:6px" }, h("div", { class: "hint", text: "막히면 골라서 말해 보세요 (누르면 입력 칸에 들어가요)" }),
-        h("div", { class: "chips" }, CH.suggest.map(s => h("button", { class: "chip-w", style: "font-family:var(--f-ui);font-size:14px", onclick: () => { input.value = s; input.focus(); if (canSpeak()) speakAccent(s, stVoice(CH.lang)); } }, s)))) : null,
-      micOrType(input, said => { if (said) chatTurn(said); }, false),
-      h("button", { class: "btn", onclick: () => { CH.ended = true; renderChat(); } }, "대화 끝내기"));
-  }
+      CH.suggest && CH.suggest.length ? h("div", { class: "card sugg", style: "gap:8px" },
+        h("strong", { style: "font-size:14px", text: "이렇게 말해 볼 수 있어요" }),
+        h("div", { class: "hint", text: HF ? "예시를 따라 읽어도 되고, 내 방식으로 말해도 돼요. 말을 멈추면 자동으로 보내요." : "예시를 따라 읽어도 되고, 내 방식으로 말하거나 써도 돼요." }),
+        CH.suggest.map(s => h("div", { class: "sugg-i" },
+          W("div", { class: "sent", style: "font-size:16px" }, s.t, CH.lang),
+          s.ko ? h("div", { class: "hint", text: s.ko }) : null,
+          h("div", { class: "row", style: "gap:10px" },
+            canSpeak() ? h("button", { class: "linkbtn", onclick: () => sayModel(s.t) }, "▶ 들어 보기") : null,
+            !HF ? h("button", { class: "linkbtn", onclick: () => { input.value = s.t; input.focus(); } }, "입력 칸에 넣기") : null)))) : null,
+      hfPanel(),
+      HF ? h("div", { class: "hint", text: "자동 대화 중에도 아래에 직접 써서 보낼 수 있어요." }) : null,
+      micOrType(input, said => { if (said) { unlockAudio(); chatTurn(said); } }, false, !!HF),
+      h("button", { class: "btn", onclick: () => { hfStop(); CH.ended = true; renderChat(); } }, "대화 끝내기"));
+  } else if (CH.busy && HF) area.append(hfPanel());
+  if (CH.audioNote) area.prepend(h("div", { class: "feedback no" }, h("span", { text: CH.audioNote }),
+    h("button", { class: "btn primary", onclick: () => { const last = [...CH.msgs].reverse().find(m => m.who === "N"); CH.audioNote = ""; if (last) speakAccent(last.t, stVoice(CH.lang)); renderChat(); } }, "▶ 들어 보기")));
+  if (!canSpeak()) area.prepend(h("p", { class: "hint", style: "margin:0", text: NO_AUDIO }));
   app.replaceChildren(h("div", { class: "wrap" },
     h("div", { class: "meta" }, h("strong", { text: CH.sc.ko }), h("span", { class: "chip", text: (CH.lang === "es" ? "스페인어" : "영어") + " · AI " + (CH.sc.role || "이웃") })),
     log, area));
   area.scrollIntoView({ block: "end" });
+}
+
+// ----- hands-free conversation -----
+// HF.kind: "dict" keeps Claude dictation open for the whole chat and speaks with the device voice
+// (Claude's own voice cannot speak while dictation listens); "sr" restarts browser recognition after each reply.
+let HF = null;
+const HF_SILENCE_MS = 1600;
+function hfPanel() {
+  if (!HF) {
+    const can = (dict && hasWebTTS) || (SR && !webSRBroken);
+    return h("div", { class: "card", style: "gap:6px" },
+      h("button", { class: "btn primary", disabled: can ? null : true, onclick: hfStart }, "자동 대화 시작"),
+      h("p", { class: "hint", style: "margin:0", text: can ? "버튼을 누르지 않고 말로만 대화해요. 상대 말이 끝나면 알아서 듣고, 내가 말을 멈추면 자동으로 보내요. 이어폰을 쓰면 더 잘 돼요." : "이 화면에서는 자동 대화를 할 수 없어요. 컴퓨터의 Chrome 브라우저나 Claude 데스크톱 앱에서 claude.ai로 열면 돼요." }));
+  }
+  return h("div", { class: "card hf-on", style: "gap:6px" },
+    h("div", { class: "row", style: "align-items:center;gap:8px" }, h("span", { class: "hf-dot" + (HF.listening && !CH.busy && !HF.speaking ? " live" : "") }),
+      h("strong", { id: "hfState", text: CH.busy ? "상대가 생각하는 중…" : HF.speaking ? "상대가 말하는 중…" : HF.listening ? "듣고 있어요. 말해 보세요" : "준비 중…" })),
+    h("div", { class: "heard", id: "hfHeard", text: HF.buf || "" }),
+    h("button", { class: "btn", onclick: () => { hfStop(); renderChat(); } }, "자동 대화 끄기"));
+}
+function hfUpdate() {
+  const s = $("#hfState"), hd = $("#hfHeard");
+  if (s) s.textContent = CH.busy ? "상대가 생각하는 중…" : HF && HF.speaking ? "상대가 말하는 중…" : HF && HF.listening ? "듣고 있어요. 말해 보세요" : "준비 중…";
+  if (hd && HF) hd.textContent = HF.buf || "";
+  const dot = document.querySelector(".hf-dot"); if (dot) dot.classList.toggle("live", !!(HF && HF.listening && !CH.busy && !HF.speaking));
+}
+function hfStart() {
+  unlockAudio();
+  if (dict && hasWebTTS) {
+    HF = { kind: "dict", buf: "", partial: "", listening: false, speaking: false, quietUntil: 0, timer: null, offs: [] };
+    const h0 = HF;
+    const heardSomething = () => {
+      clearTimeout(h0.timer);
+      h0.timer = setTimeout(() => { const t = (h0.buf + " " + h0.partial).trim(); if (t && HF === h0 && !CH.busy && !h0.speaking) { h0.buf = ""; h0.partial = ""; chatTurn(t); } }, HF_SILENCE_MS);
+    };
+    const ignoring = () => h0.speaking || CH.busy || Date.now() < h0.quietUntil;
+    h0.offs.push(dict.onPartial(({ text }) => { if (ignoring()) return; h0.partial = text; hfUpdate(); if (text) heardSomething(); }));
+    h0.offs.push(dict.onFinal(({ text }) => { if (ignoring()) return; h0.buf = (h0.buf ? h0.buf + text : text.trim()); h0.partial = ""; hfUpdate(); heardSomething(); }));
+    h0.offs.push(dict.onState(({ state, reason }) => {
+      if (HF !== h0) return;
+      h0.listening = state === "listening";
+      if (state === "idle") { const why = reason; hfStop(); CH.audioNote = why === "not_granted" ? "마이크를 쓸 수 없어 자동 대화를 멈췄어요." : why === "hidden" ? "화면을 벗어나서 자동 대화를 멈췄어요. 다시 시작해 주세요." : "자동 대화가 멈췄어요. 다시 시작할 수 있어요."; }
+      renderChat();
+    }));
+    dict.start({ language: CH.lang === "es" ? "es" : "en" }).catch(e => { if (HF === h0) { hfStop(); CH.audioNote = e && e.code === "not_granted" ? "마이크 권한이 없어 자동 대화를 할 수 없어요." : "자동 대화를 시작하지 못했어요."; renderChat(); } });
+    renderChat();
+    return;
+  }
+  if (SR && !webSRBroken) {
+    HF = { kind: "sr", buf: "", listening: false, speaking: false };
+    renderChat();
+    hfListenOnce();
+  }
+}
+function hfListenOnce() {
+  if (!HF || HF.kind !== "sr" || CH.busy || HF.speaking || CH.ended) return;
+  const h0 = HF; const prev = LANG; LANG = CH.lang;
+  h0.listening = true; hfUpdate();
+  h0.rec = listen(t => { h0.buf = t; hfUpdate(); }, (text, err) => {
+    h0.listening = false; h0.rec = null;
+    if (HF !== h0) return;
+    if (text) { h0.buf = ""; chatTurn(text); return; }
+    if (err && webSRBroken) { hfStop(); CH.audioNote = "마이크를 쓸 수 없어 자동 대화를 멈췄어요."; renderChat(); return; }
+    setTimeout(hfListenOnce, 300); // nothing heard: keep listening
+  });
+  LANG = prev;
+}
+function hfStop() {
+  if (!HF) return;
+  const h0 = HF; HF = null;
+  clearTimeout(h0.timer);
+  (h0.offs || []).forEach(f => { try { f(); } catch (_) {} });
+  if (h0.kind === "dict" && dict) dict.stop().catch(() => {});
+  if (h0.rec) try { h0.rec.stop(); } catch (_) {}
+}
+// Play a model sentence without the mic hearing it as the learner's answer.
+async function sayModel(text) {
+  if (HF) { HF.speaking = true; hfUpdate(); await webSpeak(text, prefs.rate, stVoice(CH.lang)); if (HF) { HF.speaking = false; HF.quietUntil = Date.now() + 700; hfUpdate(); } }
+  else speakAccent(text, stVoice(CH.lang));
+}
+async function sayReply(text) {
+  if (!canSpeak()) { if (HF && HF.kind === "sr") hfListenOnce(); return; }
+  let r;
+  if (HF) {
+    HF.speaking = true; hfUpdate();
+    r = await webSpeak(text, prefs.rate, stVoice(CH.lang));
+    if (HF) { HF.speaking = false; HF.quietUntil = Date.now() + 700; hfUpdate(); }
+  } else r = await speakAccent(text, stVoice(CH.lang));
+  if (r && r.failed) { CH.audioNote = "자동으로 소리가 나지 않았어요. 아래 버튼을 눌러 들어 보세요."; renderChat(); }
+  if (HF && HF.kind === "sr") hfListenOnce();
 }
 
 // ---------- level copy ----------
@@ -2247,6 +2368,7 @@ function audioHints(mode) {
   ];
 }
 function renderHome() {
+  if (typeof hfStop === "function") hfStop();
   view = "home"; S = null; LANG = "en";
   stopSpeaking();
   $("#homeBtn").hidden = true;
