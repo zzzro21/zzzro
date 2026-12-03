@@ -1,94 +1,1432 @@
 {
-"scenarios": [
- {"id": "elevator", "ko": "엘리베이터에서 인사", "desc": "아침에 엘리베이터에서 이웃을 만났어요.",
-  "en": [
-   ["N", "Morning! Off to work already?", "안녕하세요! 벌써 출근하세요?"],
-   ["M", "Good morning! Yes, I'm running a bit late today.", "안녕하세요! 네, 오늘 좀 늦었어요."],
-   ["N", "Oh no. The traffic is terrible on Mondays.", "아이고. 월요일은 길이 엄청 막히죠."],
-   ["M", "I know. I think I'll take the subway instead.", "그러게요. 오늘은 지하철을 타려고요."],
-   ["N", "Good idea. Have a nice day!", "좋은 생각이에요. 좋은 하루 보내세요!"],
-   ["M", "Thanks, you too! See you later.", "고마워요, 당신도요! 또 봬요."]],
-  "es": [
-   ["N", "¡Buenos días! ¿Ya vas al trabajo?", "안녕하세요! 벌써 출근해요?"],
-   ["M", "¡Buenos días! Sí, hoy llego un poco tarde.", "안녕하세요! 네, 오늘 좀 늦었어요."],
-   ["N", "¡Uf! Los lunes hay mucho tráfico.", "에휴! 월요일엔 차가 많이 막혀요."],
-   ["M", "Sí. Hoy voy en metro.", "네. 오늘은 지하철 타고 가요."],
-   ["N", "Buena idea. ¡Que tengas un buen día!", "좋은 생각이에요. 좋은 하루 보내요!"],
-   ["M", "¡Gracias, igualmente! Hasta luego.", "고마워요, 당신도요! 또 봐요."]]},
- {"id": "weather", "ko": "날씨 이야기", "desc": "현관 앞에서 이웃과 날씨 얘기를 해요.",
-  "en": [
-   ["N", "Lovely weather today, isn't it?", "오늘 날씨 참 좋죠?"],
-   ["M", "Yes, it's beautiful! Finally some sunshine.", "네, 정말 좋아요! 드디어 해가 났네요."],
-   ["N", "I heard it's going to rain this weekend, though.", "그런데 이번 주말엔 비 온다고 하더라고요."],
-   ["M", "Really? I was planning to go hiking.", "정말요? 등산 가려고 했는데."],
-   ["N", "Maybe go on Friday instead?", "금요일에 가는 건 어때요?"],
-   ["M", "That's a good idea. Thanks for the tip!", "좋은 생각이네요. 알려 줘서 고마워요!"]],
-  "es": [
-   ["N", "¡Qué buen tiempo hace hoy!", "오늘 날씨 정말 좋네요!"],
-   ["M", "¡Sí, hace sol! Me encanta.", "네, 해가 났어요! 너무 좋아요."],
-   ["N", "Pero el fin de semana va a llover.", "그런데 주말엔 비가 온대요."],
-   ["M", "¿De verdad? Quiero ir a la montaña.", "정말요? 산에 가고 싶은데."],
-   ["N", "¿Por qué no vas el viernes?", "금요일에 가는 건 어때요?"],
-   ["M", "¡Buena idea! Gracias.", "좋은 생각이에요! 고마워요."]]},
- {"id": "weekend", "ko": "주말 계획", "desc": "금요일 저녁, 복도에서 이웃이 말을 걸어요.",
-  "en": [
-   ["N", "Any plans for the weekend?", "주말에 계획 있어요?"],
-   ["M", "Not really. I'm just going to relax at home.", "별로요. 그냥 집에서 쉬려고요."],
-   ["N", "That sounds nice. We're having a barbecue on Saturday.", "좋네요. 저희는 토요일에 바비큐를 해요."],
-   ["M", "Oh, that sounds fun!", "오, 재밌겠네요!"],
-   ["N", "Why don't you join us? Around six?", "같이 하실래요? 여섯 시쯤?"],
-   ["M", "I'd love to. Can I bring anything?", "좋아요. 뭐 가져갈까요?"]],
-  "es": [
-   ["N", "¿Qué vas a hacer el fin de semana?", "주말에 뭐 할 거예요?"],
-   ["M", "Nada especial. Voy a descansar en casa.", "특별한 건 없어요. 집에서 쉴 거예요."],
-   ["N", "¡Qué bien! Nosotros vamos a hacer una barbacoa el sábado.", "좋네요! 저희는 토요일에 바비큐를 할 거예요."],
-   ["M", "¡Qué divertido!", "재밌겠네요!"],
-   ["N", "¿Quieres venir? ¿A las seis?", "올래요? 여섯 시에?"],
-   ["M", "¡Claro que sí! ¿Llevo algo?", "물론이죠! 뭐 가져갈까요?"]]},
- {"id": "dog", "ko": "강아지 산책 중", "desc": "공원에서 강아지를 산책시키는 이웃을 만났어요.",
-  "en": [
-   ["N", "Hi there! Is this your dog?", "안녕하세요! 이 강아지 당신 개예요?"],
-   ["M", "Yes, this is Coco. She's very friendly.", "네, 코코예요. 아주 순해요."],
-   ["N", "She's so cute! How old is she?", "너무 귀여워요! 몇 살이에요?"],
-   ["M", "She's three. Do you have a dog too?", "세 살이에요. 강아지 키우세요?"],
-   ["N", "No, but I'd love one someday.", "아니요, 그래도 언젠가 꼭 키우고 싶어요."],
-   ["M", "You can walk with us anytime!", "언제든 같이 산책해요!"]],
-  "es": [
-   ["N", "¡Hola! ¿Es tu perro?", "안녕하세요! 당신 개예요?"],
-   ["M", "Sí, se llama Coco. Es muy simpática.", "네, 이름은 코코예요. 아주 순해요."],
-   ["N", "¡Qué bonita! ¿Cuántos años tiene?", "너무 예뻐요! 몇 살이에요?"],
-   ["M", "Tiene tres años. ¿Tienes perro?", "세 살이에요. 강아지 있어요?"],
-   ["N", "No, pero me encantan los perros.", "아니요, 그래도 개를 정말 좋아해요."],
-   ["M", "¡Puedes pasear con nosotros!", "우리랑 같이 산책해도 돼요!"]]},
- {"id": "parcel", "ko": "택배 맡아 주기", "desc": "이웃이 내 택배를 대신 받아 줬어요.",
-  "en": [
-   ["N", "Hi! I've got a parcel for you. The courier left it with me.", "안녕하세요! 택배가 저희 집에 와 있어요. 기사님이 맡기고 가셨어요."],
-   ["M", "Oh, thank you so much! I was out all day.", "어머, 정말 고마워요! 하루 종일 밖에 있었거든요."],
-   ["N", "No problem. Here you go.", "별말씀을요. 여기 있어요."],
-   ["M", "That's really kind of you.", "정말 친절하시네요."],
-   ["N", "Anytime. We have to help each other!", "언제든지요. 서로 도와야죠!"],
-   ["M", "Let me know if I can ever do the same for you.", "저도 도울 일 있으면 꼭 말씀하세요."]],
-  "es": [
-   ["N", "¡Hola! Tengo un paquete para ti.", "안녕하세요! 당신 택배가 있어요."],
-   ["M", "¡Muchas gracias! Hoy no estoy en casa.", "정말 고마워요! 오늘 집에 없었어요."],
-   ["N", "De nada. Aquí tienes.", "천만에요. 여기 있어요."],
-   ["M", "¡Eres muy amable!", "정말 친절하시네요!"],
-   ["N", "Tenemos que ayudarnos, ¿no?", "서로 도와야죠, 그렇죠?"],
-   ["M", "Claro. Si necesitas algo, aquí estoy.", "물론이죠. 필요한 거 있으면 말해요."]]},
- {"id": "newneighbor", "ko": "새로 이사 온 이웃", "desc": "옆집에 새 이웃이 이사 왔어요. 먼저 인사해 봐요.",
-  "en": [
-   ["M", "Hi! You must be our new neighbour. Welcome!", "안녕하세요! 새로 이사 오신 분이죠? 환영해요!"],
-   ["N", "Thank you! We just moved in yesterday.", "고마워요! 어제 막 이사 왔어요."],
-   ["M", "I live next door. If you need anything, just knock.", "저는 옆집에 살아요. 필요한 거 있으면 문 두드리세요."],
-   ["N", "That's very kind. Is there a good supermarket nearby?", "정말 친절하시네요. 근처에 괜찮은 마트 있어요?"],
-   ["M", "Yes, there's one just around the corner.", "네, 바로 모퉁이 돌면 하나 있어요."],
-   ["N", "Perfect, thanks! Nice to meet you.", "좋네요, 고마워요! 만나서 반가워요."]],
-  "es": [
-   ["M", "¡Hola! ¿Eres el nuevo vecino? ¡Bienvenido!", "안녕하세요! 새 이웃이세요? 환영해요!"],
-   ["N", "¡Gracias! Llegamos ayer.", "고마워요! 어제 왔어요."],
-   ["M", "Vivo al lado. Si necesitas algo, aquí estoy.", "옆집에 살아요. 필요한 거 있으면 말해요."],
-   ["N", "¡Qué amable! ¿Hay un supermercado cerca?", "정말 친절하네요! 근처에 마트 있어요?"],
-   ["M", "Sí, está muy cerca, a la derecha.", "네, 아주 가까워요, 오른쪽에 있어요."],
-   ["N", "¡Perfecto, gracias! Mucho gusto.", "좋아요, 고마워요! 만나서 반가워요."]]}
-]
+ "scenarios": [
+  {
+   "id": "elevator",
+   "ko": "엘리베이터에서 인사",
+   "desc": "아침에 엘리베이터에서 이웃을 만났어요.",
+   "en": [
+    [
+     "N",
+     "Morning! Off to work already?",
+     "안녕하세요! 벌써 출근하세요?"
+    ],
+    [
+     "M",
+     "Good morning! Yes, I'm running a bit late today.",
+     "안녕하세요! 네, 오늘 좀 늦었어요."
+    ],
+    [
+     "N",
+     "Oh no. The traffic is terrible on Mondays.",
+     "아이고. 월요일은 길이 엄청 막히죠."
+    ],
+    [
+     "M",
+     "I know. I think I'll take the subway instead.",
+     "그러게요. 오늘은 지하철을 타려고요."
+    ],
+    [
+     "N",
+     "Good idea. Have a nice day!",
+     "좋은 생각이에요. 좋은 하루 보내세요!"
+    ],
+    [
+     "M",
+     "Thanks, you too! See you later.",
+     "고마워요, 당신도요! 또 봬요."
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "¡Buenos días! ¿Ya vas al trabajo?",
+     "안녕하세요! 벌써 출근해요?"
+    ],
+    [
+     "M",
+     "¡Buenos días! Sí, hoy llego un poco tarde.",
+     "안녕하세요! 네, 오늘 좀 늦었어요."
+    ],
+    [
+     "N",
+     "¡Uf! Los lunes hay mucho tráfico.",
+     "에휴! 월요일엔 차가 많이 막혀요."
+    ],
+    [
+     "M",
+     "Sí. Hoy voy en metro.",
+     "네. 오늘은 지하철 타고 가요."
+    ],
+    [
+     "N",
+     "Buena idea. ¡Que tengas un buen día!",
+     "좋은 생각이에요. 좋은 하루 보내요!"
+    ],
+    [
+     "M",
+     "¡Gracias, igualmente! Hasta luego.",
+     "고마워요, 당신도요! 또 봐요."
+    ]
+   ],
+   "group": "이웃",
+   "role": "이웃"
+  },
+  {
+   "id": "weather",
+   "ko": "날씨 이야기",
+   "desc": "현관 앞에서 이웃과 날씨 얘기를 해요.",
+   "en": [
+    [
+     "N",
+     "Lovely weather today, isn't it?",
+     "오늘 날씨 참 좋죠?"
+    ],
+    [
+     "M",
+     "Yes, it's beautiful! Finally some sunshine.",
+     "네, 정말 좋아요! 드디어 해가 났네요."
+    ],
+    [
+     "N",
+     "I heard it's going to rain this weekend, though.",
+     "그런데 이번 주말엔 비 온다고 하더라고요."
+    ],
+    [
+     "M",
+     "Really? I was planning to go hiking.",
+     "정말요? 등산 가려고 했는데."
+    ],
+    [
+     "N",
+     "Maybe go on Friday instead?",
+     "금요일에 가는 건 어때요?"
+    ],
+    [
+     "M",
+     "That's a good idea. Thanks for the tip!",
+     "좋은 생각이네요. 알려 줘서 고마워요!"
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "¡Qué buen tiempo hace hoy!",
+     "오늘 날씨 정말 좋네요!"
+    ],
+    [
+     "M",
+     "¡Sí, hace sol! Me encanta.",
+     "네, 해가 났어요! 너무 좋아요."
+    ],
+    [
+     "N",
+     "Pero el fin de semana va a llover.",
+     "그런데 주말엔 비가 온대요."
+    ],
+    [
+     "M",
+     "¿De verdad? Quiero ir a la montaña.",
+     "정말요? 산에 가고 싶은데."
+    ],
+    [
+     "N",
+     "¿Por qué no vas el viernes?",
+     "금요일에 가는 건 어때요?"
+    ],
+    [
+     "M",
+     "¡Buena idea! Gracias.",
+     "좋은 생각이에요! 고마워요."
+    ]
+   ],
+   "group": "이웃",
+   "role": "이웃"
+  },
+  {
+   "id": "weekend",
+   "ko": "주말 계획",
+   "desc": "금요일 저녁, 복도에서 이웃이 말을 걸어요.",
+   "en": [
+    [
+     "N",
+     "Any plans for the weekend?",
+     "주말에 계획 있어요?"
+    ],
+    [
+     "M",
+     "Not really. I'm just going to relax at home.",
+     "별로요. 그냥 집에서 쉬려고요."
+    ],
+    [
+     "N",
+     "That sounds nice. We're having a barbecue on Saturday.",
+     "좋네요. 저희는 토요일에 바비큐를 해요."
+    ],
+    [
+     "M",
+     "Oh, that sounds fun!",
+     "오, 재밌겠네요!"
+    ],
+    [
+     "N",
+     "Why don't you join us? Around six?",
+     "같이 하실래요? 여섯 시쯤?"
+    ],
+    [
+     "M",
+     "I'd love to. Can I bring anything?",
+     "좋아요. 뭐 가져갈까요?"
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "¿Qué vas a hacer el fin de semana?",
+     "주말에 뭐 할 거예요?"
+    ],
+    [
+     "M",
+     "Nada especial. Voy a descansar en casa.",
+     "특별한 건 없어요. 집에서 쉴 거예요."
+    ],
+    [
+     "N",
+     "¡Qué bien! Nosotros vamos a hacer una barbacoa el sábado.",
+     "좋네요! 저희는 토요일에 바비큐를 할 거예요."
+    ],
+    [
+     "M",
+     "¡Qué divertido!",
+     "재밌겠네요!"
+    ],
+    [
+     "N",
+     "¿Quieres venir? ¿A las seis?",
+     "올래요? 여섯 시에?"
+    ],
+    [
+     "M",
+     "¡Claro que sí! ¿Llevo algo?",
+     "물론이죠! 뭐 가져갈까요?"
+    ]
+   ],
+   "group": "이웃",
+   "role": "이웃"
+  },
+  {
+   "id": "dog",
+   "ko": "강아지 산책 중",
+   "desc": "공원에서 강아지를 산책시키는 이웃을 만났어요.",
+   "en": [
+    [
+     "N",
+     "Hi there! Is this your dog?",
+     "안녕하세요! 이 강아지 당신 개예요?"
+    ],
+    [
+     "M",
+     "Yes, this is Coco. She's very friendly.",
+     "네, 코코예요. 아주 순해요."
+    ],
+    [
+     "N",
+     "She's so cute! How old is she?",
+     "너무 귀여워요! 몇 살이에요?"
+    ],
+    [
+     "M",
+     "She's three. Do you have a dog too?",
+     "세 살이에요. 강아지 키우세요?"
+    ],
+    [
+     "N",
+     "No, but I'd love one someday.",
+     "아니요, 그래도 언젠가 꼭 키우고 싶어요."
+    ],
+    [
+     "M",
+     "You can walk with us anytime!",
+     "언제든 같이 산책해요!"
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "¡Hola! ¿Es tu perro?",
+     "안녕하세요! 당신 개예요?"
+    ],
+    [
+     "M",
+     "Sí, se llama Coco. Es muy simpática.",
+     "네, 이름은 코코예요. 아주 순해요."
+    ],
+    [
+     "N",
+     "¡Qué bonita! ¿Cuántos años tiene?",
+     "너무 예뻐요! 몇 살이에요?"
+    ],
+    [
+     "M",
+     "Tiene tres años. ¿Tienes perro?",
+     "세 살이에요. 강아지 있어요?"
+    ],
+    [
+     "N",
+     "No, pero me encantan los perros.",
+     "아니요, 그래도 개를 정말 좋아해요."
+    ],
+    [
+     "M",
+     "¡Puedes pasear con nosotros!",
+     "우리랑 같이 산책해도 돼요!"
+    ]
+   ],
+   "group": "이웃",
+   "role": "이웃"
+  },
+  {
+   "id": "parcel",
+   "ko": "택배 맡아 주기",
+   "desc": "이웃이 내 택배를 대신 받아 줬어요.",
+   "en": [
+    [
+     "N",
+     "Hi! I've got a parcel for you. The courier left it with me.",
+     "안녕하세요! 택배가 저희 집에 와 있어요. 기사님이 맡기고 가셨어요."
+    ],
+    [
+     "M",
+     "Oh, thank you so much! I was out all day.",
+     "어머, 정말 고마워요! 하루 종일 밖에 있었거든요."
+    ],
+    [
+     "N",
+     "No problem. Here you go.",
+     "별말씀을요. 여기 있어요."
+    ],
+    [
+     "M",
+     "That's really kind of you.",
+     "정말 친절하시네요."
+    ],
+    [
+     "N",
+     "Anytime. We have to help each other!",
+     "언제든지요. 서로 도와야죠!"
+    ],
+    [
+     "M",
+     "Let me know if I can ever do the same for you.",
+     "저도 도울 일 있으면 꼭 말씀하세요."
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "¡Hola! Tengo un paquete para ti.",
+     "안녕하세요! 당신 택배가 있어요."
+    ],
+    [
+     "M",
+     "¡Muchas gracias! Hoy no estoy en casa.",
+     "정말 고마워요! 오늘 집에 없었어요."
+    ],
+    [
+     "N",
+     "De nada. Aquí tienes.",
+     "천만에요. 여기 있어요."
+    ],
+    [
+     "M",
+     "¡Eres muy amable!",
+     "정말 친절하시네요!"
+    ],
+    [
+     "N",
+     "Tenemos que ayudarnos, ¿no?",
+     "서로 도와야죠, 그렇죠?"
+    ],
+    [
+     "M",
+     "Claro. Si necesitas algo, aquí estoy.",
+     "물론이죠. 필요한 거 있으면 말해요."
+    ]
+   ],
+   "group": "이웃",
+   "role": "이웃"
+  },
+  {
+   "id": "newneighbor",
+   "ko": "새로 이사 온 이웃",
+   "desc": "옆집에 새 이웃이 이사 왔어요. 먼저 인사해 봐요.",
+   "en": [
+    [
+     "M",
+     "Hi! You must be our new neighbour. Welcome!",
+     "안녕하세요! 새로 이사 오신 분이죠? 환영해요!"
+    ],
+    [
+     "N",
+     "Thank you! We just moved in yesterday.",
+     "고마워요! 어제 막 이사 왔어요."
+    ],
+    [
+     "M",
+     "I live next door. If you need anything, just knock.",
+     "저는 옆집에 살아요. 필요한 거 있으면 문 두드리세요."
+    ],
+    [
+     "N",
+     "That's very kind. Is there a good supermarket nearby?",
+     "정말 친절하시네요. 근처에 괜찮은 마트 있어요?"
+    ],
+    [
+     "M",
+     "Yes, there's one just around the corner.",
+     "네, 바로 모퉁이 돌면 하나 있어요."
+    ],
+    [
+     "N",
+     "Perfect, thanks! Nice to meet you.",
+     "좋네요, 고마워요! 만나서 반가워요."
+    ]
+   ],
+   "es": [
+    [
+     "M",
+     "¡Hola! ¿Eres el nuevo vecino? ¡Bienvenido!",
+     "안녕하세요! 새 이웃이세요? 환영해요!"
+    ],
+    [
+     "N",
+     "¡Gracias! Llegamos ayer.",
+     "고마워요! 어제 왔어요."
+    ],
+    [
+     "M",
+     "Vivo al lado. Si necesitas algo, aquí estoy.",
+     "옆집에 살아요. 필요한 거 있으면 말해요."
+    ],
+    [
+     "N",
+     "¡Qué amable! ¿Hay un supermercado cerca?",
+     "정말 친절하네요! 근처에 마트 있어요?"
+    ],
+    [
+     "M",
+     "Sí, está muy cerca, a la derecha.",
+     "네, 아주 가까워요, 오른쪽에 있어요."
+    ],
+    [
+     "N",
+     "¡Perfecto, gracias! Mucho gusto.",
+     "좋아요, 고마워요! 만나서 반가워요."
+    ]
+   ],
+   "group": "이웃",
+   "role": "이웃"
+  },
+  {
+   "id": "restaurant",
+   "group": "식당·카페",
+   "role": "사장님",
+   "ko": "단골 식당 사장님",
+   "desc": "자주 가는 식당에서 사장님이 반갑게 인사해요.",
+   "en": [
+    [
+     "N",
+     "Welcome back! The usual table?",
+     "또 오셨네요! 늘 앉던 자리로 드릴까요?"
+    ],
+    [
+     "M",
+     "Yes, please. It's so good to be back.",
+     "네, 그래 주세요. 다시 오니 너무 좋네요."
+    ],
+    [
+     "N",
+     "We have a new pasta dish today. Would you like to try it?",
+     "오늘 새 파스타 메뉴가 있어요. 드셔 보실래요?"
+    ],
+    [
+     "M",
+     "Sure! What's in it?",
+     "좋아요! 뭐가 들어가요?"
+    ],
+    [
+     "N",
+     "Fresh tomatoes, garlic and a little chilli.",
+     "신선한 토마토, 마늘, 그리고 고추가 조금 들어가요."
+    ],
+    [
+     "M",
+     "Sounds delicious. I'll have that, please.",
+     "맛있겠네요. 그걸로 할게요."
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "¡Hola otra vez! ¿La mesa de siempre?",
+     "또 오셨네요! 늘 앉던 자리요?"
+    ],
+    [
+     "M",
+     "Sí, por favor. ¡Me encanta este restaurante!",
+     "네, 부탁해요. 이 식당 정말 좋아요!"
+    ],
+    [
+     "N",
+     "Hoy tenemos una pasta nueva. ¿Quieres probarla?",
+     "오늘 새 파스타가 있어요. 드셔 볼래요?"
+    ],
+    [
+     "M",
+     "¡Sí! ¿Qué tiene?",
+     "네! 뭐가 들어가요?"
+    ],
+    [
+     "N",
+     "Tomate, ajo y un poco de picante.",
+     "토마토, 마늘, 그리고 약간 매운 게 들어가요."
+    ],
+    [
+     "M",
+     "¡Qué rico! Para mí, la pasta.",
+     "맛있겠다! 저는 파스타로 할게요."
+    ]
+   ]
+  },
+  {
+   "id": "cafe",
+   "group": "식당·카페",
+   "role": "바리스타",
+   "ko": "카페 바리스타",
+   "desc": "매일 가는 카페에서 바리스타가 말을 걸어요.",
+   "en": [
+    [
+     "N",
+     "Hi! Your usual latte?",
+     "안녕하세요! 늘 드시던 라테요?"
+    ],
+    [
+     "M",
+     "Yes, but a large one today, please.",
+     "네, 그런데 오늘은 큰 걸로 주세요."
+    ],
+    [
+     "N",
+     "Busy day?",
+     "바쁜 날이세요?"
+    ],
+    [
+     "M",
+     "Very busy. I have a lot of meetings.",
+     "아주 바빠요. 회의가 많거든요."
+    ],
+    [
+     "N",
+     "Good luck! Here's your coffee.",
+     "힘내세요! 커피 나왔습니다."
+    ],
+    [
+     "M",
+     "Thanks, you're a lifesaver!",
+     "고마워요, 덕분에 살았어요!"
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "¡Hola! ¿Un café con leche, como siempre?",
+     "안녕하세요! 늘 드시는 카페라테요?"
+    ],
+    [
+     "M",
+     "Sí, pero hoy grande, por favor.",
+     "네, 그런데 오늘은 큰 걸로 주세요."
+    ],
+    [
+     "N",
+     "¿Mucho trabajo hoy?",
+     "오늘 일 많아요?"
+    ],
+    [
+     "M",
+     "Sí, tengo muchas reuniones.",
+     "네, 회의가 많아요."
+    ],
+    [
+     "N",
+     "¡Ánimo! Aquí tienes tu café.",
+     "힘내요! 커피 여기 있어요."
+    ],
+    [
+     "M",
+     "¡Muchas gracias!",
+     "정말 고마워요!"
+    ]
+   ]
+  },
+  {
+   "id": "bakery",
+   "group": "식당·카페",
+   "role": "빵집 직원",
+   "ko": "빵집에서",
+   "desc": "동네 빵집에서 빵을 고르고 있어요.",
+   "en": [
+    [
+     "N",
+     "Good morning! What can I get you?",
+     "안녕하세요! 뭘 드릴까요?"
+    ],
+    [
+     "M",
+     "Morning! What's fresh today?",
+     "안녕하세요! 오늘 갓 나온 게 뭐예요?"
+    ],
+    [
+     "N",
+     "The croissants just came out of the oven.",
+     "크루아상이 방금 오븐에서 나왔어요."
+    ],
+    [
+     "M",
+     "Perfect. Two croissants and a loaf of bread, please.",
+     "좋아요. 크루아상 두 개랑 식빵 한 덩어리 주세요."
+    ],
+    [
+     "N",
+     "Anything else?",
+     "더 필요한 건요?"
+    ],
+    [
+     "M",
+     "No, that's all. Thank you!",
+     "아니요, 그게 다예요. 고마워요!"
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "¡Buenos días! ¿Qué te pongo?",
+     "안녕하세요! 뭘 드릴까요?"
+    ],
+    [
+     "M",
+     "¡Buenos días! ¿Qué hay recién hecho?",
+     "안녕하세요! 갓 만든 게 뭐 있어요?"
+    ],
+    [
+     "N",
+     "Los cruasanes están recién hechos.",
+     "크루아상이 방금 나왔어요."
+    ],
+    [
+     "M",
+     "¡Perfecto! Dos cruasanes y una barra de pan.",
+     "좋아요! 크루아상 두 개랑 바게트 하나요."
+    ],
+    [
+     "N",
+     "¿Algo más?",
+     "더 필요한 거 있어요?"
+    ],
+    [
+     "M",
+     "No, nada más. ¡Gracias!",
+     "아니요, 그거면 돼요. 고마워요!"
+    ]
+   ]
+  },
+  {
+   "id": "supermarket",
+   "group": "가게·장보기",
+   "role": "마트 점원",
+   "ko": "마트 계산대",
+   "desc": "마트 계산대에서 점원과 이야기해요.",
+   "en": [
+    [
+     "N",
+     "Hi there! Did you find everything you needed?",
+     "안녕하세요! 필요한 건 다 찾으셨어요?"
+    ],
+    [
+     "M",
+     "Yes, thanks. Oh, where can I find eggs?",
+     "네, 고마워요. 아, 계란은 어디 있어요?"
+    ],
+    [
+     "N",
+     "They're in aisle five, next to the milk.",
+     "5번 통로, 우유 옆에 있어요."
+    ],
+    [
+     "M",
+     "Great, I'll grab some later.",
+     "좋아요, 나중에 가져올게요."
+    ],
+    [
+     "N",
+     "Do you need a bag?",
+     "봉투 필요하세요?"
+    ],
+    [
+     "M",
+     "No, I brought my own. Thanks!",
+     "아니요, 장바구니 가져왔어요. 고마워요!"
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "¡Hola! ¿Lo encontraste todo?",
+     "안녕하세요! 다 찾으셨어요?"
+    ],
+    [
+     "M",
+     "Sí, gracias. ¿Dónde están los huevos?",
+     "네, 고마워요. 계란은 어디 있어요?"
+    ],
+    [
+     "N",
+     "Están en el pasillo cinco, al lado de la leche.",
+     "5번 통로, 우유 옆에 있어요."
+    ],
+    [
+     "M",
+     "Vale, gracias.",
+     "알겠어요, 고마워요."
+    ],
+    [
+     "N",
+     "¿Necesitas una bolsa?",
+     "봉투 필요해요?"
+    ],
+    [
+     "M",
+     "No, tengo mi bolsa. ¡Gracias!",
+     "아니요, 제 가방 있어요. 고마워요!"
+    ]
+   ]
+  },
+  {
+   "id": "market",
+   "group": "가게·장보기",
+   "role": "과일가게 사장님",
+   "ko": "시장 과일 가게",
+   "desc": "시장 과일 가게에서 사장님이 과일을 권해요.",
+   "en": [
+    [
+     "N",
+     "Try one of these strawberries. They're really sweet today!",
+     "이 딸기 하나 드셔 보세요. 오늘 정말 달아요!"
+    ],
+    [
+     "M",
+     "Mmm, delicious! How much is a box?",
+     "음, 맛있어요! 한 상자에 얼마예요?"
+    ],
+    [
+     "N",
+     "Five pounds a box, or two boxes for nine.",
+     "한 상자에 5파운드, 두 상자면 9파운드요."
+    ],
+    [
+     "M",
+     "I'll take two boxes, then.",
+     "그럼 두 상자 살게요."
+    ],
+    [
+     "N",
+     "Lovely. I'll give you a couple of apples too.",
+     "좋아요. 사과도 두어 개 더 드릴게요."
+    ],
+    [
+     "M",
+     "That's so kind of you. Thank you!",
+     "정말 친절하세요. 고마워요!"
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "¡Prueba estas fresas! Hoy están muy dulces.",
+     "이 딸기 먹어 봐요! 오늘 아주 달아요."
+    ],
+    [
+     "M",
+     "¡Mmm, qué ricas! ¿Cuánto cuesta una caja?",
+     "음, 맛있다! 한 상자에 얼마예요?"
+    ],
+    [
+     "N",
+     "Cinco euros la caja. Dos cajas, nueve euros.",
+     "한 상자에 5유로. 두 상자는 9유로요."
+    ],
+    [
+     "M",
+     "Pues dos cajas, por favor.",
+     "그럼 두 상자 주세요."
+    ],
+    [
+     "N",
+     "¡Muy bien! Y te regalo dos manzanas.",
+     "좋아요! 사과 두 개는 덤이에요."
+    ],
+    [
+     "M",
+     "¡Qué amable! Muchas gracias.",
+     "정말 친절하세요! 고마워요."
+    ]
+   ]
+  },
+  {
+   "id": "pharmacy",
+   "group": "가게·장보기",
+   "role": "약사",
+   "ko": "약국에서",
+   "desc": "감기 기운이 있어서 약국에 왔어요.",
+   "en": [
+    [
+     "N",
+     "Hello, how can I help you?",
+     "안녕하세요, 무엇을 도와드릴까요?"
+    ],
+    [
+     "M",
+     "I have a sore throat and a runny nose.",
+     "목이 아프고 콧물이 나요."
+    ],
+    [
+     "N",
+     "Do you have a fever?",
+     "열도 있어요?"
+    ],
+    [
+     "M",
+     "No, I don't think so.",
+     "아니요, 없는 것 같아요."
+    ],
+    [
+     "N",
+     "These lozenges should help. Take one every four hours.",
+     "이 목캔디가 도움이 될 거예요. 4시간마다 하나씩 드세요."
+    ],
+    [
+     "M",
+     "Thank you. I hope I feel better soon.",
+     "고마워요. 빨리 나았으면 좋겠어요."
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "Hola, ¿qué necesitas?",
+     "안녕하세요, 뭐가 필요하세요?"
+    ],
+    [
+     "M",
+     "Me duele la garganta y tengo mocos.",
+     "목이 아프고 콧물이 나요."
+    ],
+    [
+     "N",
+     "¿Tienes fiebre?",
+     "열 있어요?"
+    ],
+    [
+     "M",
+     "No, creo que no.",
+     "아니요, 없는 것 같아요."
+    ],
+    [
+     "N",
+     "Toma estas pastillas, una cada cuatro horas.",
+     "이 약을 4시간마다 하나씩 드세요."
+    ],
+    [
+     "M",
+     "Gracias. ¿Cuánto es?",
+     "고마워요. 얼마예요?"
+    ]
+   ]
+  },
+  {
+   "id": "hair",
+   "group": "서비스",
+   "role": "미용사",
+   "ko": "미용실에서",
+   "desc": "미용실에서 머리를 자르며 미용사와 이야기해요.",
+   "en": [
+    [
+     "N",
+     "So, what are we doing today?",
+     "자, 오늘은 어떻게 해 드릴까요?"
+    ],
+    [
+     "M",
+     "Just a trim, please. Not too short.",
+     "다듬기만 해 주세요. 너무 짧지 않게요."
+    ],
+    [
+     "N",
+     "Sure. Any plans for the weekend?",
+     "그럴게요. 주말에 계획 있으세요?"
+    ],
+    [
+     "M",
+     "I'm going to a friend's wedding.",
+     "친구 결혼식에 가요."
+    ],
+    [
+     "N",
+     "Oh, lovely! I'll make it look great.",
+     "어머, 좋네요! 멋지게 해 드릴게요."
+    ],
+    [
+     "M",
+     "Thanks! I really like it.",
+     "고마워요! 정말 마음에 들어요."
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "Hola, ¿qué te hacemos hoy?",
+     "안녕하세요, 오늘은 어떻게 해 드릴까요?"
+    ],
+    [
+     "M",
+     "Solo cortar las puntas, por favor.",
+     "끝만 다듬어 주세요."
+    ],
+    [
+     "N",
+     "Muy bien. ¿Tienes planes para el fin de semana?",
+     "좋아요. 주말에 계획 있어요?"
+    ],
+    [
+     "M",
+     "Sí, voy a una boda.",
+     "네, 결혼식에 가요."
+    ],
+    [
+     "N",
+     "¡Qué bien! Vas a estar muy guapa.",
+     "좋네요! 아주 예쁠 거예요."
+    ],
+    [
+     "M",
+     "¡Gracias! Me gusta mucho.",
+     "고마워요! 정말 마음에 들어요."
+    ]
+   ]
+  },
+  {
+   "id": "taxi",
+   "group": "서비스",
+   "role": "택시 기사",
+   "ko": "택시 기사",
+   "desc": "택시를 타고 공항으로 가요.",
+   "en": [
+    [
+     "N",
+     "Where to?",
+     "어디로 가세요?"
+    ],
+    [
+     "M",
+     "The airport, please. Terminal two.",
+     "공항으로 가 주세요. 2터미널이요."
+    ],
+    [
+     "N",
+     "Going on holiday?",
+     "휴가 가세요?"
+    ],
+    [
+     "M",
+     "No, I'm picking up my sister.",
+     "아니요, 여동생 마중 나가요."
+    ],
+    [
+     "N",
+     "That's nice. The traffic is light, so we'll be there in twenty minutes.",
+     "좋네요. 길이 안 막혀서 20분이면 도착해요."
+    ],
+    [
+     "M",
+     "Great. Can I pay by card?",
+     "좋아요. 카드로 계산해도 돼요?"
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "Hola, ¿adónde vamos?",
+     "안녕하세요, 어디로 갈까요?"
+    ],
+    [
+     "M",
+     "Al aeropuerto, por favor. Terminal dos.",
+     "공항으로 가 주세요. 2터미널이요."
+    ],
+    [
+     "N",
+     "¿Te vas de vacaciones?",
+     "휴가 가요?"
+    ],
+    [
+     "M",
+     "No, voy a buscar a mi hermana.",
+     "아니요, 여동생 마중 가요."
+    ],
+    [
+     "N",
+     "¡Qué bien! Llegamos en veinte minutos.",
+     "좋네요! 20분이면 도착해요."
+    ],
+    [
+     "M",
+     "Perfecto. ¿Puedo pagar con tarjeta?",
+     "좋아요. 카드로 내도 돼요?"
+    ]
+   ]
+  },
+  {
+   "id": "post",
+   "group": "서비스",
+   "role": "우체국 직원",
+   "ko": "우체국에서",
+   "desc": "한국에 소포를 보내러 우체국에 왔어요.",
+   "en": [
+    [
+     "N",
+     "Next, please! How can I help?",
+     "다음 분이요! 무엇을 도와드릴까요?"
+    ],
+    [
+     "M",
+     "I'd like to send this parcel to Korea.",
+     "이 소포를 한국에 보내고 싶어요."
+    ],
+    [
+     "N",
+     "Sure. What's inside?",
+     "네. 안에 뭐가 들어 있어요?"
+    ],
+    [
+     "M",
+     "Some books and clothes.",
+     "책이랑 옷이에요."
+    ],
+    [
+     "N",
+     "It will take about a week. Is that okay?",
+     "일주일 정도 걸려요. 괜찮으세요?"
+    ],
+    [
+     "M",
+     "That's fine. Thank you very much.",
+     "괜찮아요. 정말 고마워요."
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "¡Siguiente! ¿Qué necesitas?",
+     "다음 분! 뭐가 필요하세요?"
+    ],
+    [
+     "M",
+     "Quiero enviar este paquete a Corea.",
+     "이 소포를 한국에 보내고 싶어요."
+    ],
+    [
+     "N",
+     "Muy bien. ¿Qué hay dentro?",
+     "좋아요. 안에 뭐가 있어요?"
+    ],
+    [
+     "M",
+     "Libros y ropa.",
+     "책이랑 옷이요."
+    ],
+    [
+     "N",
+     "Tarda una semana más o menos.",
+     "일주일 정도 걸려요."
+    ],
+    [
+     "M",
+     "Vale, muchas gracias.",
+     "알겠어요, 정말 고마워요."
+    ]
+   ]
+  },
+  {
+   "id": "parent",
+   "group": "학교·아이",
+   "role": "학부모",
+   "ko": "학교 앞 학부모",
+   "desc": "아이를 데리러 학교 앞에서 기다리다 다른 학부모를 만났어요.",
+   "en": [
+    [
+     "N",
+     "Hi! Is your son in Year Seven too?",
+     "안녕하세요! 아드님도 7학년이에요?"
+    ],
+    [
+     "M",
+     "Yes, he's in Mr Brown's class.",
+     "네, 브라운 선생님 반이에요."
+    ],
+    [
+     "N",
+     "Oh, so is my daughter! How is he settling in?",
+     "어머, 우리 딸도요! 아드님은 잘 적응하고 있어요?"
+    ],
+    [
+     "M",
+     "Pretty well, but the homework is a lot.",
+     "꽤 잘해요, 그런데 숙제가 많아요."
+    ],
+    [
+     "N",
+     "I know! Maybe they could do it together sometime.",
+     "그러니까요! 언제 같이 하면 좋겠네요."
+    ],
+    [
+     "M",
+     "That's a great idea. Let's swap numbers.",
+     "좋은 생각이에요. 번호 교환해요."
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "¡Hola! ¿Tu hijo está en primero?",
+     "안녕하세요! 아드님도 1학년이에요?"
+    ],
+    [
+     "M",
+     "Sí, está en la clase de la señora López.",
+     "네, 로페스 선생님 반이에요."
+    ],
+    [
+     "N",
+     "¡Mi hija también! ¿Le gusta el colegio?",
+     "우리 딸도요! 학교 좋아해요?"
+    ],
+    [
+     "M",
+     "Sí, pero tiene muchos deberes.",
+     "네, 그런데 숙제가 많아요."
+    ],
+    [
+     "N",
+     "¿Por qué no estudian juntos un día?",
+     "언제 같이 공부하면 어때요?"
+    ],
+    [
+     "M",
+     "¡Buena idea! ¿Me das tu número?",
+     "좋은 생각이에요! 번호 알려 줄래요?"
+    ]
+   ]
+  },
+  {
+   "id": "teacher",
+   "group": "학교·아이",
+   "role": "담임 선생님",
+   "ko": "담임 선생님과 상담",
+   "desc": "아이 담임 선생님과 잠깐 이야기를 나눠요.",
+   "en": [
+    [
+     "N",
+     "Hello! Thanks for coming in today.",
+     "안녕하세요! 오늘 와 주셔서 고마워요."
+    ],
+    [
+     "M",
+     "Thank you for your time. How is he doing?",
+     "시간 내 주셔서 고마워요. 아이는 잘 지내나요?"
+    ],
+    [
+     "N",
+     "He's doing very well, especially in maths.",
+     "아주 잘하고 있어요, 특히 수학을요."
+    ],
+    [
+     "M",
+     "That's great to hear. Is there anything he needs to work on?",
+     "다행이네요. 더 노력해야 할 부분이 있을까요?"
+    ],
+    [
+     "N",
+     "He could read a bit more at home.",
+     "집에서 책을 조금 더 읽으면 좋겠어요."
+    ],
+    [
+     "M",
+     "Okay, we'll read together every night.",
+     "알겠어요, 매일 밤 같이 읽을게요."
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "¡Hola! Gracias por venir.",
+     "안녕하세요! 와 주셔서 고마워요."
+    ],
+    [
+     "M",
+     "Gracias a usted. ¿Qué tal está mi hijo?",
+     "저야말로요. 아이는 어때요?"
+    ],
+    [
+     "N",
+     "Muy bien, sobre todo en matemáticas.",
+     "아주 잘해요, 특히 수학이요."
+    ],
+    [
+     "M",
+     "¡Qué bien! ¿Y qué tiene que mejorar?",
+     "다행이에요! 뭘 더 잘해야 해요?"
+    ],
+    [
+     "N",
+     "Tiene que leer más en casa.",
+     "집에서 책을 더 읽어야 해요."
+    ],
+    [
+     "M",
+     "Vale, vamos a leer juntos todas las noches.",
+     "알겠어요, 매일 밤 같이 읽을게요."
+    ]
+   ]
+  },
+  {
+   "id": "playground",
+   "group": "학교·아이",
+   "role": "아이 친구 엄마",
+   "ko": "놀이터에서",
+   "desc": "놀이터에서 아이들이 같이 노는 동안 다른 엄마와 이야기해요.",
+   "en": [
+    [
+     "N",
+     "They're having so much fun together!",
+     "애들이 같이 정말 재밌게 노네요!"
+    ],
+    [
+     "M",
+     "I know! Do you come to this park often?",
+     "그러게요! 이 공원 자주 오세요?"
+    ],
+    [
+     "N",
+     "Almost every afternoon. We live just over there.",
+     "거의 매일 오후에요. 바로 저기 살아요."
+    ],
+    [
+     "M",
+     "Oh, we're quite close too.",
+     "오, 저희도 꽤 가까워요."
+    ],
+    [
+     "N",
+     "Maybe they could have a play date next week?",
+     "다음 주에 애들끼리 놀게 해 줄까요?"
+    ],
+    [
+     "M",
+     "They'd love that!",
+     "애들이 정말 좋아하겠어요!"
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "¡Qué bien juegan juntos!",
+     "애들이 같이 정말 잘 노네요!"
+    ],
+    [
+     "M",
+     "¡Sí! ¿Vienes mucho a este parque?",
+     "네! 이 공원 자주 와요?"
+    ],
+    [
+     "N",
+     "Casi todas las tardes. Vivimos allí.",
+     "거의 매일 오후요. 저기 살아요."
+    ],
+    [
+     "M",
+     "Nosotros también vivimos cerca.",
+     "저희도 근처에 살아요."
+    ],
+    [
+     "N",
+     "¿Quedamos para jugar la semana que viene?",
+     "다음 주에 같이 놀까요?"
+    ],
+    [
+     "M",
+     "¡Sí, les va a encantar!",
+     "네, 애들이 정말 좋아할 거예요!"
+    ]
+   ]
+  },
+  {
+   "id": "gym",
+   "group": "운동·여가",
+   "role": "헬스장 회원",
+   "ko": "헬스장에서",
+   "desc": "헬스장에서 자주 마주치는 사람이 말을 걸어요.",
+   "en": [
+    [
+     "N",
+     "Hey, are you using this machine?",
+     "저기, 이 기구 쓰고 계세요?"
+    ],
+    [
+     "M",
+     "No, go ahead. I've just finished.",
+     "아니요, 쓰세요. 방금 끝났어요."
+    ],
+    [
+     "N",
+     "Thanks! I see you here every morning.",
+     "고마워요! 매일 아침 여기서 뵙네요."
+    ],
+    [
+     "M",
+     "Yes, I try to come before work.",
+     "네, 출근 전에 오려고 해요."
+    ],
+    [
+     "N",
+     "Good for you. It's hard to get up early!",
+     "대단하세요. 일찍 일어나기 힘든데!"
+    ],
+    [
+     "M",
+     "It is, but I feel great afterwards.",
+     "힘들죠, 그래도 하고 나면 기분이 정말 좋아요."
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "Perdona, ¿estás usando esta máquina?",
+     "실례지만, 이 기구 쓰고 있어요?"
+    ],
+    [
+     "M",
+     "No, puedes usarla. Ya he terminado.",
+     "아니요, 쓰세요. 다 했어요."
+    ],
+    [
+     "N",
+     "¡Gracias! Te veo aquí todas las mañanas.",
+     "고마워요! 매일 아침 여기서 보네요."
+    ],
+    [
+     "M",
+     "Sí, vengo antes del trabajo.",
+     "네, 출근 전에 와요."
+    ],
+    [
+     "N",
+     "¡Qué bien! Es difícil levantarse temprano.",
+     "대단해요! 일찍 일어나기 힘든데."
+    ],
+    [
+     "M",
+     "Sí, pero después estoy muy bien.",
+     "네, 그래도 하고 나면 정말 좋아요."
+    ]
+   ]
+  },
+  {
+   "id": "library",
+   "group": "운동·여가",
+   "role": "사서",
+   "ko": "도서관에서",
+   "desc": "도서관에서 책을 찾고 있어요.",
+   "en": [
+    [
+     "N",
+     "Hi, can I help you find something?",
+     "안녕하세요, 찾는 거 도와드릴까요?"
+    ],
+    [
+     "M",
+     "Yes, I'm looking for easy English books for my son.",
+     "네, 아들이 읽을 쉬운 영어책을 찾고 있어요."
+    ],
+    [
+     "N",
+     "How old is he?",
+     "몇 살이에요?"
+    ],
+    [
+     "M",
+     "He's thirteen, and he loves Harry Potter.",
+     "열세 살이고 해리포터를 아주 좋아해요."
+    ],
+    [
+     "N",
+     "Then he might enjoy these graded readers.",
+     "그럼 이 단계별 읽기 책을 좋아할 거예요."
+    ],
+    [
+     "M",
+     "Perfect. Can I borrow three books?",
+     "딱이네요. 세 권 빌릴 수 있어요?"
+    ]
+   ],
+   "es": [
+    [
+     "N",
+     "Hola, ¿te puedo ayudar?",
+     "안녕하세요, 도와드릴까요?"
+    ],
+    [
+     "M",
+     "Sí, busco libros fáciles en español.",
+     "네, 쉬운 스페인어 책을 찾고 있어요."
+    ],
+    [
+     "N",
+     "¿Para ti o para un niño?",
+     "본인 거예요, 아이 거예요?"
+    ],
+    [
+     "M",
+     "Para mí. Estoy aprendiendo español.",
+     "제 거예요. 스페인어를 배우고 있거든요."
+    ],
+    [
+     "N",
+     "Estos libros son muy fáciles.",
+     "이 책들은 아주 쉬워요."
+    ],
+    [
+     "M",
+     "¡Perfecto! ¿Puedo llevar tres libros?",
+     "딱이네요! 세 권 빌려도 돼요?"
+    ]
+   ]
+  }
+ ],
+ "groups": [
+  "이웃",
+  "식당·카페",
+  "가게·장보기",
+  "서비스",
+  "학교·아이",
+  "운동·여가"
+ ]
 }
