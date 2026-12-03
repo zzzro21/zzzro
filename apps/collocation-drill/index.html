@@ -274,6 +274,9 @@ h2{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);margin
 .hf-dot.live{background:var(--bad);box-shadow:0 0 0 4px var(--bad-soft)}
 @media (prefers-reduced-motion:no-preference){.hf-dot.live{animation:hfpulse 1.2s ease-in-out infinite}@keyframes hfpulse{50%{box-shadow:0 0 0 8px var(--bad-soft)}}}
 .sugg .sugg-i{display:flex;flex-direction:column;gap:2px;padding-top:8px;border-top:1px solid var(--line)}
+.one-word{font-family:var(--f-read);font-size:34px;font-weight:600;line-height:1.2;text-wrap:balance}
+.one-ring{--p:1;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--p) * 360deg), var(--surface-2) 0)}
+.one-ring span{width:96px;height:96px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-family:var(--f-en);font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
 .loading{padding:60px 0;text-align:center;color:var(--ink-3)}
 @media (max-width:420px){.levels{grid-template-columns:1fr}.lv{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.phrase{font-size:23px}.sent{font-size:18px}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{transform:translateY(4px);opacity:.6}to{transform:none;opacity:1}}}
@@ -2028,6 +2031,8 @@ function renderSmalltalkHome() {
   frag.push(h("div", null, h("div", { class: "phrase", style: "font-size:22px", text: "생활 속 스몰톡" }),
     h("p", { class: "hint", style: "margin:4px 0 0", text: `상황 ${STD.scenarios.length}가지. 대본 연습으로 상대 대사를 듣고 내 대사를 말해 본 뒤, AI 상대와 자유롭게 대화해요. 단어를 누르면 뜻이 나와요.` })));
   frag.push(h("div", { class: "seg" }, [["en", "영어"], ["es", "스페인어"]].map(([k, t]) => h("button", { "aria-pressed": String(lang === k), onclick: () => { prefs.stlang = k; save(); renderSmalltalkHome(); } }, t))));
+  frag.push(h("button", { class: "review", onclick: openOne },
+    h("div", { class: "t" }, h("strong", { text: "1분 말하기" }), h("small", { text: "단어 하나를 받고 1분 동안 자유롭게 말해요. 말한 내용은 글로 받아 적고 AI가 고쳐 줘요." })), h("span", { class: "go", text: "→" })));
   frag.push(quickVoiceSwitch(stVoice(lang)));
   const groups = STD.groups || [...new Set(STD.scenarios.map(s => s.group || "이웃"))];
   const g = prefs.stgroup && (prefs.stgroup === "all" || groups.includes(prefs.stgroup)) ? prefs.stgroup : "all";
@@ -2316,6 +2321,161 @@ async function sayReply(text) {
   if (HF && HF.kind === "sr") hfListenOnce();
 }
 
+// ---------- 1-minute speaking ----------
+const ONE_EN_A = [["breakfast", "아침 식사"], ["my family", "우리 가족"], ["the weekend", "주말"], ["rain", "비"], ["my phone", "내 휴대폰"], ["school", "학교"], ["my best friend", "가장 친한 친구"], ["holidays", "방학·휴가"], ["animals", "동물"], ["my room", "내 방"], ["sports", "운동"], ["music", "음악"], ["cooking", "요리"], ["the sea", "바다"], ["birthdays", "생일"], ["my town", "우리 동네"], ["shopping", "쇼핑"], ["games", "게임"], ["winter", "겨울"], ["ice cream", "아이스크림"], ["the bus", "버스"], ["books", "책"], ["my teacher", "우리 선생님"], ["a good day", "좋은 하루"], ["dogs and cats", "개와 고양이"], ["my favourite food", "가장 좋아하는 음식"], ["morning", "아침"], ["the park", "공원"], ["homework", "숙제"], ["a trip", "여행"]];
+const ONE_ES_A = [["el desayuno", "아침 식사"], ["mi familia", "우리 가족"], ["el fin de semana", "주말"], ["la lluvia", "비"], ["mi casa", "우리 집"], ["el colegio", "학교"], ["mi mejor amigo", "가장 친한 친구"], ["las vacaciones", "방학·휴가"], ["los animales", "동물"], ["la música", "음악"], ["la comida", "음식"], ["el mar", "바다"], ["mi cumpleaños", "내 생일"], ["mi ciudad", "우리 도시"], ["el verano", "여름"], ["el café", "커피"], ["los deportes", "운동"], ["mi perro", "우리 개"], ["el tiempo", "날씨"], ["el trabajo", "일"], ["la playa", "해변"], ["un viaje", "여행"], ["el invierno", "겨울"], ["mi habitación", "내 방"], ["los libros", "책"]];
+const ONE_ES_C = [["el cambio climático", "기후 변화"], ["la inteligencia artificial", "인공지능"], ["las redes sociales", "소셜 미디어"], ["el turismo masivo", "과잉 관광"], ["la educación pública", "공교육"], ["trabajar desde casa", "재택근무"], ["la vida en la ciudad", "도시 생활"], ["aprender idiomas", "외국어 배우기"], ["la comida rápida", "패스트푸드"], ["el reciclaje", "재활용"], ["la salud mental", "정신 건강"], ["los videojuegos", "비디오 게임"], ["la familia moderna", "현대 가족"], ["el dinero y la felicidad", "돈과 행복"], ["viajar solo", "혼자 여행하기"]];
+const ONE_EN_C = [["artificial intelligence", "인공지능"], ["climate change", "기후 변화"], ["social media", "소셜 미디어"], ["working from home", "재택근무"], ["mass tourism", "과잉 관광"], ["free university education", "무상 대학 교육"], ["living in a big city", "대도시에서 살기"], ["online shopping", "온라인 쇼핑"], ["fast fashion", "패스트 패션"], ["space exploration", "우주 탐사"], ["the four-day working week", "주 4일 근무제"], ["celebrity culture", "유명인 문화"], ["single-use plastic", "일회용 플라스틱"], ["learning a second language", "제2외국어 배우기"], ["homeschooling", "홈스쿨링"], ["electric cars", "전기차"], ["video games and children", "아이들과 비디오 게임"], ["an ageing population", "고령화 사회"], ["fake news", "가짜 뉴스"], ["money and happiness", "돈과 행복"], ["school uniforms", "교복"], ["genetically modified food", "유전자 변형 식품"], ["public transport", "대중교통"], ["the gap between rich and poor", "빈부 격차"], ["museums and art", "박물관과 예술"]];
+const ONE_HELP = {
+  en: ["When I think of ___, I remember …", "I like / don't like it because …", "For example, last week I …", "In my opinion, …", "The best thing about it is …"],
+  es: ["Cuando pienso en ___, pienso en …", "Me gusta porque …", "No me gusta porque …", "Por ejemplo, …", "Para mí, …"],
+};
+let ONE = null;
+const oneLang = () => prefs.olang || "en", oneLevel = () => prefs.olevel || "a";
+async function onePick() {
+  const lang = oneLang(), lv = oneLevel();
+  let pool = [];
+  if (lang === "en") {
+    if (lv === "a") pool = ONE_EN_A;
+    else if (lv === "b") pool = DATA.filter(x => x.sec === "c").map(x => [x.en.replace(/\s*\([^)]*\)/g, ""), x.ko]);
+    else pool = ONE_EN_C;
+  } else {
+    if (lv === "a") pool = ONE_ES_A;
+    else if (lv === "b") { try { await loadSpanish(); pool = SP.items.map(x => [x.en.replace(/^[¿¡]|[?!]$/g, ""), x.ko]); } catch (_) { pool = ONE_ES_A; } }
+    else pool = ONE_ES_C;
+  }
+  const prev = ONE && ONE.word ? ONE.word[0] : "";
+  let w; do { w = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && w[0] === prev);
+  return w;
+}
+function beep(freq = 880, ms = 180) {
+  if (prefs.osound === false) return;
+  try { const C = window.AudioContext || window.webkitAudioContext; const ctx = new C(); const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = freq; g.gain.value = 0.08; o.connect(g); g.connect(ctx.destination); o.start(); setTimeout(() => { o.stop(); ctx.close(); }, ms); } catch (_) {}
+}
+function oneStop(reason) {
+  if (!ONE || !ONE.running) return;
+  ONE.running = false; clearInterval(ONE.tick);
+  (ONE.offs || []).forEach(f => { try { f(); } catch (_) {} }); ONE.offs = [];
+  if (ONE.rec && ONE.rec.stop) { try { ONE.rec.stop(); } catch (_) {} }
+  if (ONE.usingDict && dict) dict.stop().catch(() => {});
+  ONE.text = (ONE.text + " " + (ONE.partial || "")).trim(); ONE.partial = "";
+  ONE.done = true; ONE.endReason = reason;
+  beep(reason === "time" ? 520 : 660, 260);
+  renderOne();
+}
+function oneStart() {
+  unlockAudio();
+  ONE.running = true; ONE.done = false; ONE.left = 60; ONE.text = ""; ONE.partial = ""; ONE.feedback = null; ONE.usingDict = false; ONE.offs = [];
+  beep(880, 150);
+  const lang = oneLang();
+  if (dict) {
+    ONE.usingDict = true;
+    ONE.offs.push(dict.onPartial(({ text }) => { ONE.partial = text; oneLive(); }));
+    ONE.offs.push(dict.onFinal(({ text }) => { ONE.text = ONE.text ? ONE.text + text : text.trim(); ONE.partial = ""; oneLive(); }));
+    dict.start({ language: lang }).catch(() => { ONE.usingDict = false; ONE.micNote = "마이크 없이 진행해요. 소리 내어 말해 보세요."; oneLive(); });
+  } else if (SR && !webSRBroken) {
+    const loop = () => {
+      if (!ONE || !ONE.running) return;
+      const prev = LANG; LANG = lang;
+      ONE.rec = listen(t => { ONE.partial = t; oneLive(); }, t => { if (t) ONE.text = (ONE.text + " " + t).trim(); ONE.partial = ""; oneLive(); if (ONE && ONE.running && !webSRBroken) setTimeout(loop, 150); });
+      LANG = prev;
+    };
+    loop();
+  } else ONE.micNote = "이 화면에서는 말을 글로 받아 적을 수 없어요. 소리 내어 1분 동안 말해 보세요.";
+  ONE.tick = setInterval(() => { ONE.left--; oneLive(); if (ONE.left <= 0) oneStop("time"); }, 1000);
+  renderOne();
+}
+function oneLive() {
+  const t = $("#oneLeft"); if (t) t.textContent = String(Math.max(0, ONE.left));
+  const ring = $("#oneRing"); if (ring) ring.style.setProperty("--p", String(Math.max(0, ONE.left) / 60));
+  const tx = $("#oneText"); if (tx) tx.textContent = (ONE.text + " " + (ONE.partial || "")).trim() || (ONE.micNote || "말하기 시작하세요…");
+}
+async function oneFeedback() {
+  if (sampleCap === undefined) sampleCap = window.claude && window.claude.use ? await window.claude.use("sample") : null;
+  if (!sampleCap) { ONE.feedback = { error: "이 화면에서는 AI 피드백을 받을 수 없어요. claude.ai에서 로그인한 상태로 열면 돼요." }; renderOne(); return; }
+  ONE.feedback = { loading: true }; renderOne();
+  const L = oneLang() === "es" ? "Spanish" : "English";
+  const lv = { a: "A1–A2", b: "B1–B2", c: "C1–C2" }[oneLevel()];
+  try {
+    const v = await sampleCap.json(`A Korean learner of ${L} (target level ${lv}) spoke for one minute about the topic "${ONE.word[0]}". Speech-to-text transcript (may contain recognition errors; ignore punctuation):
+"""${ONE.text.slice(0, 2500)}"""
+Give short, encouraging feedback. Reply with JSON only:
+{"good": "one thing they did well, in Korean", "fixes": [{"said": "a short phrase they said", "better": "a corrected or more natural version in ${L}", "why": "short Korean reason"}], "upgrade": [{"t": "a useful ${L} expression about this topic at their level", "ko": "Korean meaning"}], "model": "a natural 3–4 sentence answer about the topic in ${L} at their level"}
+At most 3 fixes and 3 upgrade expressions.`, { modelTier: "default", cache: false });
+    ONE.feedback = v && typeof v === "object" ? v : { error: "피드백을 받지 못했어요." };
+  } catch (e) { ONE.feedback = { error: e && e.code === "rate_limited" ? "요청이 많아요. 잠시 후 다시 눌러 주세요." : "피드백을 받지 못했어요. 다시 눌러 주세요." }; }
+  renderOne();
+}
+async function openOne() { if (!ONE) ONE = { word: null }; $("#homeBtn").hidden = false; renderOne(); }
+function renderOne() {
+  view = "talk"; keyHandler = null;
+  const lang = oneLang(), lv = oneLevel();
+  const frag = [];
+  frag.push(h("div", null, h("div", { class: "phrase", style: "font-size:22px", text: "1분 말하기" }),
+    h("p", { class: "hint", style: "margin:4px 0 0", text: "단어를 하나 받고, 떠오르는 대로 1분 동안 말해요. 틀려도 멈추지 말고 계속 말하는 게 목표예요." })));
+  if (!ONE.running) {
+    frag.push(h("div", { class: "seg" }, [["en", "영어"], ["es", "스페인어"]].map(([k, t]) => h("button", { "aria-pressed": String(lang === k), onclick: () => { prefs.olang = k; save(); ONE.word = null; ONE.done = false; renderOne(); } }, t))));
+    frag.push(h("div", { class: "seg" }, [["a", "초급 A1–A2"], ["b", "중급 B1–B2"], ["c", "고급 C1–C2"]].map(([k, t]) => h("button", { "aria-pressed": String(lv === k), onclick: () => { prefs.olevel = k; save(); ONE.word = null; ONE.done = false; renderOne(); } }, t))));
+    frag.push(h("div", { class: "row", style: "gap:14px;align-items:center" },
+      h("label", { class: "hint", style: "display:flex;gap:6px;align-items:center" }, h("input", { type: "checkbox", id: "oneGloss", checked: prefs.ogloss !== false ? true : null, onchange: e => { prefs.ogloss = e.target.checked; save(); renderOne(); } }), "단어 아래에 한국어 뜻 보기"),
+      h("label", { class: "hint", style: "display:flex;gap:6px;align-items:center" }, h("input", { type: "checkbox", id: "oneSound", checked: prefs.osound !== false ? true : null, onchange: e => { prefs.osound = e.target.checked; save(); } }), "시작·끝 알림음")));
+  }
+  const card = h("section", { class: "card one", style: "align-items:center;text-align:center;gap:12px" });
+  if (!ONE.word) {
+    card.append(h("div", { class: "hint", text: "준비되면 단어를 받으세요" }),
+      h("button", { class: "btn primary", onclick: async () => { ONE.word = await onePick(); ONE.done = false; ONE.text = ""; ONE.feedback = null; renderOne(); } }, "단어 받기"));
+  } else {
+    card.append(h("div", { class: "hint", text: "내 단어" }),
+      h("div", { class: "one-word", text: ONE.word[0] }),
+      prefs.ogloss !== false ? h("div", { class: "hint", style: "font-size:15px", text: ONE.word[1] }) : null,
+      canSpeak() ? h("button", { class: "linkbtn", onclick: () => speakAccent(ONE.word[0], lang === "es" ? "es-ES" : "en-GB") }, "▶ 발음 듣기") : null);
+    if (ONE.running) {
+      card.append(h("div", { class: "one-ring", id: "oneRing", style: `--p:${ONE.left / 60}` }, h("span", { id: "oneLeft", text: String(ONE.left) })),
+        h("div", { class: "heard", id: "oneText", style: "min-height:3em;max-width:100%", text: (ONE.text + " " + (ONE.partial || "")).trim() || (ONE.micNote || "말하기 시작하세요…") }),
+        h("button", { class: "btn", onclick: () => oneStop("stop") }, "그만하기"));
+    } else if (!ONE.done) {
+      card.append(h("div", { class: "col", style: "gap:4px;align-items:stretch;width:100%;text-align:left" }, h("div", { class: "hint", text: "막히면 이렇게 시작해 보세요" }),
+          ONE_HELP[lang].map(s => h("div", { class: "hint", style: "color:var(--ink-2)", text: "· " + s.replace("___", ONE.word[0]) }))),
+        h("div", { class: "row", style: "justify-content:center" },
+          h("button", { class: "btn primary", onclick: oneStart }, "1분 시작"),
+          h("button", { class: "btn", onclick: async () => { ONE.word = await onePick(); renderOne(); } }, "다른 단어")));
+    } else {
+      const wc = ONE.text ? ONE.text.split(/\s+/).filter(Boolean).length : 0;
+      card.append(h("strong", { text: ONE.endReason === "time" ? "1분 완료!" : "수고했어요!" }),
+        ONE.text ? h("div", { class: "col", style: "gap:4px;width:100%;text-align:left" }, h("div", { class: "hint", text: `내가 한 말 · ${wc}단어` }), W("div", { class: "sent", style: "font-size:16px" }, ONE.text, lang)) : h("p", { class: "hint", style: "margin:0", text: "받아 적은 말이 없어요." }),
+        h("div", { class: "row", style: "justify-content:center" },
+          ONE.text ? h("button", { class: "btn primary", disabled: ONE.feedback && ONE.feedback.loading ? true : null, onclick: oneFeedback }, "AI 피드백 받기") : null,
+          h("button", { class: "btn", onclick: oneStart }, "같은 단어로 다시"),
+          h("button", { class: "btn", onclick: async () => { ONE.word = await onePick(); ONE.done = false; ONE.text = ""; ONE.feedback = null; renderOne(); } }, "다른 단어")));
+    }
+  }
+  frag.push(card);
+  const f = ONE.feedback;
+  if (f) {
+    if (f.loading) frag.push(h("p", { class: "hint", text: "피드백을 만드는 중…" }));
+    else if (f.error) frag.push(h("p", { class: "hint", style: "color:var(--bad)", text: f.error }));
+    else {
+      const fixes = Array.isArray(f.fixes) ? f.fixes.filter(x => x && x.better) : [];
+      const ups = Array.isArray(f.upgrade) ? f.upgrade.filter(x => x && x.t) : [];
+      const msg = h("span", { class: "hint" });
+      frag.push(h("section", { class: "card", style: "gap:10px" },
+        f.good ? h("div", { class: "feedback ok" }, h("strong", { text: "잘한 점" }), h("span", { text: String(f.good) })) : null,
+        fixes.length ? h("div", { class: "col", style: "gap:8px" }, h("strong", { text: "이렇게 말하면 더 자연스러워요" }), fixes.map(x => h("div", { class: "fixnote", style: "align-self:stretch;max-width:none" },
+          x.said ? h("div", { class: "hint", style: "text-decoration:line-through", text: String(x.said) }) : null, W("div", { class: "sent", style: "font-size:16px" }, String(x.better), lang), x.why ? h("div", { class: "hint", text: String(x.why) }) : null,
+          canSpeak() ? h("button", { class: "linkbtn", onclick: () => speakAccent(String(x.better), lang === "es" ? "es-ES" : "en-GB") }, "▶ 듣기") : null))) : null,
+        ups.length ? h("div", { class: "col", style: "gap:6px" }, h("strong", { text: "다음엔 이 표현도 써 보세요" }), ups.map(x => h("div", null, W("div", { class: "sent", style: "font-size:16px" }, String(x.t), lang), h("div", { class: "hint", text: String(x.ko || "") })))) : null,
+        f.model ? h("div", { class: "col", style: "gap:4px" }, h("strong", { text: "모범 답안" }), W("div", { class: "sent", style: "font-size:16px" }, String(f.model), lang),
+          canSpeak() ? h("button", { class: "linkbtn", style: "align-self:flex-start", onclick: () => speakAccent(String(f.model), lang === "es" ? "es-ES" : "en-GB") }, "▶ 들어 보기") : null) : null,
+        h("div", { class: "row", style: "align-items:center" },
+          h("button", { class: "btn primary", onclick: async e => {
+            const items = fixes.map(x => ({ en: String(x.better), ko: String(x.why || "1분 말하기에서 고친 문장"), lang })).concat(ups.map(x => ({ en: String(x.t), ko: String(x.ko || ""), lang })));
+            if (!items.length) return; e.currentTarget.disabled = true; await notesReady; await addNotes(items); msg.textContent = `${items.length}개 문장을 노트에 저장했어요.`;
+          } }, "고친 문장·표현 노트에 저장"), msg)));
+    }
+  }
+  app.replaceChildren(h("div", { class: "wrap" }, frag));
+}
+
 // ---------- level copy ----------
 const LEVELS = {
   blank: [
@@ -2369,6 +2529,7 @@ function audioHints(mode) {
 }
 function renderHome() {
   if (typeof hfStop === "function") hfStop();
+  if (typeof oneStop === "function" && ONE && ONE.running) oneStop("stop");
   view = "home"; S = null; LANG = "en";
   stopSpeaking();
   $("#homeBtn").hidden = true;
