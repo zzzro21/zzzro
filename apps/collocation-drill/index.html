@@ -43,7 +43,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .logo b{font-family:var(--f-en);font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--brand);text-transform:uppercase}
 .logo span{font-weight:700;font-size:17px;white-space:nowrap}
 .top .sp{flex:1}
-.iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink-2)}
+@media (max-width:420px){.logo b{display:none}.logo span{font-size:15px}}
+.iconbtn{white-space:nowrap;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink-2)}
 h2{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);margin:0 0 8px;text-transform:uppercase}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px}
@@ -247,6 +248,13 @@ h2{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);margin
 .gtable th{text-align:left;font-size:12px;color:var(--ink-3);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
 .gtable td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .gtable td.es{font-family:var(--f-read);font-weight:600}
+.pers{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.pers-q,.pers-a{display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--line);padding-left:10px}
+.pers-a{border-left-color:var(--brand)}
+.pers-tag{font-size:11px;font-weight:700;color:var(--ink-3)}
+.pers-tag.me{color:var(--brand)}
+.pers-btn{align-self:flex-start;border-color:var(--brand);color:var(--brand)}
+.exko{font-size:14px;color:var(--ink-2);margin-top:-6px}
 .loading{padding:60px 0;text-align:center;color:var(--ink-3)}
 @media (max-width:420px){.levels{grid-template-columns:1fr}.lv{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.phrase{font-size:23px}.sent{font-size:18px}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{transform:translateY(4px);opacity:.6}to{transform:none;opacity:1}}}
@@ -256,6 +264,7 @@ h2{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);margin
   <header class="top">
     <div class="logo"><b>Tier One</b><span>콜로케이션 1000 드릴</span></div>
     <div class="sp"></div>
+    <button class="iconbtn" id="profileBtn">내 정보</button>
     <button class="iconbtn" id="homeBtn" hidden>처음으로</button>
   </header>
   <main id="app"><div class="loading">단어장을 불러오는 중…</div></main>
@@ -285,8 +294,28 @@ const canSpeak = () => !!tts || hasWebTTS;
 const canListen = () => !!dict || (!!SR && !webSRBroken);
 let enVoice = null, gbVoice;
 let esVoice;
+const FEMALE_RE = /female|mujer|Monica|Mónica|Paulina|Helena|Laura|Sabina|Elvira|Marisol|Luc[ií]a|Esperanza|Conchita|Pen[eé]lope|Lupe|Paloma|Dalia|Ximena|Samantha|Karen|Moira|Tessa|Serena|Libby|Sonia|Aria|Jenny|Zira|Susan|Hazel|Kate|Victoria|Allison|Ava|Google español|Google US English|Google UK English Female/i;
+const MALE_RE = /\bmale\b|hombre|Jorge|Diego|Juan|Pablo|[AÁ]lvaro|Ra[uú]l|Enrique|Miguel|Carlos|Andr[eé]s|Daniel|Alex|Fred|Oliver|Arthur|Ryan|Guy|David|Mark|George|Google UK English Male/i;
+const voiceKey = lang => (lang || "en").slice(0, 2) === "es" ? "es" : "en";
+const VP = () => (prefs.voice = prefs.voice || { engine: {}, tts: {}, dev: {}, gender: {} });
+const useTts = lang => !!tts && VP().engine[voiceKey(lang)] !== "device";
+const ttsVoiceOpt = lang => { const v = VP().tts[voiceKey(lang)]; return v ? { voice: v } : {}; };
+const voiceGender = v => FEMALE_RE.test(v.name) ? "f" : MALE_RE.test(v.name) ? "m" : "";
+function devVoices(lang) { if (!hasWebTTS) return []; const k = voiceKey(lang); return speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(k)); }
+function chosenDevVoice(lang) {
+  const k = voiceKey(lang), vp = VP(), vs = devVoices(lang);
+  if (vp.dev[k]) { const v = vs.find(x => x.name === vp.dev[k]); if (v) return v; }
+  if (vp.gender[k]) {
+    const region = lang && lang.length > 2 ? lang.toLowerCase() : "";
+    const byG = vs.filter(v => voiceGender(v) === vp.gender[k]);
+    return byG.find(v => v.lang.toLowerCase().replace("_", "-") === region) || byG[0] || null;
+  }
+  return null;
+}
 function pickVoice(lang) {
   if (!hasWebTTS) return null;
+  const chosen = chosenDevVoice(lang);
+  if (chosen) return chosen;
   if (lang && lang.startsWith("es")) {
     if (!esVoice) { const vs = speechSynthesis.getVoices(); esVoice = vs.find(v => /^es[-_]ES/i.test(v.lang) && /Google|Monica|Mónica|Jorge|Natural|Elvira|Alvaro/i.test(v.name)) || vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null; }
     return esVoice;
@@ -317,8 +346,8 @@ function webSpeak(text, rate, lang = "en-US") {
 let LANG = "en";
 function speak(text) {
   const rate = prefs.rate, es = LANG === "es";
-  if (tts) {
-    return tts.speak(text, { language: es ? "es" : "en", rate: Math.max(0.7, Math.min(1.5, rate)) }).catch(e => {
+  if (useTts(es ? "es" : "en")) {
+    return tts.speak(text, Object.assign({ language: es ? "es" : "en", rate: Math.max(0.7, Math.min(1.5, rate)) }, ttsVoiceOpt(es ? "es" : "en"))).catch(e => {
       if (e && (e.code === "not_granted" || e.code === "unavailable")) { tts = null; return webSpeak(text, rate, es ? "es-ES" : "en-US"); }
     });
   }
@@ -445,6 +474,7 @@ function useLocalNotes() {
   NOTES = sortNotes((store.notes || []).slice());
   WORDS = (store.words || []).slice();
   RPROG = store.rprog || { sections: {} };
+  PROFILE = store.profile || {};
   NOTES_CHANGED();
 }
 function initNotes() {
@@ -461,6 +491,8 @@ function initNotes() {
       const docs = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
       NOTES = sortNotes(docs.filter(n => n.kind === "note" && typeof n.en === "string"));
       WORDS = docs.filter(w => w.kind === "word" && typeof w.w === "string");
+      const pf = docs.find(d => d.id === "profile");
+      PROFILE = pf ? Object.assign({}, pf) : {};
       const rp = docs.find(d => d.id === "reading_progress");
       RPROG = rp && rp.sections ? { sections: rp.sections } : { sections: {} };
       NOTES_CHANGED();
@@ -514,7 +546,7 @@ function ipaFor(w) {
 }
 function speakAccent(text, lang) {
   stopSpeaking();
-  if (tts) return tts.speak(text, { language: lang, rate: Math.max(0.7, Math.min(1.5, prefs.rate)) }).catch(e => { if (e && (e.code === "not_granted" || e.code === "unavailable")) { tts = null; return webSpeak(text, prefs.rate, lang); } });
+  if (useTts(lang)) return tts.speak(text, Object.assign({ language: lang, rate: Math.max(0.7, Math.min(1.5, prefs.rate)) }, ttsVoiceOpt(lang))).catch(e => { if (e && (e.code === "not_granted" || e.code === "unavailable")) { tts = null; return webSpeak(text, prefs.rate, lang); } });
   return webSpeak(text, prefs.rate, lang);
 }
 async function askIpa(word) {
@@ -748,11 +780,11 @@ async function readAlong(paras, start) {
   stopSpeaking();
   const me = { paused: false, cap: !!tts }; RA = me; raButtons();
   const done = () => { if (RA === me) { RA = null; markReading(-1); raButtons(); } };
-  if (tts) {
+  if (useTts("en")) {
     markReading(start);
     let off = null;
     try { off = tts.onLine(({ id }) => { if (RA === me && id) markReading(+id.slice(1)); }); } catch (_) {}
-    try { await tts.speak(paras.slice(start).map((t, i) => ({ text: t, id: "p" + (start + i) })), { language: "en-GB", rate: Math.max(0.7, Math.min(1.5, prefs.rate)) }); }
+    try { await tts.speak(paras.slice(start).map((t, i) => ({ text: t, id: "p" + (start + i) })), Object.assign({ language: "en-GB", rate: Math.max(0.7, Math.min(1.5, prefs.rate)) }, ttsVoiceOpt("en"))); }
     catch (e) { if (e && (e.code === "not_granted" || e.code === "unavailable")) tts = null; }
     if (typeof off === "function") off();
     return done();
@@ -1240,7 +1272,7 @@ function renderPairGame() {
 const newId = () => "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 async function addNotes(entries) {
   const now = Date.now();
-  const docs = entries.map((e, i) => ({ id: newId(), kind: "note", en: e.en, ko: e.ko || "", date: e.date || today(), created: now + i }));
+  const docs = entries.map((e, i) => ({ id: newId(), kind: "note", en: e.en, ko: e.ko || "", lang: e.lang || "en", date: e.date || today(), created: now + i }));
   if (notesState.backend === "db") {
     for (const d of docs) { const { id, ...body } = d; await notesState.col.doc(id).set(body); }
   } else {
@@ -1318,7 +1350,7 @@ function renderNotes() {
   msg.textContent = notesState.error || notesState.flash || (notesState.slow ? "저장소 응답이 늦어요. 잠시 후 다시 확인해 주세요." : storeLabel);
   notesState.flash = "";
   addBtn.addEventListener("click", async () => {
-    const entries = parseEntries(en.value, ko.value);
+    const entries = parseEntries(en.value, ko.value).map(x => Object.assign(x, { lang: prefs.nlang || "en" }));
     if (!entries.length) { msg.textContent = "영어 문장을 한 줄 이상 적어 주세요."; en.focus(); return; }
     if (notesState.backend === "pending") { msg.textContent = "저장소에 연결하는 중이에요. 잠시 후 다시 눌러 주세요."; return; }
     addBtn.disabled = true; msg.textContent = "저장하는 중…";
@@ -1335,7 +1367,8 @@ function renderNotes() {
   en.addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) addBtn.click(); });
   frag.push(h("section", { class: "card noteform" },
     h("h2", { style: "margin:0", text: `${fmtDate(today())} 외울 문장` }),
-    h("label", { for: "noteEn", text: "영어 문장" }), en,
+    h("div", { class: "rangeseg", role: "group", "aria-label": "언어" }, [["en", "영어"], ["es", "스페인어"]].map(([k, l]) => h("button", { "aria-pressed": String((prefs.nlang || "en") === k), onclick: () => { prefs.nlang = k; save(); renderNotes(); } }, l))),
+    h("label", { for: "noteEn", text: (prefs.nlang || "en") === "es" ? "스페인어 문장" : "영어 문장" }), en,
     h("label", { for: "noteKo", text: "뜻 · 메모 (선택)" }), ko,
     h("p", { class: "hint", style: "margin:0", text: "여러 문장은 한 줄에 하나씩 적으세요. 줄마다 뜻을 붙이려면 \"영어 | 뜻\"처럼 쓰면 됩니다." }),
     h("div", { class: "row", style: "align-items:center" }, addBtn, msg)));
@@ -1376,9 +1409,9 @@ function renderNotes() {
           deleteNote(nt.id).catch(() => { del.disabled = false; del.textContent = "삭제하지 못했어요"; });
         });
         g.append(h("div", { class: "note" },
-          h("div", { class: "s", text: nt.en }), nt.ko ? h("div", { class: "m", text: nt.ko }) : null,
+          h("div", { class: "s" }, nt.en, nt.lang === "es" ? h("span", { class: "chip", style: "margin-left:6px", text: "ES" }) : null), nt.ko ? h("div", { class: "m", text: nt.ko }) : null,
           h("div", { class: "acts" },
-            canSpeak() ? h("button", { onclick: () => speak(nt.en) }, "▶ 듣기") : null,
+            canSpeak() ? h("button", { onclick: () => speakIn(nt.en, nt.lang || "en") }, "▶ 듣기") : null,
             h("button", { onclick: () => { prefs.nmode = "speak"; save(); startNotes([nt], "내 문장"); } }, "따라 말하기"),
             r ? h("span", { class: "box", text: `기억 ${r.b}단계` }) : null,
             del)));
@@ -1483,7 +1516,8 @@ function renderIeltsList(s) {
           h("div", { class: "row" },
             h("button", { class: "play", onclick: () => canSpeak() ? speakAccent(it.say, "en-GB") : null }, "▶ 영국"),
             h("button", { class: "play", onclick: () => canSpeak() ? speakAccent(it.say, "en-US") : null }, "▶ 미국"),
-            r ? h("span", { class: "box", text: `기억 ${r.b}단계` }) : null)));
+            r ? h("span", { class: "box", text: `기억 ${r.b}단계` }) : null),
+          personalBox(it, "en", "ielts")));
     })))));
 }
 
@@ -1643,6 +1677,7 @@ function renderSpanishHome() {
     h("div", { class: "stat" }, h("div", { class: "n", text: due.length }), h("div", { class: "l", text: "오늘 복습" }))));
   if (due.length) frag.push(h("button", { class: "review", onclick: () => startSession(shuffle(due).slice(0, 30), { title: "스페인어 복습", review: true, lang: "es", mode: prefs.smode === "speak" ? "speak" : "blank" }) },
     h("div", { class: "t" }, h("strong", { text: `복습 ${Math.min(30, due.length)}개` }), h("small", { text: "틀린 표현과 간격이 돌아온 표현이에요" })), h("span", { class: "go", text: "→" })));
+  frag.push(quickVoiceSwitch("es-ES"));
   frag.push(grammarCard(SP.pron, false));
   frag.push(h("section", null, h("h2", { text: "연습 방식" }),
     h("div", { class: "seg", role: "group" }, [["blank", "빈칸 채우기"], ["speak", "따라 말하기"]].map(([k, l]) => h("button", { "aria-pressed": String(prefs.smode === k), onclick: () => { prefs.smode = k; save(); renderSpanishHome(); } }, l))),
@@ -1687,9 +1722,175 @@ function renderSpanishUnit(u) {
           h("div", { class: "row" },
             canSpeak() ? h("button", { class: "play", onclick: () => speak(it.en) }, "▶ 표현") : null,
             canSpeak() ? h("button", { class: "play", onclick: () => speak(it.ex) }, "▶ 예문") : null,
-            r ? h("span", { class: "box", text: `기억 ${r.b}단계 · 맞음 ${r.c} · 틀림 ${r.w}` }) : null)));
+            r ? h("span", { class: "box", text: `기억 ${r.b}단계 · 맞음 ${r.c} · 틀림 ${r.w}` }) : null),
+          personalBox(it, "es", "es")));
     })))));
   window.scrollTo(0, 0);
+}
+
+// ---------- personalised Q&A ----------
+let PROFILE = {};
+const PROFILE_FIELDS = [
+  ["name", "부를 이름 (영어·스페인어로)", "예: Jaejun"],
+  ["age", "나이", "예: 13살 / 40대"],
+  ["job", "하는 일·학년", "예: 중학교 1학년 / 회사원 / 영어 선생님"],
+  ["city", "사는 곳", "예: 서울 분당"],
+  ["family", "가족", "예: 엄마, 아빠, 여동생, 강아지 한 마리"],
+  ["likes", "좋아하는 것·취미", "예: 축구, 해리포터, 요리, 여행"],
+  ["goal", "요즘 목표·계획", "예: IELTS 7.0, 내년 스페인 여행"],
+  ["more", "그 밖에 알려 주고 싶은 것", "예: 아침형 인간, 매운 음식 좋아함"],
+];
+const profileFilled = () => PROFILE_FIELDS.some(([k]) => (PROFILE[k] || "").trim());
+async function saveProfile(p) {
+  PROFILE = p;
+  await notesReady;
+  if (notesState.backend === "db") await notesState.col.doc("profile").set(Object.assign({ kind: "profile" }, p));
+  else { store.profile = p; save(); }
+}
+function renderProfile(after, toVoice) {
+  view = "profile"; keyHandler = null; stopSpeaking(); $("#homeBtn").hidden = false;
+  const inputs = PROFILE_FIELDS.map(([k, label, ph]) => [k, h("input", { class: "field ko-field", id: "pf_" + k, style: "font-size:15px", placeholder: ph, value: PROFILE[k] || "" }), label]);
+  const msg = h("span", { class: "hint" });
+  app.replaceChildren(h("div", { class: "wrap" },
+    h("div", null, h("div", { class: "phrase", style: "font-size:22px", text: "나에 대해 알려 주세요" }),
+      h("p", { class: "hint", style: "margin:4px 0 0", text: "맞춤 예문을 만들 때만 쓰여요. 적은 내용은 내 계정의 비공개 저장소에 저장되고, '나에게 맞게'를 누를 때 Claude에게 함께 보내져요. 비워 둔 칸은 쓰지 않아요." })),
+    h("section", { class: "card noteform" }, inputs.map(([k, el, label]) => [h("label", { for: "pf_" + k, text: label }), el]).flat(),
+      h("div", { class: "row", style: "align-items:center" },
+        h("button", { class: "btn primary", onclick: async e => {
+          const p = {}; inputs.forEach(([k, el]) => { p[k] = el.value.trim().slice(0, 200); });
+          e.currentTarget.disabled = true;
+          try { await saveProfile(p); msg.textContent = "저장했어요."; if (after) after(); else renderHome(); }
+          catch (_) { msg.textContent = "저장하지 못했어요. 다시 눌러 주세요."; e.currentTarget.disabled = false; }
+        } }, after ? "저장하고 예문 만들기" : "저장"), msg)),
+    voiceCard()));
+  if (toVoice) setTimeout(() => { const c = $("#voiceCard"); if (c) c.scrollIntoView({ block: "start" }); }, 50);
+}
+const SAMPLE_LINE = { es: "Hola, me llamo Ana. ¿Cómo te llamas?", en: "Hello, my name is Anna. Nice to meet you." };
+const TTS_VOICES = [["buttery", "목소리 1"], ["airy", "목소리 2"], ["glassy", "목소리 3"], ["rounded", "목소리 4"]];
+function previewVoice(lang) { const prev = LANG; LANG = lang; try { speak(SAMPLE_LINE[lang]); } finally { LANG = prev; } }
+function quickVoiceSwitch(lang) {
+  const vp = VP(), k = voiceKey(lang);
+  const box = h("div", { class: "row", style: "align-items:center;gap:6px" });
+  const note = h("span", { class: "hint" });
+  const cur = vp.engine[k] === "device" ? vp.gender[k] || (vp.dev[k] ? "pick" : "") : "";
+  const set = g => {
+    if (!hasWebTTS || !devVoices(lang).length) { note.textContent = "이 기기에는 고를 수 있는 목소리가 없어요."; return; }
+    const has = devVoices(lang).some(v => voiceGender(v) === g);
+    vp.engine[k] = "device"; vp.gender[k] = g; vp.dev[k] = ""; save();
+    note.textContent = has ? "" : `이 기기에 ${g === "f" ? "여자" : "남자"} 목소리가 없어 다른 목소리로 읽어요.`;
+    previewVoice(k); box.replaceWith(quickVoiceSwitch(lang));
+  };
+  box.append(h("span", { class: "hint", text: "목소리" }),
+    h("button", { class: "btn sm" + (cur === "f" ? " primary" : ""), onclick: () => set("f") }, "여자"),
+    h("button", { class: "btn sm" + (cur === "m" ? " primary" : ""), onclick: () => set("m") }, "남자"),
+    h("button", { class: "btn sm", onclick: () => renderProfile(null, true) }, "더 고르기"), note);
+  return box;
+}
+function voiceCard() {
+  const vp = VP();
+  const lang = prefs.vlang || "es", k = voiceKey(lang);
+  const card = h("section", { class: "card", id: "voiceCard" });
+  const redraw = () => { const c = $("#voiceCard"); if (c) c.replaceWith(voiceCard()); };
+  card.append(h("h2", { style: "margin:0", text: "목소리 설정" }),
+    h("div", { class: "seg" }, [["es", "스페인어"], ["en", "영어"]].map(([l, t]) => h("button", { "aria-pressed": String(lang === l), onclick: () => { prefs.vlang = l; save(); redraw(); } }, t))));
+  if (tts) card.append(h("div", { class: "rangeseg" },
+    [["auto", "Claude 목소리"], ["device", "기기 목소리"]].map(([e, t]) => h("button", { "aria-pressed": String((vp.engine[k] || "auto") === e), onclick: () => { vp.engine[k] = e; save(); redraw(); } }, t))));
+  if (tts && (vp.engine[k] || "auto") === "auto") {
+    card.append(h("p", { class: "hint", style: "margin:0", text: "Claude 목소리 4가지 중 하나를 골라요. ▶로 미리 들어 보고 마음에 드는 걸 누르세요." }),
+      h("div", { class: "chips" }, TTS_VOICES.map(([v, t]) => h("span", { class: "row", style: "gap:4px;align-items:center" },
+        h("button", { class: "chip-w" + ((vp.tts[k] || "buttery") === v ? " on" : ""), onclick: () => { vp.tts[k] = v; save(); previewVoice(k); redraw(); } }, t),
+        h("button", { class: "linkbtn", "aria-label": t + " 미리 듣기", onclick: () => { const old = vp.tts[k]; vp.tts[k] = v; previewVoice(k); vp.tts[k] = old; } }, "▶")))));
+  } else {
+    const vs = devVoices(lang);
+    if (!vs.length) card.append(h("p", { class: "hint", style: "margin:0", text: hasWebTTS ? "이 기기에 이 언어 목소리가 없어요. 휴대폰·컴퓨터 설정에서 음성(TTS) 언어를 추가하면 여기에 나타나요." : "이 화면에서는 소리를 낼 수 없어요." }));
+    else {
+      card.append(h("div", { class: "row", style: "gap:6px" },
+        h("button", { class: "btn sm" + (vp.gender[k] === "f" && !vp.dev[k] ? " primary" : ""), onclick: () => { vp.engine[k] = "device"; vp.gender[k] = "f"; vp.dev[k] = ""; save(); previewVoice(k); redraw(); } }, "여자 목소리"),
+        h("button", { class: "btn sm" + (vp.gender[k] === "m" && !vp.dev[k] ? " primary" : ""), onclick: () => { vp.engine[k] = "device"; vp.gender[k] = "m"; vp.dev[k] = ""; save(); previewVoice(k); redraw(); } }, "남자 목소리")),
+        h("p", { class: "hint", style: "margin:0", text: "또는 이 기기에 있는 목소리에서 직접 골라요. (여/남은 이름으로 추측한 거예요)" }),
+        h("div", { class: "list" }, vs.map(v => h("div", { class: "row", style: "align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)" },
+          h("button", { class: "chip-w" + (vp.dev[k] === v.name ? " on" : ""), style: "flex:1;text-align:left;font-family:var(--f-ui);font-size:14px", onclick: () => { vp.engine[k] = "device"; vp.dev[k] = v.name; save(); previewVoice(k); redraw(); } },
+            `${v.name} · ${v.lang}${voiceGender(v) ? (voiceGender(v) === "f" ? " · 여" : " · 남") : ""}`)))));
+    }
+  }
+  return card;
+}
+const PERS_CACHE = new Map();
+async function personalise(item, lang, kind) {
+  if (sampleCap === undefined) sampleCap = window.claude && window.claude.use ? await window.claude.use("sample") : null;
+  if (!sampleCap) return { error: "unavailable" };
+  const core = (item.a != null && item.b != null && item.ex ? item.ex.slice(item.a, item.b) : item.en).replace(/^[¿¡]|[?!]$/g, "").trim();
+  const facts = PROFILE_FIELDS.filter(([k]) => (PROFILE[k] || "").trim()).map(([k, label]) => `- ${label}: ${PROFILE[k].trim()}`).join("\n") || "- (no details given: keep it first-person but neutral)";
+  const L = lang === "es" ? "Spanish" : "English";
+  const level = lang === "es" ? "A1 beginner (short, present tense, very common words)" : kind === "ielts" ? "IELTS Writing / Speaking, about B2 (an opinion question and a clear opinion answer)" : "B1–B2";
+  const prompt = `You write personalised practice sentences for a Korean learner of ${L}.
+Level: ${level}.
+Expression to practise: "${item.en}" (meaning: ${item.ko || ""}). Original example: "${item.ex || item.en}".
+About the learner (use only these facts; never invent private details such as addresses, schools or real names of other people):
+${facts}
+Write, in ${L}:
+1. "q": a natural question someone could ask this learner that invites an answer using the expression.
+2. "a": the learner's own first-person answer, true to the facts above, that contains the words "${core}" unchanged.
+Each at most 20 words. Also give natural Korean translations.
+Reply with JSON only, no other text: {"q": "...", "q_ko": "...", "a": "...", "a_ko": "..."}`;
+  try {
+    const v = await sampleCap.json(prompt, { modelTier: "quick", cache: false });
+    if (v && typeof v.q === "string" && typeof v.a === "string") return { q: v.q.slice(0, 300), q_ko: String(v.q_ko || "").slice(0, 300), a: v.a.slice(0, 300), a_ko: String(v.a_ko || "").slice(0, 300), core };
+    return { error: "format" };
+  } catch (e) {
+    if (e && e.code === "not_granted") { sampleCap = null; return { error: "unavailable" }; }
+    return { error: e && e.code === "rate_limited" ? "rate" : "fail" };
+  }
+}
+function speakIn(text, lang) { const prev = LANG; LANG = lang; try { speak(text); } finally { LANG = prev; } }
+function markCore(text, core) {
+  const el = h("div", { class: "sent", style: "font-size:18px" });
+  const i = norm(text).indexOf(norm(core));
+  const plainIdx = (() => { // find core position in original text, accent-insensitively
+    const strip = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    return strip(text).indexOf(strip(core));
+  })();
+  if (i < 0 || plainIdx < 0) { el.textContent = text; return el; }
+  el.append(text.slice(0, plainIdx), h("span", { class: "hl", text: text.slice(plainIdx, plainIdx + core.length) }), text.slice(plainIdx + core.length));
+  return el;
+}
+// A button that expands into "a question for me + my answer" for any expression.
+function personalBox(item, lang, kind) {
+  const box = h("div", { class: "pers" });
+  const key = (lang || "en") + ":" + (item.sec || "") + ":" + (item.no || item.id || item.en);
+  const show = r => {
+    if (r.error) {
+      box.replaceChildren(h("p", { class: "hint", style: "margin:0", text: r.error === "unavailable" ? "이 화면에서는 맞춤 예문을 만들 수 없어요. claude.ai에서 로그인한 상태로 열어 주세요." : r.error === "rate" ? "요청이 많아요. 잠시 후 다시 눌러 주세요." : "만들지 못했어요. 다시 눌러 주세요." }), startBtn("다시 시도"));
+      return;
+    }
+    PERS_CACHE.set(key, r);
+    const msg = h("span", { class: "hint" });
+    box.replaceChildren(
+      h("div", { class: "pers-q" }, h("span", { class: "pers-tag", text: "질문" }), h("div", { class: "sent", style: "font-size:17px", text: r.q }), h("div", { class: "hint", text: r.q_ko }),
+        canSpeak() ? h("button", { class: "linkbtn", onclick: () => speakIn(r.q, lang) }, "▶ 듣기") : null),
+      h("div", { class: "pers-a" }, h("span", { class: "pers-tag me", text: "내 대답" }), markCore(r.a, r.core), h("div", { class: "hint", text: r.a_ko }),
+        canSpeak() ? h("button", { class: "linkbtn", onclick: () => speakIn(r.a, lang) }, "▶ 듣기") : null),
+      h("div", { class: "row", style: "align-items:center" },
+        h("button", { class: "btn sm primary", onclick: async e => {
+          const b = e.currentTarget; b.disabled = true;
+          try { await notesReady; await addNotes([{ en: r.q, ko: r.q_ko, lang }, { en: r.a, ko: r.a_ko, lang }]); msg.textContent = "문장 노트에 저장했어요."; }
+          catch (_) { msg.textContent = "저장하지 못했어요."; b.disabled = false; }
+        } }, "노트에 저장"),
+        startBtn("다른 버전"),
+        h("button", { class: "btn sm", onclick: () => renderProfile(null) }, "내 정보 수정"), msg));
+  };
+  const run = async () => {
+    box.replaceChildren(h("p", { class: "hint", style: "margin:0", text: "나에게 맞는 질문과 대답을 만드는 중…" }));
+    show(await personalise(item, lang, kind));
+  };
+  function startBtn(label) {
+    return h("button", { class: "btn sm" + (label === "나에게 맞게" ? " pers-btn" : ""), onclick: () => {
+      if (!profileFilled()) { renderProfile(null); return; }
+      run();
+    } }, label);
+  }
+  if (PERS_CACHE.has(key)) show(PERS_CACHE.get(key)); else box.append(startBtn("나에게 맞게"));
+  return box;
 }
 
 // ---------- level copy ----------
@@ -1815,7 +2016,8 @@ function renderList(items, title) {
         h("div", { class: "ex", text: it.ex }),
         h("div", { class: "row" },
           canSpeak() ? h("button", { class: "play", onclick: () => speak(it.ex) }, "▶ 예문 듣기") : null,
-          r ? h("span", { class: "box", text: `기억 ${r.b}단계 · 맞음 ${r.c} · 틀림 ${r.w}` }) : null)));
+          r ? h("span", { class: "box", text: `기억 ${r.b}단계 · 맞음 ${r.c} · 틀림 ${r.w}` }) : null),
+        personalBox(it, "en", "book")));
   }));
   app.replaceChildren(h("div", { class: "wrap" },
     h("div", { class: "sesh-top" }, h("strong", { class: "prog", text: `${title} 단어장` }),
@@ -1846,6 +2048,7 @@ function nextCard() {
   const it = S.queue.shift();
   if (!it) return renderSummary();
   S.cur = it;
+  LANG = (it.note && it.note.lang) || S.opts.lang || "en";
   const L = levelsFor(S.mode, S.opts.notes)[S.level - 1];
   const remaining = S.queue.length;
   const top = h("div", { class: "sesh-top" },
@@ -1867,6 +2070,7 @@ function metaRow(it) {
 function rateCtl() {
   return h("div", { class: "rate" }, "속도", [0.8, 1, 1.2].map(r => h("button", { "aria-pressed": String(prefs.rate === r), onclick: e => { prefs.rate = r; save(); try { tts && tts.setRate && tts.setRate(r); } catch (_) {} e.currentTarget.parentNode.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); } }, r + "×")));
 }
+const exKo = it => it.exko ? h("div", { class: "exko", text: "예문 뜻: " + it.exko }) : "";
 function sentenceWithGap(it, gapEl) {
   return h("div", { class: "sent" }, it.ex.slice(0, it.a), gapEl, it.ex.slice(it.b));
 }
@@ -1890,7 +2094,7 @@ function blankCard(it) {
       opts = shuffle([ans, ...sameDay.concat(shuffle(pool)).map(answerOf).filter((v, i, a) => a.indexOf(v) === i).slice(0, 3)]);
     }
     const gap = h("span", { class: "gap", text: "?" });
-    card.append(it.ko ? h("div", { class: "ko", text: it.ko }) : "", sentenceWithGap(it, gap));
+    card.append(it.ko ? h("div", { class: "ko", text: it.ko }) : "", sentenceWithGap(it, gap), exKo(it));
     const box = h("div", { class: "choices" });
     const pick = (o, btn) => {
       const ok = o === ans;
@@ -1906,7 +2110,7 @@ function blankCard(it) {
   } else if (S.level === 2) {
     const hintTxt = ans.split(/\s+/).map(w => w[0] + "_".repeat(Math.max(1, w.replace(/[^\p{L}]/gu, "").length - 1))).join(" ");
     const gap = h("span", { class: "gap", text: hintTxt });
-    card.append(it.ko ? h("div", { class: "ko", text: it.ko }) : "", sentenceWithGap(it, gap));
+    card.append(it.ko ? h("div", { class: "ko", text: it.ko }) : "", sentenceWithGap(it, gap), exKo(it));
     const input = h("input", { class: "field", id: "ans", autocomplete: "off", autocapitalize: "off", spellcheck: "false", placeholder: "빈칸에 들어갈 표현 입력", "aria-label": "답" });
     const check = () => {
       if (input.disabled) return nextCard();
@@ -1954,7 +2158,8 @@ function blankCard(it) {
   function showReveal(ok, extra) {
     fb.replaceChildren(h("div", { class: "feedback " + (ok ? "ok" : "no") },
       h("strong", { text: ok ? "정답" : "오답 · 이 표현은 잠시 뒤 다시 나와요" }),
-      h("div", { class: "ans", text: noteLike(it) ? ans : it.en }), it.ipa ? h("div", { class: "ipa", text: it.ipa }) : null, it.exko ? h("div", { class: "hint", style: "color:var(--ink-2)", text: `${it.ex} — ${it.exko}` }) : null, extra ? h("div", { text: extra }) : null));
+      h("div", { class: "ans", text: noteLike(it) ? ans : it.en }), it.ipa ? h("div", { class: "ipa", text: it.ipa }) : null, it.exko ? h("div", { class: "hint", style: "color:var(--ink-2)", text: `${it.ex} — ${it.exko}` }) : null, extra ? h("div", { text: extra }) : null),
+      !noteLike(it) ? personalBox(it, LANG, "book") : "");
     footer.replaceChildren(canSpeak() ? h("button", { class: "btn", onclick: () => speak(it.ex) }, "▶ 예문 듣기") : "", nextBtn());
     $(".btn.primary", footer).focus({ preventScroll: true });
   }
@@ -1985,7 +2190,7 @@ function speakCard(it) {
   } else if (lv === 2) {
     card.append(h("div", { class: "ko", text: it.ko }));
     const s = h("div", { class: "sent" }, it.ex.slice(0, it.a), h("span", { class: "hl", text: it.ex.slice(it.a, it.b) }), it.ex.slice(it.b));
-    card.append(s, h("div", { class: "ipa", text: `${it.en}  ${it.ipa}` }));
+    card.append(s, exKo(it), h("div", { class: "ipa", text: `${it.en}  ${it.ipa}` }));
   } else {
     card.append(h("div", { class: "ko", text: audio ? "문장을 듣고 그대로 따라 말하세요" : "음성을 재생할 수 없어 문장을 보여 줍니다" }));
     if (!audio) card.append(h("div", { class: "sent", text: it.ex }));
@@ -2009,7 +2214,7 @@ function speakCard(it) {
 
   const showText = () => {
     if (shown) return; shown = true;
-    reveal.replaceChildren(h("div", { class: "sent", text: it.ex }), it.ko && !(isNote && lv === 2) ? h("div", { class: "ko", text: it.ko }) : "");
+    reveal.replaceChildren(h("div", { class: "sent", text: it.ex }), exKo(it), it.ko && !(isNote && lv === 2) ? h("div", { class: "ko", text: it.ko }) : "");
   };
 
   if (canListen()) {
@@ -2084,6 +2289,7 @@ function renderSummary() {
 let keyHandler = null;
 document.addEventListener("keydown", e => { if (keyHandler && !e.metaKey && !e.ctrlKey && !e.altKey) keyHandler(e); });
 $("#homeBtn").addEventListener("click", () => { keyHandler = null; renderHome(); });
+$("#profileBtn").addEventListener("click", () => renderProfile(null));
 let view = "";
 function rerenderAudio() { if (DATA.length && view === "home") renderHome(); else if (view === "reader" && $("#raBox") && !RA) raButtons(); }
 NOTES_CHANGED = () => { if (DATA.length && view === "home") renderHome(); };
