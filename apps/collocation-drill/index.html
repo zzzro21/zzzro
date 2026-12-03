@@ -2362,13 +2362,79 @@ function oneStop(reason) {
   ONE.done = true; ONE.endReason = reason;
   beep(reason === "time" ? 520 : 660, 260);
   renderOne();
+  if (ONE.auto) autoAfter();
+}
+// ----- auto mode: word is read aloud, timer and listening start by themselves, feedback is read aloud, next word follows -----
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function oneSay(text) {
+  if (!ONE || !text) return;
+  const lang = oneLang(), v = lang === "es" ? "es-ES" : "en-GB";
+  ONE.speaking = true; oneStatus();
+  try {
+    if (hasWebTTS) await webSpeak(text, prefs.rate, v);
+    else if (!(ONE.auto && ONE.auto.kind === "dict") && canSpeak()) await speakAccent(text, v);
+  } catch (_) {}
+  if (ONE) { ONE.speaking = false; oneStatus(); }
+}
+function oneStatus() {
+  const s = $("#oneAuto"); if (!s || !ONE || !ONE.auto) return;
+  s.textContent = ONE.speaking ? "읽어 주는 중… 잘 들어 보세요" : ONE.running ? "듣고 있어요. 1분 동안 말해 보세요" : ONE.feedback && ONE.feedback.loading ? "피드백을 만드는 중…" : "다음 단어 준비 중…";
+}
+function autoOn() {
+  unlockAudio();
+  const a = { kind: "none", offs: [] };
+  if (dict && hasWebTTS) {
+    a.kind = "dict";
+    a.offs.push(dict.onPartial(({ text }) => { if (!ONE || !ONE.running || ONE.speaking) return; ONE.partial = text; oneLive(); }));
+    a.offs.push(dict.onFinal(({ text }) => { if (!ONE || !ONE.running || ONE.speaking) return; ONE.text = ONE.text ? ONE.text + text : text.trim(); ONE.partial = ""; oneLive(); }));
+    a.offs.push(dict.onState(({ state, reason }) => { if (state === "idle" && ONE && ONE.auto === a && reason !== "stopped") { a.lost = true; ONE.micNote = "마이크가 꺼졌어요. 자동 모드를 다시 시작하면 다시 들어요."; } }));
+    dict.start({ language: oneLang() }).catch(() => { a.lost = true; });
+  } else if (SR && !webSRBroken) a.kind = "sr";
+  ONE.auto = a;
+  autoRound();
+}
+function autoOff() {
+  if (!ONE || !ONE.auto) return;
+  const a = ONE.auto; ONE.auto = null;
+  a.offs.forEach(f => { try { f(); } catch (_) {} });
+  if (a.kind === "dict" && dict) dict.stop().catch(() => {});
+  if (ONE.running) oneStop("stop");
+  stopSpeaking(); ONE.speaking = false;
+  renderOne();
+}
+async function autoRound() {
+  const a = ONE && ONE.auto; if (!a) return;
+  ONE.word = await onePick(); ONE.done = false; ONE.text = ""; ONE.feedback = null;
+  renderOne();
+  await sleep(300);
+  await oneSay(ONE.word[0]);
+  await sleep(700);
+  if (!ONE || ONE.auto !== a) return;
+  oneStart();
+}
+async function autoAfter() {
+  const a = ONE && ONE.auto; if (!a) return;
+  oneStatus();
+  if (ONE.text && ONE.text.split(/\s+/).length >= 3) {
+    await oneFeedback();
+    if (!ONE || ONE.auto !== a) return;
+    const f = ONE.feedback || {};
+    const fixes = Array.isArray(f.fixes) ? f.fixes.filter(x => x && x.better) : [];
+    for (const x of fixes) { if (ONE.auto !== a) return; await oneSay(String(x.better)); await sleep(400); }
+    if (f.model && ONE.auto === a) { await sleep(300); await oneSay(String(f.model)); }
+    await sleep(2500);
+  } else await sleep(1500);
+  if (ONE && ONE.auto === a) autoRound();
 }
 function oneStart() {
   unlockAudio();
   ONE.running = true; ONE.done = false; ONE.left = 60; ONE.text = ""; ONE.partial = ""; ONE.feedback = null; ONE.usingDict = false; ONE.offs = [];
   beep(880, 150);
   const lang = oneLang();
-  if (dict) {
+  const autoDict = ONE.auto && ONE.auto.kind === "dict";
+  if (autoDict) {
+    // the auto mode keeps one dictation session open across rounds
+  } else if (dict) {
     ONE.usingDict = true;
     ONE.offs.push(dict.onPartial(({ text }) => { ONE.partial = text; oneLive(); }));
     ONE.offs.push(dict.onFinal(({ text }) => { ONE.text = ONE.text ? ONE.text + text : text.trim(); ONE.partial = ""; oneLive(); }));
@@ -2420,6 +2486,12 @@ function renderOne() {
       h("label", { class: "hint", style: "display:flex;gap:6px;align-items:center" }, h("input", { type: "checkbox", id: "oneGloss", checked: prefs.ogloss !== false ? true : null, onchange: e => { prefs.ogloss = e.target.checked; save(); renderOne(); } }), "단어 아래에 한국어 뜻 보기"),
       h("label", { class: "hint", style: "display:flex;gap:6px;align-items:center" }, h("input", { type: "checkbox", id: "oneSound", checked: prefs.osound !== false ? true : null, onchange: e => { prefs.osound = e.target.checked; save(); } }), "시작·끝 알림음")));
   }
+  if (ONE.auto) frag.push(h("div", { class: "card hf-on", style: "gap:8px" },
+    h("div", { class: "row", style: "align-items:center;gap:8px" }, h("span", { class: "hf-dot" + (ONE.running && !ONE.speaking ? " live" : "") }), h("strong", { id: "oneAuto", text: "" })),
+    h("p", { class: "hint", style: "margin:0", text: ONE.auto.kind === "none" ? "이 화면에서는 말을 받아 적을 수 없어서, 단어 읽기와 1분 타이머만 자동으로 돌아가요." : "단어를 읽어 주면 1분 동안 말하세요. 끝나면 고친 문장과 모범 답안을 읽어 주고 다음 단어로 넘어가요." }),
+    h("button", { class: "btn", onclick: autoOff }, "자동 모드 끄기")));
+  else frag.push(h("button", { class: "review", onclick: autoOn },
+    h("div", { class: "t" }, h("strong", { text: "자동으로 듣고 말하기" }), h("small", { text: "단어 읽어 주기 → 1분 듣기 → 피드백 읽어 주기 → 다음 단어를 손대지 않고 계속해요. 이어폰을 쓰면 더 잘 돼요." })), h("span", { class: "go", text: "→" })));
   const card = h("section", { class: "card one", style: "align-items:center;text-align:center;gap:12px" });
   if (!ONE.word) {
     card.append(h("div", { class: "hint", text: "준비되면 단어를 받으세요" }),
@@ -2474,6 +2546,7 @@ function renderOne() {
     }
   }
   app.replaceChildren(h("div", { class: "wrap" }, frag));
+  oneStatus();
 }
 
 // ---------- level copy ----------
@@ -2529,6 +2602,7 @@ function audioHints(mode) {
 }
 function renderHome() {
   if (typeof hfStop === "function") hfStop();
+  if (typeof autoOff === "function" && ONE && ONE.auto) { const a = ONE.auto; ONE.auto = null; a.offs.forEach(f => { try { f(); } catch (_) {} }); if (a.kind === "dict" && dict) dict.stop().catch(() => {}); }
   if (typeof oneStop === "function" && ONE && ONE.running) oneStop("stop");
   view = "home"; S = null; LANG = "en";
   stopSpeaking();
