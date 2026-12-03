@@ -1,0 +1,3039 @@
+{
+ "title": "스페인어 A1 덩어리 192",
+ "pron": {
+  "title": "스페인어 발음 기초",
+  "points": [
+   "스페인어는 거의 쓰인 대로 읽어요. 모음은 a(아) e(에) i(이) o(오) u(우) 다섯 개뿐이에요.",
+   "h는 소리 나지 않아요: hola(올라), hotel(오뗄).",
+   "j와 g(e·i 앞)는 목 안쪽에서 나는 'ㅎ': jamón(하몬), gente(헨떼).",
+   "ll와 y는 'ㅇ+이' 소리: llamo(야모), yo(요). ñ는 '냐·뇨' 소리: mañana(마냐나), España(에스빠냐).",
+   "r는 혀를 한 번 튕기고, 단어 맨 앞의 r과 rr는 여러 번 굴려요: perro(뻬ㄹㄹ로).",
+   "스페인(본토)에서는 z와 c(e·i 앞)를 영어 th처럼 발음해요: gracias(그라θ이아스). 중남미는 's'로 읽어요. 이 앱의 한글 발음은 s 기준이에요.",
+   "강세: 모음·n·s로 끝나면 끝에서 두 번째 음절, 그 밖의 자음으로 끝나면 마지막 음절에 강세가 와요. 예외는 á처럼 표시해요: café, teléfono."
+  ]
+ },
+ "units": [
+  {
+   "n": 1,
+   "ko": "인사·자기소개",
+   "es": "Saludos",
+   "grammar": {
+    "title": "ser 동사와 이름 말하기",
+    "points": [
+     "스페인어 동사는 주어에 따라 모양이 바뀌어요. 그래서 주어(yo, tú)를 자주 생략해요. Soy Ana. = (나는) 아나예요.",
+     "ser = ~이다. 이름·국적·직업처럼 변하지 않는 정체를 말할 때 써요.",
+     "Me llamo ~ 는 '내 이름은 ~'. 직역하면 '나는 나를 ~라고 부른다'예요.",
+     "의문문·감탄문은 앞뒤에 물음표·느낌표를 써요. 앞에는 거꾸로: ¿...? ¡...!",
+     "tú(너)는 친구·아이에게, usted(당신)는 처음 보는 어른에게 써요."
+    ],
+    "table": {
+     "head": [
+      "주어",
+      "ser",
+      "뜻"
+     ],
+     "rows": [
+      [
+       "yo",
+       "soy",
+       "나는 ~이다"
+      ],
+      [
+       "tú",
+       "eres",
+       "너는 ~이다"
+      ],
+      [
+       "él / ella / usted",
+       "es",
+       "그/그녀/당신은 ~이다"
+      ],
+      [
+       "nosotros",
+       "somos",
+       "우리는 ~이다"
+      ],
+      [
+       "ellos / ustedes",
+       "son",
+       "그들/여러분은 ~이다"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 2,
+   "ko": "국적·직업·나이",
+   "es": "¿Quién eres?",
+   "grammar": {
+    "title": "명사의 성(남성·여성)과 tener 나이 표현",
+    "points": [
+     "모든 명사는 남성 아니면 여성이에요. 대부분 -o로 끝나면 남성, -a로 끝나면 여성이에요.",
+     "사람을 말할 때 남자는 -o, 여자는 -a: estudiante는 둘 다 같아요. coreano(한국 남자) / coreana(한국 여자).",
+     "나이는 tener(가지다)로 말해요. Tengo 13 años. = 나는 13살이에요 (직역: 13년을 가지고 있다).",
+     "직업 앞에는 관사(un/una)를 안 써요. Soy profesora. (O) Soy una profesora. (X)"
+    ],
+    "table": {
+     "head": [
+      "주어",
+      "tener",
+      "예"
+     ],
+     "rows": [
+      [
+       "yo",
+       "tengo",
+       "Tengo 13 años."
+      ],
+      [
+       "tú",
+       "tienes",
+       "¿Cuántos años tienes?"
+      ],
+      [
+       "él / ella / usted",
+       "tiene",
+       "Tiene 40 años."
+      ],
+      [
+       "nosotros",
+       "tenemos",
+       "Tenemos un perro."
+      ],
+      [
+       "ellos / ustedes",
+       "tienen",
+       "Tienen dos hijos."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 3,
+   "ko": "가족",
+   "es": "La familia",
+   "grammar": {
+    "title": "소유 형용사와 관사",
+    "points": [
+     "내 = mi, 너의 = tu, 그/그녀/당신의 = su. 복수 명사 앞에서는 s를 붙여요: mis padres.",
+     "정관사(the): 남성 el, 여성 la, 남성 복수 los, 여성 복수 las.",
+     "부정관사(a): 남성 un, 여성 una. un hermano(남자 형제 한 명), una hermana(여자 형제 한 명).",
+     "padres는 '부모님', hermanos는 '형제자매'처럼 남성 복수가 섞인 무리 전체를 가리킬 수 있어요."
+    ],
+    "table": {
+     "head": [
+      "",
+      "단수",
+      "복수"
+     ],
+     "rows": [
+      [
+       "내",
+       "mi",
+       "mis"
+      ],
+      [
+       "너의",
+       "tu",
+       "tus"
+      ],
+      [
+       "그/그녀/당신의",
+       "su",
+       "sus"
+      ],
+      [
+       "우리의",
+       "nuestro / nuestra",
+       "nuestros / nuestras"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 4,
+   "ko": "숫자·가격",
+   "es": "Los números",
+   "grammar": {
+    "title": "숫자 1–100과 가격 묻기",
+    "points": [
+     "1 uno, 2 dos, 3 tres, 4 cuatro, 5 cinco, 6 seis, 7 siete, 8 ocho, 9 nueve, 10 diez.",
+     "11 once, 12 doce, 13 trece, 14 catorce, 15 quince, 16–19는 dieci-: dieciséis, diecisiete...",
+     "20 veinte, 30 treinta, 40 cuarenta, 50 cincuenta, 100 cien. 31부터는 y로 이어요: treinta y uno.",
+     "uno는 남성 명사 앞에서 un, 여성 명사 앞에서 una: un euro, una manzana.",
+     "가격: ¿Cuánto cuesta? (하나) / ¿Cuánto cuestan? (여러 개)"
+    ],
+    "table": {
+     "head": [
+      "숫자",
+      "스페인어",
+      "읽기"
+     ],
+     "rows": [
+      [
+       "15",
+       "quince",
+       "낀세"
+      ],
+      [
+       "21",
+       "veintiuno",
+       "베인띠우노"
+      ],
+      [
+       "35",
+       "treinta y cinco",
+       "뜨레인따 이 싱꼬"
+      ],
+      [
+       "50",
+       "cincuenta",
+       "신꾸엔따"
+      ],
+      [
+       "100",
+       "cien",
+       "시엔"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "ko": "시간·요일",
+   "es": "La hora y los días",
+   "grammar": {
+    "title": "시간 말하기와 요일",
+    "points": [
+     "몇 시예요? = ¿Qué hora es? 1시는 Es la una, 2시부터는 Son las dos (복수).",
+     "~시에 = a la una / a las tres. 30분은 y media, 15분은 y cuarto, 15분 전은 menos cuarto.",
+     "요일: lunes(월) martes(화) miércoles(수) jueves(목) viernes(금) sábado(토) domingo(일).",
+     "요일 앞에 el을 붙이면 '~요일에': el lunes. los lunes는 '월요일마다'.",
+     "por la mañana(오전에), por la tarde(오후에), por la noche(밤에)."
+    ],
+    "table": {
+     "head": [
+      "시각",
+      "스페인어"
+     ],
+     "rows": [
+      [
+       "1:00",
+       "Es la una."
+      ],
+      [
+       "3:00",
+       "Son las tres."
+      ],
+      [
+       "3:30",
+       "Son las tres y media."
+      ],
+      [
+       "4:15",
+       "Son las cuatro y cuarto."
+      ],
+      [
+       "4:45",
+       "Son las cinco menos cuarto."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 6,
+   "ko": "식당·음식",
+   "es": "En el restaurante",
+   "grammar": {
+    "title": "공손하게 주문하기",
+    "points": [
+     "Quiero(원해요)보다 Quisiera(~하고 싶은데요)나 ¿Me pone...?(스페인), ¿Me trae...?(가져다주시겠어요?)가 더 공손해요.",
+     "식당 순서: de primero(첫 요리) → de segundo(메인) → de postre(디저트).",
+     "para + 사람: ~용으로. Para mí, una ensalada. = 저는 샐러드요.",
+     "계산서는 la cuenta. La cuenta, por favor.",
+     "스페인은 점심(la comida)이 2–3시, 저녁(la cena)이 9시 이후로 늦어요."
+    ],
+    "table": {
+     "head": [
+      "표현",
+      "뜻"
+     ],
+     "rows": [
+      [
+       "Quisiera...",
+       "~를 원하는데요 (공손)"
+      ],
+      [
+       "¿Me trae...?",
+       "~ 가져다주시겠어요?"
+      ],
+      [
+       "De primero...",
+       "첫 요리로는..."
+      ],
+      [
+       "De postre...",
+       "디저트로는..."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 7,
+   "ko": "카페·간식",
+   "es": "En la cafetería",
+   "grammar": {
+    "title": "con / sin 과 크기·종류 말하기",
+    "points": [
+     "con = ~와 함께, ~를 넣어서 / sin = ~ 없이. café con leche, sin azúcar.",
+     "형용사는 보통 명사 뒤에 와요: un café grande, agua fría.",
+     "형용사도 명사의 성·수에 맞춰요: un zumo frío, una bebida fría, dos zumos fríos.",
+     "주스는 스페인에서 zumo, 중남미에서 jugo라고 해요."
+    ],
+    "table": {
+     "head": [
+      "명사",
+      "형용사 (차가운)"
+     ],
+     "rows": [
+      [
+       "un zumo",
+       "frío"
+      ],
+      [
+       "una bebida",
+       "fría"
+      ],
+      [
+       "dos zumos",
+       "fríos"
+      ],
+      [
+       "dos bebidas",
+       "frías"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "ko": "쇼핑",
+   "es": "De compras",
+   "grammar": {
+    "title": "este·ese 지시어와 비교",
+    "points": [
+     "이것(가까이) este(남) / esta(여), 그것(조금 떨어진) ese / esa. 복수 estos / estas, esos / esas.",
+     "더 ~한 = más + 형용사: más barato(더 싼), más grande(더 큰). 덜 ~한 = menos + 형용사.",
+     "옷 사이즈는 la talla, 신발 사이즈는 el número.",
+     "¿Me lo puedo probar? = 입어 봐도 될까요? (lo는 '그것' 남성. 여성 명사면 la)"
+    ],
+    "table": {
+     "head": [
+      "",
+      "남성",
+      "여성"
+     ],
+     "rows": [
+      [
+       "이 (단수)",
+       "este",
+       "esta"
+      ],
+      [
+       "이 (복수)",
+       "estos",
+       "estas"
+      ],
+      [
+       "그 (단수)",
+       "ese",
+       "esa"
+      ],
+      [
+       "그 (복수)",
+       "esos",
+       "esas"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 9,
+   "ko": "길 묻기",
+   "es": "¿Dónde está?",
+   "grammar": {
+    "title": "estar(위치)와 hay(있다)",
+    "points": [
+     "estar = (어디에) 있다. 특정한 것의 위치: ¿Dónde está el museo? 박물관은 어디 있어요?",
+     "hay = (불특정한 것이) 있다. 존재 여부: ¿Hay un banco por aquí? 이 근처에 은행 있어요?",
+     "a + el = al: Gire al final de la calle. de + el = del: cerca del parque.",
+     "a la derecha(오른쪽에), a la izquierda(왼쪽에), todo recto(쭉 직진)."
+    ],
+    "table": {
+     "head": [
+      "주어",
+      "estar",
+      "예"
+     ],
+     "rows": [
+      [
+       "yo",
+       "estoy",
+       "Estoy en la plaza."
+      ],
+      [
+       "tú",
+       "estás",
+       "¿Dónde estás?"
+      ],
+      [
+       "él / ella / usted",
+       "está",
+       "El hotel está cerca."
+      ],
+      [
+       "nosotros",
+       "estamos",
+       "Estamos perdidos."
+      ],
+      [
+       "ellos / ustedes",
+       "están",
+       "Los baños están allí."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 10,
+   "ko": "교통",
+   "es": "El transporte",
+   "grammar": {
+    "title": "ir(가다) 동사와 교통수단",
+    "points": [
+     "ir는 불규칙 동사: voy, vas, va, vamos, van.",
+     "~로 가다 = ir a + 장소. Voy a Madrid. / a + el = al: Voy al aeropuerto.",
+     "~를 타고 = en + 교통수단: en tren, en autobús, en metro. 걸어서는 a pie / andando.",
+     "표: un billete(스페인) / un boleto(중남미). 편도 de ida, 왕복 de ida y vuelta."
+    ],
+    "table": {
+     "head": [
+      "주어",
+      "ir",
+      "예"
+     ],
+     "rows": [
+      [
+       "yo",
+       "voy",
+       "Voy al colegio."
+      ],
+      [
+       "tú",
+       "vas",
+       "¿Adónde vas?"
+      ],
+      [
+       "él / ella / usted",
+       "va",
+       "Va en metro."
+      ],
+      [
+       "nosotros",
+       "vamos",
+       "¡Vamos!"
+      ],
+      [
+       "ellos / ustedes",
+       "van",
+       "Van a la playa."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 11,
+   "ko": "호텔·숙소",
+   "es": "En el hotel",
+   "grammar": {
+    "title": "tener / querer / poder + 동사원형",
+    "points": [
+     "tener(가지다): Tengo una reserva. 예약이 있어요.",
+     "querer(원하다) + 동사원형: Quiero cambiar de habitación. 방을 바꾸고 싶어요.",
+     "poder(할 수 있다) + 동사원형: ¿Puedo dejar la maleta aquí? 여기 가방 맡겨도 돼요?",
+     "querer와 poder는 가운데 모음이 바뀌어요: quiero, quieres, quiere / puedo, puedes, puede. (우리는 queremos, podemos)"
+    ],
+    "table": {
+     "head": [
+      "주어",
+      "querer",
+      "poder"
+     ],
+     "rows": [
+      [
+       "yo",
+       "quiero",
+       "puedo"
+      ],
+      [
+       "tú",
+       "quieres",
+       "puedes"
+      ],
+      [
+       "él / ella / usted",
+       "quiere",
+       "puede"
+      ],
+      [
+       "nosotros",
+       "queremos",
+       "podemos"
+      ],
+      [
+       "ellos / ustedes",
+       "quieren",
+       "pueden"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 12,
+   "ko": "날씨·계절",
+   "es": "El tiempo",
+   "grammar": {
+    "title": "hace + 날씨, 그리고 ser와 estar",
+    "points": [
+     "날씨는 hacer(하다)로 말해요: Hace calor(더워요), Hace frío(추워요), Hace sol(해가 나요), Hace viento(바람 불어요).",
+     "비·눈은 동사 하나로: Llueve(비 와요), Nieva(눈 와요). 지금 오는 중이면 Está lloviendo.",
+     "ser = 늘 그런 성질(Madrid es bonita.), estar = 지금의 상태(El cielo está nublado.).",
+     "계절: la primavera(봄), el verano(여름), el otoño(가을), el invierno(겨울)."
+    ],
+    "table": {
+     "head": [
+      "날씨",
+      "스페인어"
+     ],
+     "rows": [
+      [
+       "더워요",
+       "Hace calor."
+      ],
+      [
+       "추워요",
+       "Hace frío."
+      ],
+      [
+       "날씨 좋아요",
+       "Hace buen tiempo."
+      ],
+      [
+       "비 와요",
+       "Llueve."
+      ],
+      [
+       "흐려요",
+       "Está nublado."
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 13,
+   "ko": "하루 일과",
+   "es": "Mi rutina",
+   "grammar": {
+    "title": "현재형 규칙 변화와 재귀동사",
+    "points": [
+     "동사원형 끝이 -ar / -er / -ir 세 종류예요. 끝을 떼고 주어에 맞는 어미를 붙여요.",
+     "hablar → hablo, hablas, habla, hablamos, hablan / comer → como, comes, come, comemos, comen / vivir → vivo, vives, vive, vivimos, viven.",
+     "재귀동사(-se)는 '자기 자신을 ~하다': levantarse(일어나다) → me levanto, te levantas, se levanta.",
+     "빈도: siempre(항상), normalmente(보통), a veces(가끔), nunca(절대 안)."
+    ],
+    "table": {
+     "head": [
+      "주어",
+      "-ar hablar",
+      "-er comer",
+      "-ir vivir"
+     ],
+     "rows": [
+      [
+       "yo",
+       "hablo",
+       "como",
+       "vivo"
+      ],
+      [
+       "tú",
+       "hablas",
+       "comes",
+       "vives"
+      ],
+      [
+       "él / ella / usted",
+       "habla",
+       "come",
+       "vive"
+      ],
+      [
+       "nosotros",
+       "hablamos",
+       "comemos",
+       "vivimos"
+      ],
+      [
+       "ellos / ustedes",
+       "hablan",
+       "comen",
+       "viven"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 14,
+   "ko": "취미·좋아하는 것",
+   "es": "Me gusta",
+   "grammar": {
+    "title": "gustar: '~가 나에게 즐거움을 준다'",
+    "points": [
+     "Me gusta + 단수 명사/동사원형: Me gusta el fútbol. Me gusta leer.",
+     "Me gustan + 복수 명사: Me gustan los perros.",
+     "누구에게: me(나), te(너), le(그/그녀/당신), nos(우리), les(그들). ¿Te gusta? = 너 좋아해?",
+     "아주 좋아하면 Me encanta, 싫으면 No me gusta. 나도! = A mí también. 나도 아니야 = A mí tampoco."
+    ],
+    "table": {
+     "head": [
+      "누가",
+      "단수·동사",
+      "복수"
+     ],
+     "rows": [
+      [
+       "나",
+       "me gusta",
+       "me gustan"
+      ],
+      [
+       "너",
+       "te gusta",
+       "te gustan"
+      ],
+      [
+       "그/그녀/당신",
+       "le gusta",
+       "le gustan"
+      ],
+      [
+       "우리",
+       "nos gusta",
+       "nos gustan"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 15,
+   "ko": "계획·미래",
+   "es": "Planes",
+   "grammar": {
+    "title": "ir a + 동사원형 = ~할 거예요",
+    "points": [
+     "가까운 미래·계획: ir(voy, vas, va...) + a + 동사원형. Voy a viajar. = 여행할 거예요.",
+     "Vamos a + 동사원형 은 '~하자!'라는 제안도 돼요. ¡Vamos a comer!",
+     "tener que + 동사원형 = ~해야 해요. Tengo que estudiar.",
+     "시간 표현: mañana(내일), esta tarde(오늘 오후), la semana que viene(다음 주), el año que viene(내년)."
+    ],
+    "table": {
+     "head": [
+      "주어",
+      "ir a + 동사원형",
+      "뜻"
+     ],
+     "rows": [
+      [
+       "yo",
+       "voy a viajar",
+       "나는 여행할 거야"
+      ],
+      [
+       "tú",
+       "vas a venir",
+       "너 올 거야?"
+      ],
+      [
+       "él / ella",
+       "va a llover",
+       "비가 올 거야"
+      ],
+      [
+       "nosotros",
+       "vamos a comer",
+       "우리 먹을 거야 / 먹자"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 16,
+   "ko": "건강·도움 요청",
+   "es": "¡Ayuda!",
+   "grammar": {
+    "title": "me duele / me duelen 과 도움 요청",
+    "points": [
+     "아픈 곳은 doler(아프다)로, gustar처럼 써요: Me duele la cabeza.(머리가 아파요) Me duelen los pies.(발이 아파요)",
+     "estar + 상태: Estoy enfermo/enferma.(아파요) Estoy mareado/mareada.(어지러워요)",
+     "tener + 명사: Tengo fiebre.(열이 나요) Tengo tos.(기침해요)",
+     "긴급할 때: ¡Ayuda!(도와주세요!) ¡Llame a una ambulancia!(구급차 불러 주세요!)"
+    ],
+    "table": {
+     "head": [
+      "신체",
+      "아플 때"
+     ],
+     "rows": [
+      [
+       "la cabeza 머리",
+       "Me duele la cabeza."
+      ],
+      [
+       "el estómago 배",
+       "Me duele el estómago."
+      ],
+      [
+       "la garganta 목",
+       "Me duele la garganta."
+      ],
+      [
+       "los pies 발",
+       "Me duelen los pies."
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "items": [
+  {
+   "day": 1,
+   "no": 1,
+   "en": "Buenos días",
+   "ipa": "부에노스 디아스",
+   "ko": "좋은 아침이에요 (오전 인사)",
+   "ex": "Buenos días, señora García.",
+   "exko": "좋은 아침이에요, 가르시아 부인.",
+   "tag": "인사",
+   "a": 0,
+   "b": 11
+  },
+  {
+   "day": 1,
+   "no": 2,
+   "en": "Buenas tardes",
+   "ipa": "부에나스 타르데스",
+   "ko": "안녕하세요 (오후 인사)",
+   "ex": "Buenas tardes, ¿qué tal?",
+   "exko": "안녕하세요, 잘 지내요?",
+   "tag": "인사",
+   "a": 0,
+   "b": 13
+  },
+  {
+   "day": 1,
+   "no": 3,
+   "en": "Buenas noches",
+   "ipa": "부에나스 노체스",
+   "ko": "안녕하세요 / 안녕히 주무세요 (밤 인사)",
+   "ex": "Buenas noches, mamá.",
+   "exko": "잘 자요, 엄마.",
+   "tag": "인사",
+   "a": 0,
+   "b": 13
+  },
+  {
+   "day": 1,
+   "no": 4,
+   "en": "¿Qué tal?",
+   "ipa": "께 딸",
+   "ko": "잘 지내? / 어때?",
+   "ex": "Hola, Pablo, ¿qué tal?",
+   "exko": "안녕, 파블로, 잘 지내?",
+   "tag": "인사",
+   "a": 14,
+   "b": 21
+  },
+  {
+   "day": 1,
+   "no": 5,
+   "en": "Muy bien, gracias",
+   "ipa": "무이 비엔, 그라시아스",
+   "ko": "아주 잘 지내요, 고마워요",
+   "ex": "Estoy muy bien, gracias.",
+   "exko": "저는 아주 잘 지내요, 고마워요.",
+   "tag": "estar",
+   "a": 6,
+   "b": 23
+  },
+  {
+   "day": 1,
+   "no": 6,
+   "en": "Me llamo",
+   "ipa": "메 야모",
+   "ko": "내 이름은 ~예요",
+   "ex": "Hola, me llamo Jaejun.",
+   "exko": "안녕, 내 이름은 재준이야.",
+   "tag": "llamarse",
+   "a": 6,
+   "b": 14
+  },
+  {
+   "day": 1,
+   "no": 7,
+   "en": "¿Cómo te llamas?",
+   "ipa": "꼬모 떼 야마스",
+   "ko": "너 이름이 뭐야?",
+   "ex": "Y tú, ¿cómo te llamas?",
+   "exko": "너는, 이름이 뭐야?",
+   "tag": "llamarse",
+   "a": 7,
+   "b": 21
+  },
+  {
+   "day": 1,
+   "no": 8,
+   "en": "Mucho gusto",
+   "ipa": "무초 구스또",
+   "ko": "만나서 반가워요",
+   "ex": "Mucho gusto, Laura.",
+   "exko": "만나서 반가워요, 라우라.",
+   "tag": "인사",
+   "a": 0,
+   "b": 11
+  },
+  {
+   "day": 1,
+   "no": 9,
+   "en": "Encantado",
+   "ipa": "엔깐따도",
+   "ko": "반가워요 (남자가 말할 때)",
+   "ex": "Encantado de conocerte.",
+   "exko": "알게 돼서 반가워.",
+   "tag": "성별",
+   "a": 0,
+   "b": 9
+  },
+  {
+   "day": 1,
+   "no": 10,
+   "en": "Hasta luego",
+   "ipa": "아스따 루에고",
+   "ko": "나중에 봐요",
+   "ex": "Me voy. ¡Hasta luego!",
+   "exko": "나 간다. 나중에 봐!",
+   "tag": "인사",
+   "a": 9,
+   "b": 20
+  },
+  {
+   "day": 1,
+   "no": 11,
+   "en": "Hasta mañana",
+   "ipa": "아스따 마냐나",
+   "ko": "내일 봐요",
+   "ex": "Adiós, ¡hasta mañana!",
+   "exko": "잘 가, 내일 봐!",
+   "tag": "인사",
+   "a": 8,
+   "b": 20
+  },
+  {
+   "day": 1,
+   "no": 12,
+   "en": "Soy de Corea",
+   "ipa": "소이 데 꼬레아",
+   "ko": "저는 한국 출신이에요",
+   "ex": "Soy de Corea, de Seúl.",
+   "exko": "저는 한국, 서울 출신이에요.",
+   "tag": "ser",
+   "a": 0,
+   "b": 12
+  },
+  {
+   "day": 2,
+   "no": 13,
+   "en": "Soy coreano",
+   "ipa": "소이 꼬레아노",
+   "ko": "저는 한국 사람이에요 (남자)",
+   "ex": "Soy coreano, pero vivo en Madrid.",
+   "exko": "저는 한국 사람인데 마드리드에 살아요.",
+   "tag": "성별",
+   "a": 0,
+   "b": 11
+  },
+  {
+   "day": 2,
+   "no": 14,
+   "en": "Soy coreana",
+   "ipa": "소이 꼬레아나",
+   "ko": "저는 한국 사람이에요 (여자)",
+   "ex": "Soy coreana y hablo un poco de español.",
+   "exko": "저는 한국 사람이고 스페인어를 조금 해요.",
+   "tag": "성별",
+   "a": 0,
+   "b": 11
+  },
+  {
+   "day": 2,
+   "no": 15,
+   "en": "¿De dónde eres?",
+   "ipa": "데 돈데 에레스",
+   "ko": "어디 출신이야?",
+   "ex": "Perdona, ¿de dónde eres?",
+   "exko": "실례지만, 어디 출신이야?",
+   "tag": "ser",
+   "a": 10,
+   "b": 23
+  },
+  {
+   "day": 2,
+   "no": 16,
+   "en": "Soy estudiante",
+   "ipa": "소이 에스뚜디안떼",
+   "ko": "저는 학생이에요",
+   "ex": "Soy estudiante de secundaria.",
+   "exko": "저는 중학생이에요.",
+   "tag": "ser",
+   "a": 0,
+   "b": 14
+  },
+  {
+   "day": 2,
+   "no": 17,
+   "en": "Trabajo en",
+   "ipa": "뜨라바호 엔",
+   "ko": "~에서 일해요",
+   "ex": "Trabajo en una oficina.",
+   "exko": "저는 사무실에서 일해요.",
+   "tag": "-ar 동사",
+   "a": 0,
+   "b": 10
+  },
+  {
+   "day": 2,
+   "no": 18,
+   "en": "¿A qué te dedicas?",
+   "ipa": "아 께 떼 데디까스",
+   "ko": "무슨 일 해?",
+   "ex": "Y tú, ¿a qué te dedicas?",
+   "exko": "너는 무슨 일 해?",
+   "tag": "직업",
+   "a": 7,
+   "b": 23
+  },
+  {
+   "day": 2,
+   "no": 19,
+   "en": "Tengo trece años",
+   "ipa": "뗑고 뜨레세 아뇨스",
+   "ko": "저는 13살이에요",
+   "ex": "Me llamo Jaejun y tengo trece años.",
+   "exko": "제 이름은 재준이고 13살이에요.",
+   "tag": "tener",
+   "a": 18,
+   "b": 34
+  },
+  {
+   "day": 2,
+   "no": 20,
+   "en": "¿Cuántos años tienes?",
+   "ipa": "꾸안또스 아뇨스 띠에네스",
+   "ko": "몇 살이야?",
+   "ex": "Oye, ¿cuántos años tienes?",
+   "exko": "있잖아, 너 몇 살이야?",
+   "tag": "tener",
+   "a": 6,
+   "b": 25
+  },
+  {
+   "day": 2,
+   "no": 21,
+   "en": "Vivo en Seúl",
+   "ipa": "비보 엔 세울",
+   "ko": "서울에 살아요",
+   "ex": "Vivo en Seúl con mi familia.",
+   "exko": "가족과 서울에 살아요.",
+   "tag": "-ir 동사",
+   "a": 0,
+   "b": 12
+  },
+  {
+   "day": 2,
+   "no": 22,
+   "en": "Hablo un poco de español",
+   "ipa": "아블로 운 뽀꼬 데 에스빠뇰",
+   "ko": "스페인어를 조금 해요",
+   "ex": "Hablo un poco de español, ¡perdón!",
+   "exko": "스페인어를 조금밖에 못 해요, 미안해요!",
+   "tag": "-ar 동사",
+   "a": 0,
+   "b": 24
+  },
+  {
+   "day": 2,
+   "no": 23,
+   "en": "Estudio inglés",
+   "ipa": "에스뚜디오 잉글레스",
+   "ko": "영어를 공부해요",
+   "ex": "Estudio inglés en el colegio.",
+   "exko": "학교에서 영어를 공부해요.",
+   "tag": "-ar 동사",
+   "a": 0,
+   "b": 14
+  },
+  {
+   "day": 2,
+   "no": 24,
+   "en": "Mi número de teléfono es",
+   "ipa": "미 누메로 데 뗄레포노 에스",
+   "ko": "제 전화번호는 ~예요",
+   "ex": "Mi número de teléfono es el 010 1234 5678.",
+   "exko": "제 전화번호는 010 1234 5678이에요.",
+   "tag": "ser",
+   "a": 0,
+   "b": 24
+  },
+  {
+   "day": 3,
+   "no": 25,
+   "en": "mi madre",
+   "ipa": "미 마드레",
+   "ko": "우리 엄마",
+   "ex": "Esta es mi madre, Carmen.",
+   "exko": "이분은 우리 엄마 카르멘이에요.",
+   "tag": "소유",
+   "a": 8,
+   "b": 16
+  },
+  {
+   "day": 3,
+   "no": 26,
+   "en": "mi padre",
+   "ipa": "미 빠드레",
+   "ko": "우리 아빠",
+   "ex": "Mi padre es médico.",
+   "exko": "우리 아빠는 의사예요.",
+   "tag": "소유",
+   "a": 0,
+   "b": 8
+  },
+  {
+   "day": 3,
+   "no": 27,
+   "en": "mis padres",
+   "ipa": "미스 빠드레스",
+   "ko": "우리 부모님",
+   "ex": "Vivo con mis padres.",
+   "exko": "저는 부모님과 살아요.",
+   "tag": "소유",
+   "a": 9,
+   "b": 19
+  },
+  {
+   "day": 3,
+   "no": 28,
+   "en": "un hermano mayor",
+   "ipa": "운 에르마노 마요르",
+   "ko": "형/오빠 한 명",
+   "ex": "Tengo un hermano mayor.",
+   "exko": "저는 형이 한 명 있어요.",
+   "tag": "관사",
+   "a": 6,
+   "b": 22
+  },
+  {
+   "day": 3,
+   "no": 29,
+   "en": "una hermana menor",
+   "ipa": "우나 에르마나 메노르",
+   "ko": "여동생 한 명",
+   "ex": "Tengo una hermana menor.",
+   "exko": "저는 여동생이 한 명 있어요.",
+   "tag": "관사",
+   "a": 6,
+   "b": 23
+  },
+  {
+   "day": 3,
+   "no": 30,
+   "en": "hijo único",
+   "ipa": "이호 우니꼬",
+   "ko": "외동아들",
+   "ex": "Soy hijo único.",
+   "exko": "저는 외동아들이에요.",
+   "tag": "성별",
+   "a": 4,
+   "b": 14
+  },
+  {
+   "day": 3,
+   "no": 31,
+   "en": "¿Tienes hermanos?",
+   "ipa": "띠에네스 에르마노스",
+   "ko": "형제자매 있어?",
+   "ex": "¿Tienes hermanos o eres hijo único?",
+   "exko": "형제자매 있어, 아니면 외동이야?",
+   "tag": "tener",
+   "a": 1,
+   "b": 16
+  },
+  {
+   "day": 3,
+   "no": 32,
+   "en": "mis abuelos",
+   "ipa": "미스 아부엘로스",
+   "ko": "우리 할아버지·할머니",
+   "ex": "Mis abuelos viven en Busan.",
+   "exko": "우리 할아버지 할머니는 부산에 사세요.",
+   "tag": "소유",
+   "a": 0,
+   "b": 11
+  },
+  {
+   "day": 3,
+   "no": 33,
+   "en": "una familia grande",
+   "ipa": "우나 파밀리아 그란데",
+   "ko": "대가족",
+   "ex": "Tengo una familia grande.",
+   "exko": "우리 가족은 대가족이에요.",
+   "tag": "형용사",
+   "a": 6,
+   "b": 24
+  },
+  {
+   "day": 3,
+   "no": 34,
+   "en": "un perro",
+   "ipa": "운 뻬로",
+   "ko": "개 한 마리",
+   "ex": "Tenemos un perro muy simpático.",
+   "exko": "우리는 아주 순한 개를 한 마리 키워요.",
+   "tag": "관사",
+   "a": 8,
+   "b": 16
+  },
+  {
+   "day": 3,
+   "no": 35,
+   "en": "se llama",
+   "ipa": "세 야마",
+   "ko": "그/그녀의 이름은 ~예요",
+   "ex": "Mi hermana se llama Sora.",
+   "exko": "제 여동생 이름은 소라예요.",
+   "tag": "llamarse",
+   "a": 11,
+   "b": 19
+  },
+  {
+   "day": 3,
+   "no": 36,
+   "en": "estoy casado",
+   "ipa": "에스또이 까사도",
+   "ko": "저는 결혼했어요 (남자)",
+   "ex": "Sí, estoy casado y tengo un hijo.",
+   "exko": "네, 결혼했고 아들이 하나 있어요.",
+   "tag": "estar",
+   "a": 4,
+   "b": 16
+  },
+  {
+   "day": 4,
+   "no": 37,
+   "en": "¿Cuánto cuesta?",
+   "ipa": "꾸안또 꾸에스따",
+   "ko": "이거 얼마예요?",
+   "ex": "Perdone, ¿cuánto cuesta esta camiseta?",
+   "exko": "실례지만, 이 티셔츠 얼마예요?",
+   "tag": "가격",
+   "a": 10,
+   "b": 23
+  },
+  {
+   "day": 4,
+   "no": 38,
+   "en": "¿Cuánto cuestan?",
+   "ipa": "꾸안또 꾸에스딴",
+   "ko": "이것들 얼마예요?",
+   "ex": "¿Cuánto cuestan los zapatos?",
+   "exko": "신발 얼마예요?",
+   "tag": "가격",
+   "a": 1,
+   "b": 15
+  },
+  {
+   "day": 4,
+   "no": 39,
+   "en": "Cuesta diez euros",
+   "ipa": "꾸에스따 디에스 에우로스",
+   "ko": "10유로예요",
+   "ex": "La entrada cuesta diez euros.",
+   "exko": "입장권은 10유로예요.",
+   "tag": "숫자",
+   "a": 11,
+   "b": 28
+  },
+  {
+   "day": 4,
+   "no": 40,
+   "en": "Es muy caro",
+   "ipa": "에스 무이 까로",
+   "ko": "너무 비싸요",
+   "ex": "Es muy caro para mí.",
+   "exko": "저한테는 너무 비싸요.",
+   "tag": "형용사",
+   "a": 0,
+   "b": 11
+  },
+  {
+   "day": 4,
+   "no": 41,
+   "en": "Es barato",
+   "ipa": "에스 바라또",
+   "ko": "싸요",
+   "ex": "Este restaurante es barato.",
+   "exko": "이 식당은 싸요.",
+   "tag": "형용사",
+   "a": 17,
+   "b": 26
+  },
+  {
+   "day": 4,
+   "no": 42,
+   "en": "¿Puedo pagar con tarjeta?",
+   "ipa": "뿌에도 빠가르 꼰 따르헤따",
+   "ko": "카드로 계산해도 돼요?",
+   "ex": "Hola, ¿puedo pagar con tarjeta?",
+   "exko": "안녕하세요, 카드로 계산해도 돼요?",
+   "tag": "poder",
+   "a": 7,
+   "b": 30
+  },
+  {
+   "day": 4,
+   "no": 43,
+   "en": "en efectivo",
+   "ipa": "엔 에펙띠보",
+   "ko": "현금으로",
+   "ex": "Prefiero pagar en efectivo.",
+   "exko": "현금으로 내는 게 좋아요.",
+   "tag": "결제",
+   "a": 15,
+   "b": 26
+  },
+  {
+   "day": 4,
+   "no": 44,
+   "en": "Son veinte euros",
+   "ipa": "손 베인떼 에우로스",
+   "ko": "20유로입니다",
+   "ex": "En total son veinte euros.",
+   "exko": "모두 20유로입니다.",
+   "tag": "ser",
+   "a": 9,
+   "b": 25
+  },
+  {
+   "day": 4,
+   "no": 45,
+   "en": "la mitad",
+   "ipa": "라 미딷",
+   "ko": "절반",
+   "ex": "Hoy todo está a la mitad de precio.",
+   "exko": "오늘은 전부 반값이에요.",
+   "tag": "숫자",
+   "a": 16,
+   "b": 24
+  },
+  {
+   "day": 4,
+   "no": 46,
+   "en": "más o menos",
+   "ipa": "마스 오 메노스",
+   "ko": "대략, 그럭저럭",
+   "ex": "Cuesta treinta euros, más o menos.",
+   "exko": "대략 30유로쯤 해요.",
+   "tag": "표현",
+   "a": 22,
+   "b": 33
+  },
+  {
+   "day": 4,
+   "no": 47,
+   "en": "¿Me da el cambio?",
+   "ipa": "메 다 엘 깜비오",
+   "ko": "거스름돈 주시겠어요?",
+   "ex": "Perdone, ¿me da el cambio?",
+   "exko": "실례지만, 거스름돈 주시겠어요?",
+   "tag": "표현",
+   "a": 10,
+   "b": 25
+  },
+  {
+   "day": 4,
+   "no": 48,
+   "en": "un número de teléfono",
+   "ipa": "운 누메로 데 뗄레포노",
+   "ko": "전화번호",
+   "ex": "¿Tienes un número de teléfono?",
+   "exko": "전화번호 있어?",
+   "tag": "숫자",
+   "a": 8,
+   "b": 29
+  },
+  {
+   "day": 5,
+   "no": 49,
+   "en": "¿Qué hora es?",
+   "ipa": "께 오라 에스",
+   "ko": "몇 시예요?",
+   "ex": "Perdona, ¿qué hora es?",
+   "exko": "실례지만, 몇 시야?",
+   "tag": "시간",
+   "a": 10,
+   "b": 21
+  },
+  {
+   "day": 5,
+   "no": 50,
+   "en": "Son las tres",
+   "ipa": "손 라스 뜨레스",
+   "ko": "3시예요",
+   "ex": "Ya son las tres y media.",
+   "exko": "벌써 3시 반이에요.",
+   "tag": "시간",
+   "a": 3,
+   "b": 15
+  },
+  {
+   "day": 5,
+   "no": 51,
+   "en": "a las ocho",
+   "ipa": "아 라스 오초",
+   "ko": "8시에",
+   "ex": "Empiezo el colegio a las ocho.",
+   "exko": "나는 8시에 학교를 시작해.",
+   "tag": "시간",
+   "a": 19,
+   "b": 29
+  },
+  {
+   "day": 5,
+   "no": 52,
+   "en": "por la mañana",
+   "ipa": "뽀르 라 마냐나",
+   "ko": "오전에",
+   "ex": "Estudio por la mañana.",
+   "exko": "저는 오전에 공부해요.",
+   "tag": "시간",
+   "a": 8,
+   "b": 21
+  },
+  {
+   "day": 5,
+   "no": 53,
+   "en": "por la tarde",
+   "ipa": "뽀르 라 따르데",
+   "ko": "오후에",
+   "ex": "Juego al fútbol por la tarde.",
+   "exko": "오후에 축구를 해요.",
+   "tag": "시간",
+   "a": 16,
+   "b": 28
+  },
+  {
+   "day": 5,
+   "no": 54,
+   "en": "por la noche",
+   "ipa": "뽀르 라 노체",
+   "ko": "밤에",
+   "ex": "Veo la tele por la noche.",
+   "exko": "밤에 TV를 봐요.",
+   "tag": "시간",
+   "a": 12,
+   "b": 24
+  },
+  {
+   "day": 5,
+   "no": 55,
+   "en": "el lunes",
+   "ipa": "엘 루네스",
+   "ko": "월요일에",
+   "ex": "Tengo un examen el lunes.",
+   "exko": "월요일에 시험이 있어요.",
+   "tag": "요일",
+   "a": 16,
+   "b": 24
+  },
+  {
+   "day": 5,
+   "no": 56,
+   "en": "el fin de semana",
+   "ipa": "엘 핀 데 세마나",
+   "ko": "주말에",
+   "ex": "¿Qué haces el fin de semana?",
+   "exko": "주말에 뭐 해?",
+   "tag": "요일",
+   "a": 11,
+   "b": 27
+  },
+  {
+   "day": 5,
+   "no": 57,
+   "en": "todos los días",
+   "ipa": "또도스 로스 디아스",
+   "ko": "매일",
+   "ex": "Leo un poco todos los días.",
+   "exko": "매일 조금씩 책을 읽어요.",
+   "tag": "빈도",
+   "a": 12,
+   "b": 26
+  },
+  {
+   "day": 5,
+   "no": 58,
+   "en": "¿Qué día es hoy?",
+   "ipa": "께 디아 에스 오이",
+   "ko": "오늘 무슨 요일이야?",
+   "ex": "Oye, ¿qué día es hoy?",
+   "exko": "있잖아, 오늘 무슨 요일이야?",
+   "tag": "요일",
+   "a": 6,
+   "b": 20
+  },
+  {
+   "day": 5,
+   "no": 59,
+   "en": "hoy es viernes",
+   "ipa": "오이 에스 비에르네스",
+   "ko": "오늘은 금요일이에요",
+   "ex": "¡Por fin hoy es viernes!",
+   "exko": "드디어 오늘이 금요일이다!",
+   "tag": "요일",
+   "a": 9,
+   "b": 23
+  },
+  {
+   "day": 5,
+   "no": 60,
+   "en": "llego tarde",
+   "ipa": "예고 따르데",
+   "ko": "늦게 도착해요, 늦어요",
+   "ex": "Lo siento, llego tarde.",
+   "exko": "미안해요, 늦었어요.",
+   "tag": "-ar 동사",
+   "a": 11,
+   "b": 22
+  },
+  {
+   "day": 6,
+   "no": 61,
+   "en": "Una mesa para dos",
+   "ipa": "우나 메사 빠라 도스",
+   "ko": "두 명 자리요",
+   "ex": "Hola, una mesa para dos, por favor.",
+   "exko": "안녕하세요, 두 명 자리 부탁해요.",
+   "tag": "para",
+   "a": 6,
+   "b": 23
+  },
+  {
+   "day": 6,
+   "no": 62,
+   "en": "La carta, por favor",
+   "ipa": "라 까르따, 뽀르 파보르",
+   "ko": "메뉴판 주세요",
+   "ex": "Perdone, la carta, por favor.",
+   "exko": "저기요, 메뉴판 주세요.",
+   "tag": "주문",
+   "a": 9,
+   "b": 28
+  },
+  {
+   "day": 6,
+   "no": 63,
+   "en": "Quisiera",
+   "ipa": "끼시에라",
+   "ko": "~를 원하는데요 (공손)",
+   "ex": "Quisiera una paella, por favor.",
+   "exko": "파에야 하나 주세요.",
+   "tag": "주문",
+   "a": 0,
+   "b": 8
+  },
+  {
+   "day": 6,
+   "no": 64,
+   "en": "De primero",
+   "ipa": "데 쁘리메로",
+   "ko": "첫 요리로는",
+   "ex": "De primero, una sopa de verduras.",
+   "exko": "첫 요리로는 채소 수프요.",
+   "tag": "주문",
+   "a": 0,
+   "b": 10
+  },
+  {
+   "day": 6,
+   "no": 65,
+   "en": "De postre",
+   "ipa": "데 뽀스뜨레",
+   "ko": "디저트로는",
+   "ex": "De postre, un helado de chocolate.",
+   "exko": "디저트로는 초콜릿 아이스크림이요.",
+   "tag": "주문",
+   "a": 0,
+   "b": 9
+  },
+  {
+   "day": 6,
+   "no": 66,
+   "en": "Para mí",
+   "ipa": "빠라 미",
+   "ko": "저는요 (주문할 때)",
+   "ex": "Para mí, el pollo con patatas.",
+   "exko": "저는 감자를 곁들인 닭고기요.",
+   "tag": "para",
+   "a": 0,
+   "b": 7
+  },
+  {
+   "day": 6,
+   "no": 67,
+   "en": "un vaso de agua",
+   "ipa": "운 바소 데 아구아",
+   "ko": "물 한 잔",
+   "ex": "¿Me trae un vaso de agua?",
+   "exko": "물 한 잔 가져다주시겠어요?",
+   "tag": "주문",
+   "a": 9,
+   "b": 24
+  },
+  {
+   "day": 6,
+   "no": 68,
+   "en": "Está muy rico",
+   "ipa": "에스따 무이 리꼬",
+   "ko": "정말 맛있어요",
+   "ex": "¡Este pescado está muy rico!",
+   "exko": "이 생선 정말 맛있어요!",
+   "tag": "estar",
+   "a": 14,
+   "b": 27
+  },
+  {
+   "day": 6,
+   "no": 69,
+   "en": "Tengo hambre",
+   "ipa": "뗑고 암브레",
+   "ko": "배고파요",
+   "ex": "Tengo hambre. ¿Comemos?",
+   "exko": "배고파. 밥 먹을까?",
+   "tag": "tener",
+   "a": 0,
+   "b": 12
+  },
+  {
+   "day": 6,
+   "no": 70,
+   "en": "Soy alérgico a",
+   "ipa": "소이 알레르히꼬 아",
+   "ko": "~에 알레르기가 있어요",
+   "ex": "Soy alérgico a los frutos secos.",
+   "exko": "견과류 알레르기가 있어요.",
+   "tag": "ser",
+   "a": 0,
+   "b": 14
+  },
+  {
+   "day": 6,
+   "no": 71,
+   "en": "La cuenta, por favor",
+   "ipa": "라 꾸엔따, 뽀르 파보르",
+   "ko": "계산서 주세요",
+   "ex": "Muchas gracias. La cuenta, por favor.",
+   "exko": "감사합니다. 계산서 주세요.",
+   "tag": "주문",
+   "a": 16,
+   "b": 36
+  },
+  {
+   "day": 6,
+   "no": 72,
+   "en": "¡Buen provecho!",
+   "ipa": "부엔 쁘로베초",
+   "ko": "맛있게 드세요!",
+   "ex": "La comida está lista. ¡Buen provecho!",
+   "exko": "음식 준비됐어요. 맛있게 드세요!",
+   "tag": "표현",
+   "a": 23,
+   "b": 36
+  },
+  {
+   "day": 7,
+   "no": 73,
+   "en": "un café con leche",
+   "ipa": "운 까페 꼰 레체",
+   "ko": "카페라테 한 잔",
+   "ex": "Para mí, un café con leche.",
+   "exko": "저는 카페라테 한 잔이요.",
+   "tag": "con",
+   "a": 9,
+   "b": 26
+  },
+  {
+   "day": 7,
+   "no": 74,
+   "en": "sin azúcar",
+   "ipa": "신 아수까르",
+   "ko": "설탕 없이",
+   "ex": "Un té sin azúcar, por favor.",
+   "exko": "설탕 없이 차 한 잔 주세요.",
+   "tag": "sin",
+   "a": 6,
+   "b": 16
+  },
+  {
+   "day": 7,
+   "no": 75,
+   "en": "un zumo de naranja",
+   "ipa": "운 수모 데 나랑하",
+   "ko": "오렌지 주스 한 잔",
+   "ex": "¿Me pone un zumo de naranja?",
+   "exko": "오렌지 주스 한 잔 주시겠어요?",
+   "tag": "주문",
+   "a": 9,
+   "b": 27
+  },
+  {
+   "day": 7,
+   "no": 76,
+   "en": "Para llevar",
+   "ipa": "빠라 예바르",
+   "ko": "포장이요",
+   "ex": "Dos cafés para llevar, por favor.",
+   "exko": "커피 두 잔 포장해 주세요.",
+   "tag": "para",
+   "a": 10,
+   "b": 21
+  },
+  {
+   "day": 7,
+   "no": 77,
+   "en": "Para tomar aquí",
+   "ipa": "빠라 또마르 아끼",
+   "ko": "여기서 먹을게요",
+   "ex": "Es para tomar aquí.",
+   "exko": "여기서 먹을 거예요.",
+   "tag": "para",
+   "a": 3,
+   "b": 18
+  },
+  {
+   "day": 7,
+   "no": 78,
+   "en": "un bocadillo de jamón",
+   "ipa": "운 보까디요 데 하몬",
+   "ko": "하몽 샌드위치",
+   "ex": "Quisiera un bocadillo de jamón.",
+   "exko": "하몽 샌드위치 하나 주세요.",
+   "tag": "주문",
+   "a": 9,
+   "b": 30
+  },
+  {
+   "day": 7,
+   "no": 79,
+   "en": "Tengo sed",
+   "ipa": "뗑고 셋",
+   "ko": "목말라요",
+   "ex": "Hace calor y tengo sed.",
+   "exko": "더워서 목이 말라요.",
+   "tag": "tener",
+   "a": 13,
+   "b": 22
+  },
+  {
+   "day": 7,
+   "no": 80,
+   "en": "¿Algo más?",
+   "ipa": "알고 마스",
+   "ko": "더 필요한 거 있으세요?",
+   "ex": "Muy bien. ¿Algo más?",
+   "exko": "알겠습니다. 더 필요한 거 있으세요?",
+   "tag": "주문",
+   "a": 11,
+   "b": 19
+  },
+  {
+   "day": 7,
+   "no": 81,
+   "en": "Nada más, gracias",
+   "ipa": "나다 마스, 그라시아스",
+   "ko": "그거면 돼요, 고마워요",
+   "ex": "No, nada más, gracias.",
+   "exko": "아니요, 그거면 돼요, 고마워요.",
+   "tag": "표현",
+   "a": 4,
+   "b": 21
+  },
+  {
+   "day": 7,
+   "no": 82,
+   "en": "con hielo",
+   "ipa": "꼰 이엘로",
+   "ko": "얼음 넣어서",
+   "ex": "Una limonada con hielo, por favor.",
+   "exko": "얼음 넣은 레모네이드 주세요.",
+   "tag": "con",
+   "a": 13,
+   "b": 22
+  },
+  {
+   "day": 7,
+   "no": 83,
+   "en": "un trozo de tarta",
+   "ipa": "운 뜨로소 데 따르따",
+   "ko": "케이크 한 조각",
+   "ex": "Y un trozo de tarta de queso.",
+   "exko": "그리고 치즈케이크 한 조각이요.",
+   "tag": "주문",
+   "a": 2,
+   "b": 19
+  },
+  {
+   "day": 7,
+   "no": 84,
+   "en": "¿Dónde está el baño?",
+   "ipa": "돈데 에스따 엘 바뇨",
+   "ko": "화장실이 어디예요?",
+   "ex": "Perdone, ¿dónde está el baño?",
+   "exko": "실례지만, 화장실이 어디예요?",
+   "tag": "estar",
+   "a": 10,
+   "b": 28
+  },
+  {
+   "day": 8,
+   "no": 85,
+   "en": "Estoy buscando",
+   "ipa": "에스또이 부스깐도",
+   "ko": "~를 찾고 있어요",
+   "ex": "Estoy buscando una chaqueta azul.",
+   "exko": "파란 재킷을 찾고 있어요.",
+   "tag": "estar + -ndo",
+   "a": 0,
+   "b": 14
+  },
+  {
+   "day": 8,
+   "no": 86,
+   "en": "Solo estoy mirando",
+   "ipa": "솔로 에스또이 미란도",
+   "ko": "그냥 구경하는 중이에요",
+   "ex": "Gracias, solo estoy mirando.",
+   "exko": "고마워요, 그냥 구경하는 중이에요.",
+   "tag": "estar + -ndo",
+   "a": 9,
+   "b": 27
+  },
+  {
+   "day": 8,
+   "no": 87,
+   "en": "¿Qué talla usa?",
+   "ipa": "께 따야 우사",
+   "ko": "사이즈가 어떻게 되세요?",
+   "ex": "Muy bien, ¿qué talla usa?",
+   "exko": "좋아요, 사이즈가 어떻게 되세요?",
+   "tag": "쇼핑",
+   "a": 11,
+   "b": 24
+  },
+  {
+   "day": 8,
+   "no": 88,
+   "en": "¿Me lo puedo probar?",
+   "ipa": "메 로 뿌에도 쁘로바르",
+   "ko": "입어 봐도 돼요?",
+   "ex": "Me gusta este jersey. ¿Me lo puedo probar?",
+   "exko": "이 스웨터 마음에 들어요. 입어 봐도 돼요?",
+   "tag": "poder",
+   "a": 23,
+   "b": 41
+  },
+  {
+   "day": 8,
+   "no": 89,
+   "en": "Es demasiado grande",
+   "ipa": "에스 데마시아도 그란데",
+   "ko": "너무 커요",
+   "ex": "Esta camisa es demasiado grande.",
+   "exko": "이 셔츠는 너무 커요.",
+   "tag": "형용사",
+   "a": 12,
+   "b": 31
+  },
+  {
+   "day": 8,
+   "no": 90,
+   "en": "¿Tiene una talla más pequeña?",
+   "ipa": "띠에네 우나 따야 마스 뻬께냐",
+   "ko": "더 작은 사이즈 있어요?",
+   "ex": "Es bonita, pero ¿tiene una talla más pequeña?",
+   "exko": "예쁜데, 더 작은 사이즈 있어요?",
+   "tag": "비교",
+   "a": 17,
+   "b": 44
+  },
+  {
+   "day": 8,
+   "no": 91,
+   "en": "más barato",
+   "ipa": "마스 바라또",
+   "ko": "더 싼",
+   "ex": "¿Hay algo más barato?",
+   "exko": "더 싼 거 있어요?",
+   "tag": "비교",
+   "a": 10,
+   "b": 20
+  },
+  {
+   "day": 8,
+   "no": 92,
+   "en": "Me lo llevo",
+   "ipa": "메 로 예보",
+   "ko": "이걸로 살게요",
+   "ex": "Perfecto, me lo llevo.",
+   "exko": "좋아요, 이걸로 살게요.",
+   "tag": "쇼핑",
+   "a": 10,
+   "b": 21
+  },
+  {
+   "day": 8,
+   "no": 93,
+   "en": "este de aquí",
+   "ipa": "에스떼 데 아끼",
+   "ko": "여기 이거",
+   "ex": "Quiero este de aquí, el rojo.",
+   "exko": "여기 이거, 빨간 거 주세요.",
+   "tag": "지시어",
+   "a": 7,
+   "b": 19
+  },
+  {
+   "day": 8,
+   "no": 94,
+   "en": "¿Hay descuento?",
+   "ipa": "아이 데스꾸엔또",
+   "ko": "할인 있어요?",
+   "ex": "¿Hay descuento para estudiantes?",
+   "exko": "학생 할인 있어요?",
+   "tag": "hay",
+   "a": 1,
+   "b": 14
+  },
+  {
+   "day": 8,
+   "no": 95,
+   "en": "una bolsa",
+   "ipa": "우나 볼사",
+   "ko": "봉투 하나",
+   "ex": "¿Me da una bolsa, por favor?",
+   "exko": "봉투 하나 주시겠어요?",
+   "tag": "관사",
+   "a": 7,
+   "b": 16
+  },
+  {
+   "day": 8,
+   "no": 96,
+   "en": "Está abierto",
+   "ipa": "에스따 아비에르또",
+   "ko": "문 열었어요",
+   "ex": "El mercado está abierto hasta las dos.",
+   "exko": "시장은 2시까지 열어요.",
+   "tag": "estar",
+   "a": 11,
+   "b": 23
+  },
+  {
+   "day": 9,
+   "no": 97,
+   "en": "¿Dónde está",
+   "ipa": "돈데 에스따",
+   "ko": "~는 어디에 있어요?",
+   "ex": "Perdone, ¿dónde está la estación?",
+   "exko": "실례지만, 역이 어디에 있어요?",
+   "tag": "estar",
+   "a": 10,
+   "b": 20
+  },
+  {
+   "day": 9,
+   "no": 98,
+   "en": "¿Hay una farmacia por aquí?",
+   "ipa": "아이 우나 파르마시아 뽀르 아끼",
+   "ko": "이 근처에 약국 있어요?",
+   "ex": "Disculpe, ¿hay una farmacia por aquí?",
+   "exko": "실례지만, 이 근처에 약국 있어요?",
+   "tag": "hay",
+   "a": 11,
+   "b": 36
+  },
+  {
+   "day": 9,
+   "no": 99,
+   "en": "Está cerca",
+   "ipa": "에스따 세르까",
+   "ko": "가까워요",
+   "ex": "No se preocupe, está cerca.",
+   "exko": "걱정 마세요, 가까워요.",
+   "tag": "estar",
+   "a": 16,
+   "b": 26
+  },
+  {
+   "day": 9,
+   "no": 100,
+   "en": "Está lejos",
+   "ipa": "에스따 레호스",
+   "ko": "멀어요",
+   "ex": "El aeropuerto está lejos del centro.",
+   "exko": "공항은 시내에서 멀어요.",
+   "tag": "estar",
+   "a": 14,
+   "b": 24
+  },
+  {
+   "day": 9,
+   "no": 101,
+   "en": "Siga todo recto",
+   "ipa": "시가 또도 렉또",
+   "ko": "쭉 직진하세요",
+   "ex": "Siga todo recto y gire a la derecha.",
+   "exko": "쭉 가다가 오른쪽으로 도세요.",
+   "tag": "명령형",
+   "a": 0,
+   "b": 15
+  },
+  {
+   "day": 9,
+   "no": 102,
+   "en": "a la derecha",
+   "ipa": "아 라 데레차",
+   "ko": "오른쪽에, 오른쪽으로",
+   "ex": "El banco está a la derecha.",
+   "exko": "은행은 오른쪽에 있어요.",
+   "tag": "위치",
+   "a": 14,
+   "b": 26
+  },
+  {
+   "day": 9,
+   "no": 103,
+   "en": "a la izquierda",
+   "ipa": "아 라 이스끼에르다",
+   "ko": "왼쪽에, 왼쪽으로",
+   "ex": "Gire a la izquierda en la esquina.",
+   "exko": "모퉁이에서 왼쪽으로 도세요.",
+   "tag": "위치",
+   "a": 5,
+   "b": 19
+  },
+  {
+   "day": 9,
+   "no": 104,
+   "en": "al lado de",
+   "ipa": "알 라도 데",
+   "ko": "~ 옆에",
+   "ex": "La tienda está al lado de la iglesia.",
+   "exko": "가게는 교회 옆에 있어요.",
+   "tag": "위치",
+   "a": 15,
+   "b": 25
+  },
+  {
+   "day": 9,
+   "no": 105,
+   "en": "enfrente de",
+   "ipa": "엔프렌떼 데",
+   "ko": "~ 맞은편에",
+   "ex": "El hotel está enfrente de la playa.",
+   "exko": "호텔은 해변 맞은편에 있어요.",
+   "tag": "위치",
+   "a": 14,
+   "b": 25
+  },
+  {
+   "day": 9,
+   "no": 106,
+   "en": "Estoy perdido",
+   "ipa": "에스또이 뻬르디도",
+   "ko": "길을 잃었어요 (남자)",
+   "ex": "Perdone, estoy perdido. ¿Me ayuda?",
+   "exko": "실례지만 길을 잃었어요. 도와주시겠어요?",
+   "tag": "estar",
+   "a": 9,
+   "b": 22
+  },
+  {
+   "day": 9,
+   "no": 107,
+   "en": "¿Está muy lejos?",
+   "ipa": "에스따 무이 레호스",
+   "ko": "아주 멀어요?",
+   "ex": "¿Está muy lejos a pie?",
+   "exko": "걸어가면 아주 멀어요?",
+   "tag": "estar",
+   "a": 1,
+   "b": 15
+  },
+  {
+   "day": 9,
+   "no": 108,
+   "en": "a cinco minutos",
+   "ipa": "아 싱꼬 미누또스",
+   "ko": "5분 거리에",
+   "ex": "El museo está a cinco minutos andando.",
+   "exko": "박물관은 걸어서 5분 거리예요.",
+   "tag": "위치",
+   "a": 14,
+   "b": 29
+  },
+  {
+   "day": 10,
+   "no": 109,
+   "en": "Voy en metro",
+   "ipa": "보이 엔 메뜨로",
+   "ko": "지하철 타고 가요",
+   "ex": "Normalmente voy en metro al trabajo.",
+   "exko": "보통 지하철 타고 출근해요.",
+   "tag": "ir",
+   "a": 12,
+   "b": 24
+  },
+  {
+   "day": 10,
+   "no": 110,
+   "en": "¿Adónde vas?",
+   "ipa": "아돈데 바스",
+   "ko": "어디 가?",
+   "ex": "¡Hola, Mina! ¿Adónde vas?",
+   "exko": "안녕, 미나! 어디 가?",
+   "tag": "ir",
+   "a": 14,
+   "b": 24
+  },
+  {
+   "day": 10,
+   "no": 111,
+   "en": "Un billete de ida y vuelta",
+   "ipa": "운 비예떼 데 이다 이 부엘따",
+   "ko": "왕복표 한 장",
+   "ex": "Un billete de ida y vuelta a Toledo, por favor.",
+   "exko": "톨레도 왕복표 한 장 주세요.",
+   "tag": "교통",
+   "a": 0,
+   "b": 26
+  },
+  {
+   "day": 10,
+   "no": 112,
+   "en": "¿A qué hora sale el tren?",
+   "ipa": "아 께 오라 살레 엘 뜨렌",
+   "ko": "기차가 몇 시에 출발해요?",
+   "ex": "Perdone, ¿a qué hora sale el tren?",
+   "exko": "실례지만, 기차가 몇 시에 출발해요?",
+   "tag": "시간",
+   "a": 10,
+   "b": 33
+  },
+  {
+   "day": 10,
+   "no": 113,
+   "en": "¿De qué andén sale?",
+   "ipa": "데 께 안덴 살레",
+   "ko": "몇 번 승강장에서 출발해요?",
+   "ex": "¿Y de qué andén sale?",
+   "exko": "그럼 몇 번 승강장에서 출발해요?",
+   "tag": "교통",
+   "a": 3,
+   "b": 20
+  },
+  {
+   "day": 10,
+   "no": 114,
+   "en": "la parada de autobús",
+   "ipa": "라 빠라다 데 아우또부스",
+   "ko": "버스 정류장",
+   "ex": "¿Dónde está la parada de autobús?",
+   "exko": "버스 정류장이 어디예요?",
+   "tag": "교통",
+   "a": 12,
+   "b": 32
+  },
+  {
+   "day": 10,
+   "no": 115,
+   "en": "Quiero ir a",
+   "ipa": "끼에로 이르 아",
+   "ko": "~에 가고 싶어요",
+   "ex": "Quiero ir a la Sagrada Familia.",
+   "exko": "사그라다 파밀리아에 가고 싶어요.",
+   "tag": "querer",
+   "a": 0,
+   "b": 11
+  },
+  {
+   "day": 10,
+   "no": 116,
+   "en": "¿Cuánto tarda?",
+   "ipa": "꾸안또 따르다",
+   "ko": "얼마나 걸려요?",
+   "ex": "¿Cuánto tarda el viaje en autobús?",
+   "exko": "버스로 얼마나 걸려요?",
+   "tag": "시간",
+   "a": 1,
+   "b": 13
+  },
+  {
+   "day": 10,
+   "no": 117,
+   "en": "Tarda una hora",
+   "ipa": "따르다 우나 오라",
+   "ko": "한 시간 걸려요",
+   "ex": "El viaje tarda una hora más o menos.",
+   "exko": "가는 데 한 시간쯤 걸려요.",
+   "tag": "시간",
+   "a": 9,
+   "b": 23
+  },
+  {
+   "day": 10,
+   "no": 118,
+   "en": "a pie",
+   "ipa": "아 삐에",
+   "ko": "걸어서",
+   "ex": "Podemos ir a pie, está cerca.",
+   "exko": "걸어갈 수 있어요, 가까워요.",
+   "tag": "교통",
+   "a": 11,
+   "b": 16
+  },
+  {
+   "day": 10,
+   "no": 119,
+   "en": "tomar un taxi",
+   "ipa": "또마르 운 딱시",
+   "ko": "택시를 타다",
+   "ex": "Es tarde, vamos a tomar un taxi.",
+   "exko": "늦었으니 택시 타자.",
+   "tag": "교통",
+   "a": 18,
+   "b": 31
+  },
+  {
+   "day": 10,
+   "no": 120,
+   "en": "la próxima estación",
+   "ipa": "라 쁘록시마 에스따시온",
+   "ko": "다음 역",
+   "ex": "Bajamos en la próxima estación.",
+   "exko": "우리는 다음 역에서 내려요.",
+   "tag": "교통",
+   "a": 11,
+   "b": 30
+  },
+  {
+   "day": 11,
+   "no": 121,
+   "en": "Tengo una reserva",
+   "ipa": "뗑고 우나 레세르바",
+   "ko": "예약했어요",
+   "ex": "Buenas tardes, tengo una reserva a nombre de Kim.",
+   "exko": "안녕하세요, 김 이름으로 예약했어요.",
+   "tag": "tener",
+   "a": 15,
+   "b": 32
+  },
+  {
+   "day": 11,
+   "no": 122,
+   "en": "una habitación doble",
+   "ipa": "우나 아비따시온 도블레",
+   "ko": "2인실",
+   "ex": "Quisiera una habitación doble para tres noches.",
+   "exko": "3박 2인실을 원해요.",
+   "tag": "호텔",
+   "a": 9,
+   "b": 29
+  },
+  {
+   "day": 11,
+   "no": 123,
+   "en": "para tres noches",
+   "ipa": "빠라 뜨레스 노체스",
+   "ko": "3박으로",
+   "ex": "Tengo una reserva para tres noches.",
+   "exko": "3박 예약이 있어요.",
+   "tag": "para",
+   "a": 18,
+   "b": 34
+  },
+  {
+   "day": 11,
+   "no": 124,
+   "en": "¿Está incluido el desayuno?",
+   "ipa": "에스따 잉끌루이도 엘 데사유노",
+   "ko": "조식 포함이에요?",
+   "ex": "Perdone, ¿está incluido el desayuno?",
+   "exko": "실례지만, 조식 포함이에요?",
+   "tag": "estar",
+   "a": 10,
+   "b": 35
+  },
+  {
+   "day": 11,
+   "no": 125,
+   "en": "¿A qué hora es el desayuno?",
+   "ipa": "아 께 오라 에스 엘 데사유노",
+   "ko": "아침 식사는 몇 시예요?",
+   "ex": "Y, ¿a qué hora es el desayuno?",
+   "exko": "그리고 아침 식사는 몇 시예요?",
+   "tag": "시간",
+   "a": 4,
+   "b": 29
+  },
+  {
+   "day": 11,
+   "no": 126,
+   "en": "la llave de la habitación",
+   "ipa": "라 야베 데 라 아비따시온",
+   "ko": "방 열쇠",
+   "ex": "He perdido la llave de la habitación.",
+   "exko": "방 열쇠를 잃어버렸어요.",
+   "tag": "호텔",
+   "a": 11,
+   "b": 36
+  },
+  {
+   "day": 11,
+   "no": 127,
+   "en": "¿Puedo dejar la maleta aquí?",
+   "ipa": "뿌에도 데하르 라 말레따 아끼",
+   "ko": "여기 가방 맡겨도 돼요?",
+   "ex": "Mi vuelo es tarde. ¿Puedo dejar la maleta aquí?",
+   "exko": "비행기가 늦게라서요. 여기 가방 맡겨도 돼요?",
+   "tag": "poder",
+   "a": 20,
+   "b": 46
+  },
+  {
+   "day": 11,
+   "no": 128,
+   "en": "No funciona",
+   "ipa": "노 푼시오나",
+   "ko": "작동이 안 돼요",
+   "ex": "El aire acondicionado no funciona.",
+   "exko": "에어컨이 작동을 안 해요.",
+   "tag": "-ar 동사",
+   "a": 22,
+   "b": 33
+  },
+  {
+   "day": 11,
+   "no": 129,
+   "en": "¿Cuál es la contraseña del wifi?",
+   "ipa": "꾸알 에스 라 꼰뜨라세냐 델 위피",
+   "ko": "와이파이 비밀번호가 뭐예요?",
+   "ex": "Perdone, ¿cuál es la contraseña del wifi?",
+   "exko": "실례지만, 와이파이 비밀번호가 뭐예요?",
+   "tag": "ser",
+   "a": 10,
+   "b": 40
+  },
+  {
+   "day": 11,
+   "no": 130,
+   "en": "Quiero cambiar de habitación",
+   "ipa": "끼에로 깜비아르 데 아비따시온",
+   "ko": "방을 바꾸고 싶어요",
+   "ex": "Hay mucho ruido. Quiero cambiar de habitación.",
+   "exko": "너무 시끄러워요. 방을 바꾸고 싶어요.",
+   "tag": "querer",
+   "a": 17,
+   "b": 45
+  },
+  {
+   "day": 11,
+   "no": 131,
+   "en": "hacer el check-out",
+   "ipa": "아세르 엘 체까웃",
+   "ko": "체크아웃하다",
+   "ex": "¿A qué hora tengo que hacer el check-out?",
+   "exko": "몇 시에 체크아웃해야 해요?",
+   "tag": "tener que",
+   "a": 22,
+   "b": 40
+  },
+  {
+   "day": 11,
+   "no": 132,
+   "en": "Todo está perfecto",
+   "ipa": "또도 에스따 뻬르펙또",
+   "ko": "다 완벽해요",
+   "ex": "Gracias, todo está perfecto.",
+   "exko": "고마워요, 다 완벽해요.",
+   "tag": "estar",
+   "a": 9,
+   "b": 27
+  },
+  {
+   "day": 12,
+   "no": 133,
+   "en": "¿Qué tiempo hace?",
+   "ipa": "께 띠엠뽀 아세",
+   "ko": "날씨 어때요?",
+   "ex": "¿Qué tiempo hace hoy en Seúl?",
+   "exko": "오늘 서울 날씨 어때?",
+   "tag": "hacer",
+   "a": 1,
+   "b": 16
+  },
+  {
+   "day": 12,
+   "no": 134,
+   "en": "Hace calor",
+   "ipa": "아세 깔로르",
+   "ko": "더워요",
+   "ex": "En agosto hace calor en Sevilla.",
+   "exko": "8월에 세비야는 더워요.",
+   "tag": "hacer",
+   "a": 10,
+   "b": 20
+  },
+  {
+   "day": 12,
+   "no": 135,
+   "en": "Hace frío",
+   "ipa": "아세 프리오",
+   "ko": "추워요",
+   "ex": "Ponte el abrigo, hace frío.",
+   "exko": "코트 입어, 추워.",
+   "tag": "hacer",
+   "a": 17,
+   "b": 26
+  },
+  {
+   "day": 12,
+   "no": 136,
+   "en": "Hace buen tiempo",
+   "ipa": "아세 부엔 띠엠뽀",
+   "ko": "날씨가 좋아요",
+   "ex": "Hoy hace buen tiempo. ¡Vamos al parque!",
+   "exko": "오늘 날씨 좋다. 공원 가자!",
+   "tag": "hacer",
+   "a": 4,
+   "b": 20
+  },
+  {
+   "day": 12,
+   "no": 137,
+   "en": "Hace sol",
+   "ipa": "아세 솔",
+   "ko": "해가 나요",
+   "ex": "Hace sol, pero hace viento.",
+   "exko": "해는 나는데 바람이 불어요.",
+   "tag": "hacer",
+   "a": 0,
+   "b": 8
+  },
+  {
+   "day": 12,
+   "no": 138,
+   "en": "Está lloviendo",
+   "ipa": "에스따 요비엔도",
+   "ko": "지금 비가 와요",
+   "ex": "Coge el paraguas, está lloviendo.",
+   "exko": "우산 챙겨, 비 오고 있어.",
+   "tag": "estar + -ndo",
+   "a": 18,
+   "b": 32
+  },
+  {
+   "day": 12,
+   "no": 139,
+   "en": "Está nublado",
+   "ipa": "에스따 누블라도",
+   "ko": "흐려요",
+   "ex": "El cielo está nublado esta mañana.",
+   "exko": "오늘 아침 하늘이 흐려요.",
+   "tag": "estar",
+   "a": 9,
+   "b": 21
+  },
+  {
+   "day": 12,
+   "no": 140,
+   "en": "en verano",
+   "ipa": "엔 베라노",
+   "ko": "여름에",
+   "ex": "En verano vamos a la playa.",
+   "exko": "여름에는 해변에 가요.",
+   "tag": "계절",
+   "a": 0,
+   "b": 9
+  },
+  {
+   "day": 12,
+   "no": 141,
+   "en": "en invierno",
+   "ipa": "엔 인비에르노",
+   "ko": "겨울에",
+   "ex": "En invierno nieva mucho en las montañas.",
+   "exko": "겨울에 산에 눈이 많이 와요.",
+   "tag": "계절",
+   "a": 0,
+   "b": 11
+  },
+  {
+   "day": 12,
+   "no": 142,
+   "en": "Tengo frío",
+   "ipa": "뗑고 프리오",
+   "ko": "(나는) 추워요",
+   "ex": "¿Cierras la ventana? Tengo frío.",
+   "exko": "창문 닫아 줄래? 나 추워.",
+   "tag": "tener",
+   "a": 21,
+   "b": 31
+  },
+  {
+   "day": 12,
+   "no": 143,
+   "en": "Tengo calor",
+   "ipa": "뗑고 깔로르",
+   "ko": "(나는) 더워요",
+   "ex": "Tengo calor, quiero un helado.",
+   "exko": "더워, 아이스크림 먹고 싶어.",
+   "tag": "tener",
+   "a": 0,
+   "b": 11
+  },
+  {
+   "day": 12,
+   "no": 144,
+   "en": "mi estación favorita",
+   "ipa": "미 에스따시온 파보리따",
+   "ko": "내가 가장 좋아하는 계절",
+   "ex": "La primavera es mi estación favorita.",
+   "exko": "봄은 내가 가장 좋아하는 계절이에요.",
+   "tag": "소유",
+   "a": 16,
+   "b": 36
+  },
+  {
+   "day": 13,
+   "no": 145,
+   "en": "Me levanto a las siete",
+   "ipa": "메 레반또 아 라스 시에떼",
+   "ko": "7시에 일어나요",
+   "ex": "Normalmente me levanto a las siete.",
+   "exko": "보통 7시에 일어나요.",
+   "tag": "재귀동사",
+   "a": 12,
+   "b": 34
+  },
+  {
+   "day": 13,
+   "no": 146,
+   "en": "Me ducho",
+   "ipa": "메 두초",
+   "ko": "샤워해요",
+   "ex": "Por la mañana me ducho y desayuno.",
+   "exko": "아침에 샤워하고 아침을 먹어요.",
+   "tag": "재귀동사",
+   "a": 14,
+   "b": 22
+  },
+  {
+   "day": 13,
+   "no": 147,
+   "en": "Desayuno",
+   "ipa": "데사유노",
+   "ko": "아침을 먹어요",
+   "ex": "Desayuno pan con tomate.",
+   "exko": "아침으로 토마토 빵을 먹어요.",
+   "tag": "-ar 동사",
+   "a": 0,
+   "b": 8
+  },
+  {
+   "day": 13,
+   "no": 148,
+   "en": "Voy al colegio",
+   "ipa": "보이 알 꼴레히오",
+   "ko": "학교에 가요",
+   "ex": "Voy al colegio en autobús.",
+   "exko": "버스 타고 학교에 가요.",
+   "tag": "ir",
+   "a": 0,
+   "b": 14
+  },
+  {
+   "day": 13,
+   "no": 149,
+   "en": "Como a las dos",
+   "ipa": "꼬모 아 라스 도스",
+   "ko": "2시에 점심 먹어요",
+   "ex": "En España como a las dos.",
+   "exko": "스페인에서는 2시에 점심을 먹어요.",
+   "tag": "-er 동사",
+   "a": 10,
+   "b": 24
+  },
+  {
+   "day": 13,
+   "no": 150,
+   "en": "Hago los deberes",
+   "ipa": "아고 로스 데베레스",
+   "ko": "숙제를 해요",
+   "ex": "Después de clase hago los deberes.",
+   "exko": "수업 끝나고 숙제를 해요.",
+   "tag": "hacer",
+   "a": 17,
+   "b": 33
+  },
+  {
+   "day": 13,
+   "no": 151,
+   "en": "Ceno con mi familia",
+   "ipa": "세노 꼰 미 파밀리아",
+   "ko": "가족과 저녁을 먹어요",
+   "ex": "Siempre ceno con mi familia.",
+   "exko": "항상 가족과 저녁을 먹어요.",
+   "tag": "-ar 동사",
+   "a": 8,
+   "b": 27
+  },
+  {
+   "day": 13,
+   "no": 152,
+   "en": "Me acuesto",
+   "ipa": "메 아꾸에스또",
+   "ko": "잠자리에 들어요",
+   "ex": "Me acuesto a las once.",
+   "exko": "11시에 잠자리에 들어요.",
+   "tag": "재귀동사",
+   "a": 0,
+   "b": 10
+  },
+  {
+   "day": 13,
+   "no": 153,
+   "en": "a veces",
+   "ipa": "아 베세스",
+   "ko": "가끔",
+   "ex": "A veces juego a los videojuegos.",
+   "exko": "가끔 비디오 게임을 해요.",
+   "tag": "빈도",
+   "a": 0,
+   "b": 7
+  },
+  {
+   "day": 13,
+   "no": 154,
+   "en": "siempre",
+   "ipa": "시엠쁘레",
+   "ko": "항상",
+   "ex": "Mi padre siempre lee el periódico.",
+   "exko": "우리 아빠는 항상 신문을 읽어요.",
+   "tag": "빈도",
+   "a": 9,
+   "b": 16
+  },
+  {
+   "day": 13,
+   "no": 155,
+   "en": "nunca",
+   "ipa": "눙까",
+   "ko": "절대 안 ~해요",
+   "ex": "Nunca bebo café por la noche.",
+   "exko": "밤에는 절대 커피를 안 마셔요.",
+   "tag": "빈도",
+   "a": 0,
+   "b": 5
+  },
+  {
+   "day": 13,
+   "no": 156,
+   "en": "Estoy cansado",
+   "ipa": "에스또이 깐사도",
+   "ko": "피곤해요 (남자)",
+   "ex": "Hoy estoy cansado, quiero dormir.",
+   "exko": "오늘 피곤해, 자고 싶어.",
+   "tag": "estar",
+   "a": 4,
+   "b": 17
+  },
+  {
+   "day": 14,
+   "no": 157,
+   "en": "Me gusta",
+   "ipa": "메 구스따",
+   "ko": "~를 좋아해요 (단수·동사)",
+   "ex": "Me gusta mucho el fútbol.",
+   "exko": "축구를 아주 좋아해요.",
+   "tag": "gustar",
+   "a": 0,
+   "b": 8
+  },
+  {
+   "day": 14,
+   "no": 158,
+   "en": "Me gustan",
+   "ipa": "메 구스딴",
+   "ko": "~를 좋아해요 (복수)",
+   "ex": "Me gustan los animales.",
+   "exko": "동물들을 좋아해요.",
+   "tag": "gustar",
+   "a": 0,
+   "b": 9
+  },
+  {
+   "day": 14,
+   "no": 159,
+   "en": "¿Te gusta",
+   "ipa": "떼 구스따",
+   "ko": "너 ~ 좋아해?",
+   "ex": "¿Te gusta la música coreana?",
+   "exko": "너 한국 음악 좋아해?",
+   "tag": "gustar",
+   "a": 1,
+   "b": 9
+  },
+  {
+   "day": 14,
+   "no": 160,
+   "en": "Me encanta",
+   "ipa": "메 엔깐따",
+   "ko": "~를 정말 좋아해요",
+   "ex": "¡Me encanta bailar!",
+   "exko": "춤추는 거 정말 좋아해!",
+   "tag": "gustar",
+   "a": 1,
+   "b": 11
+  },
+  {
+   "day": 14,
+   "no": 161,
+   "en": "No me gusta nada",
+   "ipa": "노 메 구스따 나다",
+   "ko": "전혀 안 좋아해요",
+   "ex": "No me gusta nada el frío.",
+   "exko": "추운 건 정말 싫어요.",
+   "tag": "gustar",
+   "a": 0,
+   "b": 16
+  },
+  {
+   "day": 14,
+   "no": 162,
+   "en": "A mí también",
+   "ipa": "아 미 땀비엔",
+   "ko": "나도 그래",
+   "ex": "—Me gusta el chocolate. —¡A mí también!",
+   "exko": "—초콜릿 좋아해. —나도!",
+   "tag": "gustar",
+   "a": 26,
+   "b": 38
+  },
+  {
+   "day": 14,
+   "no": 163,
+   "en": "A mí tampoco",
+   "ipa": "아 미 땀뽀꼬",
+   "ko": "나도 아니야",
+   "ex": "—No me gusta el brócoli. —A mí tampoco.",
+   "exko": "—브로콜리 싫어. —나도.",
+   "tag": "gustar",
+   "a": 26,
+   "b": 38
+  },
+  {
+   "day": 14,
+   "no": 164,
+   "en": "jugar al fútbol",
+   "ipa": "후가르 알 풋볼",
+   "ko": "축구하다",
+   "ex": "Los sábados me gusta jugar al fútbol con mis amigos.",
+   "exko": "토요일마다 친구들과 축구하는 걸 좋아해요.",
+   "tag": "jugar",
+   "a": 21,
+   "b": 36
+  },
+  {
+   "day": 14,
+   "no": 165,
+   "en": "tocar la guitarra",
+   "ipa": "또까르 라 기따라",
+   "ko": "기타를 치다",
+   "ex": "Mi hermano sabe tocar la guitarra.",
+   "exko": "우리 형은 기타를 칠 줄 알아요.",
+   "tag": "tocar",
+   "a": 16,
+   "b": 33
+  },
+  {
+   "day": 14,
+   "no": 166,
+   "en": "ver películas",
+   "ipa": "베르 뻴리꿀라스",
+   "ko": "영화를 보다",
+   "ex": "Me gusta ver películas en casa.",
+   "exko": "집에서 영화 보는 거 좋아해요.",
+   "tag": "gustar",
+   "a": 9,
+   "b": 22
+  },
+  {
+   "day": 14,
+   "no": 167,
+   "en": "en mi tiempo libre",
+   "ipa": "엔 미 띠엠뽀 리브레",
+   "ko": "여가 시간에",
+   "ex": "En mi tiempo libre dibujo y leo cómics.",
+   "exko": "여가 시간에 그림 그리고 만화책 읽어요.",
+   "tag": "소유",
+   "a": 0,
+   "b": 18
+  },
+  {
+   "day": 14,
+   "no": 168,
+   "en": "¿Qué te gusta hacer?",
+   "ipa": "께 떼 구스따 아세르",
+   "ko": "뭐 하는 거 좋아해?",
+   "ex": "Y a ti, ¿qué te gusta hacer?",
+   "exko": "너는 뭐 하는 거 좋아해?",
+   "tag": "gustar",
+   "a": 9,
+   "b": 27
+  },
+  {
+   "day": 15,
+   "no": 169,
+   "en": "Voy a viajar",
+   "ipa": "보이 아 비아하르",
+   "ko": "여행할 거예요",
+   "ex": "En julio voy a viajar a España.",
+   "exko": "7월에 스페인으로 여행 갈 거예요.",
+   "tag": "ir a",
+   "a": 9,
+   "b": 21
+  },
+  {
+   "day": 15,
+   "no": 170,
+   "en": "¿Qué vas a hacer",
+   "ipa": "께 바스 아 아세르",
+   "ko": "~에 뭐 할 거야?",
+   "ex": "¿Qué vas a hacer este fin de semana?",
+   "exko": "이번 주말에 뭐 할 거야?",
+   "tag": "ir a",
+   "a": 1,
+   "b": 16
+  },
+  {
+   "day": 15,
+   "no": 171,
+   "en": "Vamos a comer",
+   "ipa": "바모스 아 꼬메르",
+   "ko": "밥 먹자 / 먹을 거예요",
+   "ex": "¡Tengo hambre! Vamos a comer.",
+   "exko": "배고파! 밥 먹자.",
+   "tag": "ir a",
+   "a": 15,
+   "b": 28
+  },
+  {
+   "day": 15,
+   "no": 172,
+   "en": "Tengo que estudiar",
+   "ipa": "뗑고 께 에스뚜디아르",
+   "ko": "공부해야 해요",
+   "ex": "Lo siento, tengo que estudiar.",
+   "exko": "미안, 공부해야 해.",
+   "tag": "tener que",
+   "a": 11,
+   "b": 29
+  },
+  {
+   "day": 15,
+   "no": 173,
+   "en": "mañana por la mañana",
+   "ipa": "마냐나 뽀르 라 마냐나",
+   "ko": "내일 아침에",
+   "ex": "Te llamo mañana por la mañana.",
+   "exko": "내일 아침에 전화할게.",
+   "tag": "시간",
+   "a": 9,
+   "b": 29
+  },
+  {
+   "day": 15,
+   "no": 174,
+   "en": "la semana que viene",
+   "ipa": "라 세마나 께 비에네",
+   "ko": "다음 주",
+   "ex": "Tengo un examen la semana que viene.",
+   "exko": "다음 주에 시험이 있어요.",
+   "tag": "시간",
+   "a": 16,
+   "b": 35
+  },
+  {
+   "day": 15,
+   "no": 175,
+   "en": "¿Quieres venir?",
+   "ipa": "끼에레스 베니르",
+   "ko": "올래?",
+   "ex": "Hay una fiesta el sábado. ¿Quieres venir?",
+   "exko": "토요일에 파티 있어. 올래?",
+   "tag": "querer",
+   "a": 27,
+   "b": 40
+  },
+  {
+   "day": 15,
+   "no": 176,
+   "en": "¡Claro que sí!",
+   "ipa": "끌라로 께 시",
+   "ko": "물론이지!",
+   "ex": "¿Al cine? ¡Claro que sí!",
+   "exko": "영화관? 물론이지!",
+   "tag": "표현",
+   "a": 11,
+   "b": 23
+  },
+  {
+   "day": 15,
+   "no": 177,
+   "en": "No puedo",
+   "ipa": "노 뿌에도",
+   "ko": "못 해요, 안 돼요",
+   "ex": "Lo siento, hoy no puedo.",
+   "exko": "미안, 오늘은 안 돼.",
+   "tag": "poder",
+   "a": 15,
+   "b": 23
+  },
+  {
+   "day": 15,
+   "no": 178,
+   "en": "¿Quedamos a las cinco?",
+   "ipa": "께다모스 아 라스 싱꼬",
+   "ko": "5시에 만날까?",
+   "ex": "¿Quedamos a las cinco en la plaza?",
+   "exko": "5시에 광장에서 만날까?",
+   "tag": "quedar",
+   "a": 1,
+   "b": 21
+  },
+  {
+   "day": 15,
+   "no": 179,
+   "en": "Va a llover",
+   "ipa": "바 아 요베르",
+   "ko": "비가 올 거예요",
+   "ex": "Coge el paraguas, va a llover.",
+   "exko": "우산 챙겨, 비 올 거야.",
+   "tag": "ir a",
+   "a": 18,
+   "b": 29
+  },
+  {
+   "day": 15,
+   "no": 180,
+   "en": "el año que viene",
+   "ipa": "엘 아뇨 께 비에네",
+   "ko": "내년",
+   "ex": "El año que viene voy a estudiar español.",
+   "exko": "내년에 스페인어를 공부할 거예요.",
+   "tag": "시간",
+   "a": 0,
+   "b": 16
+  },
+  {
+   "day": 16,
+   "no": 181,
+   "en": "Me duele la cabeza",
+   "ipa": "메 두엘레 라 까베사",
+   "ko": "머리가 아파요",
+   "ex": "No voy al cine, me duele la cabeza.",
+   "exko": "영화관 안 갈래, 머리가 아파.",
+   "tag": "doler",
+   "a": 16,
+   "b": 34
+  },
+  {
+   "day": 16,
+   "no": 182,
+   "en": "Me duele el estómago",
+   "ipa": "메 두엘레 엘 에스또마고",
+   "ko": "배가 아파요",
+   "ex": "Comí mucho y me duele el estómago.",
+   "exko": "많이 먹어서 배가 아파요.",
+   "tag": "doler",
+   "a": 13,
+   "b": 33
+  },
+  {
+   "day": 16,
+   "no": 183,
+   "en": "Tengo fiebre",
+   "ipa": "뗑고 피에브레",
+   "ko": "열이 나요",
+   "ex": "Mamá, creo que tengo fiebre.",
+   "exko": "엄마, 나 열이 나는 것 같아.",
+   "tag": "tener",
+   "a": 15,
+   "b": 27
+  },
+  {
+   "day": 16,
+   "no": 184,
+   "en": "Estoy enfermo",
+   "ipa": "에스또이 엔페르모",
+   "ko": "아파요 (남자)",
+   "ex": "Hoy no voy al colegio, estoy enfermo.",
+   "exko": "오늘 학교 안 가요, 아파요.",
+   "tag": "estar",
+   "a": 23,
+   "b": 36
+  },
+  {
+   "day": 16,
+   "no": 185,
+   "en": "Necesito un médico",
+   "ipa": "네세시또 운 메디꼬",
+   "ko": "의사가 필요해요",
+   "ex": "Por favor, necesito un médico.",
+   "exko": "제발, 의사가 필요해요.",
+   "tag": "-ar 동사",
+   "a": 11,
+   "b": 29
+  },
+  {
+   "day": 16,
+   "no": 186,
+   "en": "¿Dónde está el hospital?",
+   "ipa": "돈데 에스따 엘 오스삐딸",
+   "ko": "병원이 어디예요?",
+   "ex": "Perdone, ¿dónde está el hospital?",
+   "exko": "실례지만, 병원이 어디예요?",
+   "tag": "estar",
+   "a": 10,
+   "b": 32
+  },
+  {
+   "day": 16,
+   "no": 187,
+   "en": "¡Ayuda!",
+   "ipa": "아유다",
+   "ko": "도와주세요!",
+   "ex": "¡Ayuda! ¡Mi amigo está herido!",
+   "exko": "도와주세요! 친구가 다쳤어요!",
+   "tag": "긴급",
+   "a": 1,
+   "b": 6
+  },
+  {
+   "day": 16,
+   "no": 188,
+   "en": "¿Me puede ayudar?",
+   "ipa": "메 뿌에데 아유다르",
+   "ko": "도와주실 수 있어요?",
+   "ex": "Disculpe, ¿me puede ayudar?",
+   "exko": "실례지만, 도와주실 수 있어요?",
+   "tag": "poder",
+   "a": 11,
+   "b": 26
+  },
+  {
+   "day": 16,
+   "no": 189,
+   "en": "He perdido mi pasaporte",
+   "ipa": "에 뻬르디도 미 빠사뽀르떼",
+   "ko": "여권을 잃어버렸어요",
+   "ex": "¡Ay, no! He perdido mi pasaporte.",
+   "exko": "아, 안 돼! 여권을 잃어버렸어요.",
+   "tag": "현재완료",
+   "a": 9,
+   "b": 32
+  },
+  {
+   "day": 16,
+   "no": 190,
+   "en": "Llame a la policía",
+   "ipa": "야메 아 라 뽈리시아",
+   "ko": "경찰을 불러 주세요",
+   "ex": "¡Me han robado! Llame a la policía.",
+   "exko": "도둑맞았어요! 경찰을 불러 주세요.",
+   "tag": "명령형",
+   "a": 16,
+   "b": 34
+  },
+  {
+   "day": 16,
+   "no": 191,
+   "en": "No entiendo",
+   "ipa": "노 엔띠엔도",
+   "ko": "이해를 못 하겠어요",
+   "ex": "Lo siento, no entiendo.",
+   "exko": "죄송해요, 이해를 못 하겠어요.",
+   "tag": "entender",
+   "a": 11,
+   "b": 22
+  },
+  {
+   "day": 16,
+   "no": 192,
+   "en": "¿Puede hablar más despacio?",
+   "ipa": "뿌에데 아블라르 마스 데스빠시오",
+   "ko": "좀 더 천천히 말해 주시겠어요?",
+   "ex": "Perdón, ¿puede hablar más despacio?",
+   "exko": "죄송해요, 좀 더 천천히 말해 주시겠어요?",
+   "tag": "poder",
+   "a": 9,
+   "b": 34
+  }
+ ]
+}

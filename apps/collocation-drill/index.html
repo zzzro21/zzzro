@@ -136,7 +136,7 @@ h2{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);margin
 .item .ex{font-family:var(--f-en);font-size:14px;color:var(--ink-2)}
 .item .play{border:0;background:none;color:var(--brand);font-size:13px;padding:0}
 .box{font-size:11px;color:var(--ink-3)}
-.area{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line)}
+.area{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-bottom:1px solid var(--line)}
 .area button{border:0;background:none;padding:10px 2px 12px;font-weight:700;font-size:13px;word-break:keep-all;line-height:1.3;color:var(--ink-3);border-bottom:2.5px solid transparent;margin-bottom:-1px}
 .area button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--brand)}
 .noteform{display:flex;flex-direction:column;gap:10px}
@@ -241,6 +241,12 @@ h2{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-3);margin
 .feedback .pron .btn:not(.primary){color:var(--ink)}
 .days .iset{grid-column:span 1}
 .iset .r{white-space:normal;line-height:1.35}
+.gpoints{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink-2)}
+.gtable-wrap{overflow-x:auto}
+.gtable{border-collapse:collapse;width:100%;font-size:14px}
+.gtable th{text-align:left;font-size:12px;color:var(--ink-3);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.gtable td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.gtable td.es{font-family:var(--f-read);font-weight:600}
 .loading{padding:60px 0;text-align:center;color:var(--ink-3)}
 @media (max-width:420px){.levels{grid-template-columns:1fr}.lv{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.phrase{font-size:23px}.sent{font-size:18px}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{transform:translateY(4px);opacity:.6}to{transform:none;opacity:1}}}
@@ -263,7 +269,7 @@ const KEY = "tierone-drill-v1";
 const store = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
 store.items = store.items || {}; store.rounds = store.rounds || {}; store.prefs = store.prefs || {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
-const prefs = Object.assign({ mode: "blank", level: 1, sec: "c", rate: 1, area: "book", nmode: "speak", nrange: "today", imode: "blank" }, store.prefs);
+const prefs = Object.assign({ mode: "blank", level: 1, sec: "c", rate: 1, area: "book", nmode: "speak", nrange: "today", imode: "blank", smode: "blank" }, store.prefs);
 store.prefs = prefs;
 
 // ---------- speech ----------
@@ -278,8 +284,13 @@ if (window.claude && window.claude.use) {
 const canSpeak = () => !!tts || hasWebTTS;
 const canListen = () => !!dict || (!!SR && !webSRBroken);
 let enVoice = null, gbVoice;
+let esVoice;
 function pickVoice(lang) {
   if (!hasWebTTS) return null;
+  if (lang && lang.startsWith("es")) {
+    if (!esVoice) { const vs = speechSynthesis.getVoices(); esVoice = vs.find(v => /^es[-_]ES/i.test(v.lang) && /Google|Monica|Mónica|Jorge|Natural|Elvira|Alvaro/i.test(v.name)) || vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null; }
+    return esVoice;
+  }
   if (lang === "en-GB") {
     if (gbVoice === undefined) { const vs = speechSynthesis.getVoices(); gbVoice = vs.find(v => /en-GB/i.test(v.lang) && /Google|Daniel|Serena|Libby|Sonia|Natural/i.test(v.name)) || vs.find(v => /en-GB/i.test(v.lang)) || null; }
     if (gbVoice) return gbVoice;
@@ -289,7 +300,7 @@ function pickVoice(lang) {
   enVoice = vs.find(v => /en-US/i.test(v.lang) && /Google|Samantha|Aria|Jenny|Natural/i.test(v.name)) || vs.find(v => /en-US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
   return enVoice;
 }
-if (hasWebTTS) speechSynthesis.onvoiceschanged = () => { enVoice = null; gbVoice = undefined; pickVoice(); };
+if (hasWebTTS) speechSynthesis.onvoiceschanged = () => { enVoice = null; gbVoice = undefined; esVoice = undefined; pickVoice(); };
 function webSpeak(text, rate, lang = "en-US") {
   return new Promise(res => {
     if (!hasWebTTS) return res();
@@ -303,14 +314,15 @@ function webSpeak(text, rate, lang = "en-US") {
     setTimeout(() => { if (!started && !speechSynthesis.speaking) { speechSynthesis.cancel(); res({ failed: true }); } }, 4000);
   });
 }
+let LANG = "en";
 function speak(text) {
-  const rate = prefs.rate;
+  const rate = prefs.rate, es = LANG === "es";
   if (tts) {
-    return tts.speak(text, { language: "en", rate: Math.max(0.7, Math.min(1.5, rate)) }).catch(e => {
-      if (e && (e.code === "not_granted" || e.code === "unavailable")) { tts = null; return webSpeak(text, rate); }
+    return tts.speak(text, { language: es ? "es" : "en", rate: Math.max(0.7, Math.min(1.5, rate)) }).catch(e => {
+      if (e && (e.code === "not_granted" || e.code === "unavailable")) { tts = null; return webSpeak(text, rate, es ? "es-ES" : "en-US"); }
     });
   }
-  return webSpeak(text, rate);
+  return webSpeak(text, rate, es ? "es-ES" : "en-US");
 }
 function stopSpeaking() { try { tts && tts.stop(); } catch (e) {} if (hasWebTTS) speechSynthesis.cancel(); }
 
@@ -324,14 +336,14 @@ function listen(onUpdate, onDone) {
     offs.push(dict.onPartial(({ text: t }) => { partial = t; onUpdate((text + " " + partial).trim()); }));
     offs.push(dict.onFinal(({ text: t }) => { text = text ? text + t : t.trim(); partial = ""; onUpdate(text.trim()); }));
     offs.push(dict.onState(({ state, reason }) => { if (state === "idle") finish(reason && !["stopped","viewer_stopped"].includes(reason) ? reason : null); }));
-    dict.start({ language: "en" }).catch(e => {
+    dict.start({ language: LANG === "es" ? "es" : "en" }).catch(e => {
       if (e && e.code === "unavailable") { dict = null; }
       if (e && e.code === "not_granted") { dict = null; }
       finish(e && e.code || "error");
     });
     return { stop: () => dict ? dict.stop().catch(() => {}) : finish(null) };
   }
-  const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+  const r = new SR(); r.lang = LANG === "es" ? "es-ES" : "en-US"; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
   let finalText = "", ended = false;
   r.onresult = ev => {
     let interim = ""; finalText = "";
@@ -385,7 +397,7 @@ function h(tag, attrs, ...kids) {
 }
 const pad = (n, w = 3) => String(n).padStart(w, "0");
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const norm = s => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9'\s-]/g, " ").replace(/-/g, " ").replace(/\s+/g, " ").trim();
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9'\s-]/g, " ").replace(/-/g, " ").replace(/\s+/g, " ").trim();
 const words = s => norm(s).split(" ").filter(Boolean);
 const NUMS = { "0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten" };
 const canonWord = w => NUMS[w] || w.replace(/^(\d+)s$/, "$1s");
@@ -398,7 +410,7 @@ function lcsMatch(exp, got) {
   return hit;
 }
 const answerOf = it => it.ex.slice(it.a, it.b);
-const skeletonOf = s => s.replace(/[A-Za-z]+/g, w => w[0] + "_".repeat(w.length - 1));
+const skeletonOf = s => s.replace(/\p{L}+/gu, w => w[0] + "_".repeat(w.length - 1));
 function wordDiffView(expected, hit) {
   const toks = expected.split(/(\s+)/); let wi = 0;
   return h("div", { class: "words" }, toks.map(t => {
@@ -1591,6 +1603,95 @@ function updatePreview() {
   const ipaBtn = box.querySelector(".ipa-big"); if (ipaBtn) ipaBtn.remove();
 }
 
+// ---------- Spanish A1 ----------
+let SP = null, SP_LOADING = null;
+function loadSpanish() {
+  if (SP) return Promise.resolve(SP);
+  if (!SP_LOADING) SP_LOADING = fetch("spanish.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    d.items = d.items.map(x => Object.assign({ sec: "s" }, x));
+    d.items.forEach(it => byKey[keyOf(it)] = it);
+    SP = d; return d;
+  }).catch(e => { SP_LOADING = null; throw e; });
+  return SP_LOADING;
+}
+const spUnitItems = n => SP.items.filter(it => it.day === n);
+function spDue() { const now = Date.now(); return SP ? SP.items.filter(it => { const r = rec(it); return r && r.due <= now && r.b < 6; }) : []; }
+function grammarCard(g, open) {
+  return h("details", { class: "card howto", open: open ? true : null },
+    h("summary", { text: g.title }),
+    h("ul", { class: "gpoints" }, g.points.map(t => h("li", { text: t }))),
+    g.table ? h("div", { class: "gtable-wrap" }, h("table", { class: "gtable" },
+      h("thead", null, h("tr", null, g.table.head.map(c => h("th", { text: c })))),
+      h("tbody", null, g.table.rows.map(r => h("tr", null, r.map((c, i) => h("td", { class: i ? "es" : "", text: c }))))))) : null);
+}
+function renderSpanishHome() {
+  view = "home"; keyHandler = null; LANG = "es";
+  const frag = [areaTabs()];
+  if (!SP) {
+    frag.push(h("div", { class: "loading", text: "스페인어 자료를 불러오는 중…" }));
+    app.replaceChildren(h("div", { class: "wrap" }, frag));
+    loadSpanish().then(() => { if (view === "home" && prefs.area === "es") renderSpanishHome(); })
+      .catch(() => { if (prefs.area === "es") app.replaceChildren(h("div", { class: "wrap" }, areaTabs(), h("div", { class: "loading", text: "스페인어 자료(spanish.json)를 불러오지 못했어요. 새로고침해 보세요." }))); });
+    return;
+  }
+  const seen = SP.items.filter(it => rec(it)).length, mastered = SP.items.filter(it => (rec(it) || {}).b >= 4).length, due = spDue();
+  frag.push(h("div", null, h("div", { class: "phrase", style: "font-size:24px", text: "¡Hola! 스페인어 A1" }),
+    h("p", { class: "hint", style: "margin:4px 0 0", text: "여행·일상 회화에 바로 쓰는 덩어리 192개. 유닛마다 문법 노트를 먼저 보고, 빈칸 채우기와 따라 말하기로 익혀요. DELE A1 범위의 기본 문법을 다뤄요." })));
+  frag.push(h("section", { class: "stats" },
+    h("div", { class: "stat" }, h("div", { class: "n", text: seen }), h("div", { class: "l", text: `학습한 표현 / ${SP.items.length}` })),
+    h("div", { class: "stat" }, h("div", { class: "n", text: mastered }), h("div", { class: "l", text: "장기 기억" })),
+    h("div", { class: "stat" }, h("div", { class: "n", text: due.length }), h("div", { class: "l", text: "오늘 복습" }))));
+  if (due.length) frag.push(h("button", { class: "review", onclick: () => startSession(shuffle(due).slice(0, 30), { title: "스페인어 복습", review: true, lang: "es", mode: prefs.smode === "speak" ? "speak" : "blank" }) },
+    h("div", { class: "t" }, h("strong", { text: `복습 ${Math.min(30, due.length)}개` }), h("small", { text: "틀린 표현과 간격이 돌아온 표현이에요" })), h("span", { class: "go", text: "→" })));
+  frag.push(grammarCard(SP.pron, false));
+  frag.push(h("section", null, h("h2", { text: "연습 방식" }),
+    h("div", { class: "seg", role: "group" }, [["blank", "빈칸 채우기"], ["speak", "따라 말하기"]].map(([k, l]) => h("button", { "aria-pressed": String(prefs.smode === k), onclick: () => { prefs.smode = k; save(); renderSpanishHome(); } }, l))),
+    h("div", { style: "height:10px" }),
+    levelPicker(prefs.smode, false, renderSpanishHome), audioHints(prefs.smode)));
+  const grid = h("div", { class: "days" });
+  SP.units.forEach(u => {
+    const items = spUnitItems(u.n);
+    const rounds = store.rounds["s" + u.n] || 0;
+    const lvl = items.reduce((s, it) => s + Math.min(4, (rec(it) || { b: 0 }).b), 0) / (items.length * 4);
+    grid.append(h("button", { class: "day iset", onclick: () => renderSpanishUnit(u) },
+      h("span", { class: "d" }, h("small", { text: "UNIDAD" }), pad(u.n, 2)),
+      h("span", { style: "font-weight:700;font-size:14px", text: u.ko }),
+      h("span", { class: "r", text: u.es }),
+      h("div", { class: "dots" }, [0, 1, 2].map(i => h("i", { class: i < rounds ? "on" : "" })), rounds > 3 ? h("em", { text: `×${rounds}` }) : null),
+      h("div", { class: "bar" }, h("span", { style: `width:${Math.round(lvl * 100)}%` }))));
+  });
+  frag.push(h("section", null, h("h2", { text: "유닛 16개" }), grid, h("p", { class: "hint", text: "유닛을 누르면 문법 노트와 표현 목록이 나와요. 한 유닛을 끝까지 풀면 1회독이 체크돼요." })));
+  app.replaceChildren(h("div", { class: "wrap" }, frag));
+}
+function renderSpanishUnit(u) {
+  view = "list"; keyHandler = null; LANG = "es"; stopSpeaking(); $("#homeBtn").hidden = false;
+  const items = spUnitItems(u.n);
+  const start = mode => { prefs.smode = mode; save(); startSession(shuffle(items), { title: `Unidad ${pad(u.n, 2)} · ${u.ko}`, sec: "s", day: u.n, lang: "es", mode }); };
+  app.replaceChildren(h("div", { class: "wrap" },
+    h("div", null, h("div", { class: "meta" }, h("strong", { text: `UNIDAD ${pad(u.n, 2)}` }), h("span", { text: u.es })), h("div", { class: "phrase", style: "font-size:24px", text: u.ko })),
+    grammarCard(u.grammar, true),
+    h("div", { class: "row" },
+      h("button", { class: "btn primary grow", onclick: () => start("blank") }, `빈칸 채우기 Lv${prefs.level}`),
+      h("button", { class: "btn grow", onclick: () => start("speak") }, `따라 말하기 Lv${prefs.level}`)),
+    h("p", { class: "hint", style: "margin:0", text: "난이도는 스페인어 첫 화면에서 바꿀 수 있어요. 정답을 쓸 때 á, ñ 같은 부호는 생략해도 맞게 처리해요." }),
+    h("div", { class: "card" }, h("div", { class: "list" }, items.map(it => {
+      const r = rec(it);
+      return h("div", { class: "item" },
+        h("div", { class: "no", text: pad(it.no) }),
+        h("div", { class: "body" },
+          h("div", { class: "en" }, it.en, it.tag ? h("span", { class: "chip", text: it.tag }) : null),
+          h("div", { class: "ipa", text: it.ipa }),
+          h("div", { text: it.ko }),
+          h("div", { class: "ex", text: it.ex }),
+          h("div", { class: "hint", text: it.exko }),
+          h("div", { class: "row" },
+            canSpeak() ? h("button", { class: "play", onclick: () => speak(it.en) }, "▶ 표현") : null,
+            canSpeak() ? h("button", { class: "play", onclick: () => speak(it.ex) }, "▶ 예문") : null,
+            r ? h("span", { class: "box", text: `기억 ${r.b}단계 · 맞음 ${r.c} · 틀림 ${r.w}` }) : null)));
+    })))));
+  window.scrollTo(0, 0);
+}
+
 // ---------- level copy ----------
 const LEVELS = {
   blank: [
@@ -1628,7 +1729,7 @@ const MODES = [["blank", "빈칸 채우기"], ["speak", "따라 말하기"], ["l
 function dayItems(sec, day) { return DATA.filter(it => it.sec === sec && it.day === day); }
 function areaTabs() {
   return h("div", { class: "area", role: "tablist" },
-    [["book", "교재 1000"], ["notes", `문장 노트${NOTES.length ? " " + NOTES.length : ""}`], ["read", "해리포터"], ["ielts", "IELTS 라이팅"]].map(([k, label]) =>
+    [["book", "영어 1000"], ["notes", `노트${NOTES.length ? " " + NOTES.length : ""}`], ["read", "해리포터"], ["ielts", "IELTS"], ["es", "Español"]].map(([k, label]) =>
       h("button", { role: "tab", "aria-pressed": String(prefs.area === k), onclick: () => { prefs.area = k; save(); renderHome(); } }, label)));
 }
 function levelPicker(mode, notes, onPick) {
@@ -1643,13 +1744,14 @@ function audioHints(mode) {
   ];
 }
 function renderHome() {
-  view = "home"; S = null;
+  view = "home"; S = null; LANG = "en";
   stopSpeaking();
   $("#homeBtn").hidden = true;
   if (prefs.area === "notes") return renderNotes();
   if (prefs.area === "read") { if (typeof readAlongStop === "function" && RA) readAlongStop(); return renderReadHome(); }
   if (prefs.area === "ielts") return renderIeltsHome();
-  const bookRecs = Object.entries(store.items).filter(([k]) => k[0] !== "n" && k[0] !== "i").map(([, r]) => r);
+  if (prefs.area === "es") return renderSpanishHome();
+  const bookRecs = Object.entries(store.items).filter(([k]) => k[0] !== "n" && k[0] !== "i" && k[0] !== "s").map(([, r]) => r);
   const seen = bookRecs.length;
   const mastered = bookRecs.filter(r => r.b >= 4).length;
   const due = dueItems();
@@ -1727,6 +1829,7 @@ function startSession(items, opts) {
   if (!items.length) return;
   view = "session";
   const mode = opts.mode || (prefs.mode === "list" ? "blank" : prefs.mode);
+  LANG = opts.lang || "en";
   items = items.map(it => noteLike(it) && it.note ? noteItem(it.note, prefs.level) : it);
   S = { queue: items.slice(), total: items.length, done: 0, results: new Map(), retries: new Map(), byKey: new Map(items.map(it => [keyOf(it), it])), opts, mode, level: prefs.level };
   $("#homeBtn").hidden = false;
@@ -1758,6 +1861,7 @@ function nextCard() {
 function metaRow(it) {
   if (it.sec === "n") return h("div", { class: "meta" }, h("span", { class: "no", text: "내 문장" }), h("span", { text: fmtDate(it.note.date) }));
   if (it.sec === "i") return h("div", { class: "meta" }, h("span", { class: "no", text: it.note.label }), it.tag ? h("span", { class: "chip", text: it.tag }) : null, /\[(X|동사|과거동사)\]/.test(it.ex) && S && S.mode !== "write" ? h("span", { text: IE_FILL }) : null);
+  if (it.sec === "s") return h("div", { class: "meta" }, h("span", { class: "no", text: `Unidad ${pad(it.day, 2)} · ${pad(it.no)}` }), it.tag ? h("span", { class: "chip", text: it.tag }) : null);
   return h("div", { class: "meta" }, h("span", { class: "no", text: `${it.sec === "c" ? "" : "구동사 "}${pad(it.no)}` }), it.tag ? h("span", { class: "badge", text: "기출 " + it.tag }) : null);
 }
 function rateCtl() {
@@ -1781,7 +1885,7 @@ function blankCard(it) {
     let opts;
     if (noteLike(it)) opts = shuffle([ans, ...noteDistractors(ans, it.sec === "i" && IE ? IE.texts : null)]);
     else {
-      const pool = DATA.filter(x => x.sec === it.sec && x.en !== it.en && norm(answerOf(x)) !== norm(ans));
+      const pool = (it.sec === "s" && SP ? SP.items : DATA).filter(x => x.sec === it.sec && x.en !== it.en && norm(answerOf(x)) !== norm(ans));
       const sameDay = shuffle(pool.filter(x => x.day === it.day));
       opts = shuffle([ans, ...sameDay.concat(shuffle(pool)).map(answerOf).filter((v, i, a) => a.indexOf(v) === i).slice(0, 3)]);
     }
@@ -1800,7 +1904,7 @@ function blankCard(it) {
     card.append(box);
     keyHandler = e => { const n = +e.key; if (n >= 1 && n <= 4 && !box.querySelector("button").disabled) box.querySelectorAll("button")[n - 1].click(); else if (e.key === "Enter" && box.querySelector("button").disabled) nextCard(); };
   } else if (S.level === 2) {
-    const hintTxt = ans.split(/\s+/).map(w => w[0] + "_".repeat(Math.max(1, w.replace(/[^A-Za-z]/g, "").length - 1))).join(" ");
+    const hintTxt = ans.split(/\s+/).map(w => w[0] + "_".repeat(Math.max(1, w.replace(/[^\p{L}]/gu, "").length - 1))).join(" ");
     const gap = h("span", { class: "gap", text: hintTxt });
     card.append(it.ko ? h("div", { class: "ko", text: it.ko }) : "", sentenceWithGap(it, gap));
     const input = h("input", { class: "field", id: "ans", autocomplete: "off", autocapitalize: "off", spellcheck: "false", placeholder: "빈칸에 들어갈 표현 입력", "aria-label": "답" });
@@ -1850,7 +1954,7 @@ function blankCard(it) {
   function showReveal(ok, extra) {
     fb.replaceChildren(h("div", { class: "feedback " + (ok ? "ok" : "no") },
       h("strong", { text: ok ? "정답" : "오답 · 이 표현은 잠시 뒤 다시 나와요" }),
-      h("div", { class: "ans", text: noteLike(it) ? ans : it.en }), it.ipa ? h("div", { class: "ipa", text: it.ipa }) : null, extra ? h("div", { text: extra }) : null));
+      h("div", { class: "ans", text: noteLike(it) ? ans : it.en }), it.ipa ? h("div", { class: "ipa", text: it.ipa }) : null, it.exko ? h("div", { class: "hint", style: "color:var(--ink-2)", text: `${it.ex} — ${it.exko}` }) : null, extra ? h("div", { text: extra }) : null));
     footer.replaceChildren(canSpeak() ? h("button", { class: "btn", onclick: () => speak(it.ex) }, "▶ 예문 듣기") : "", nextBtn());
     $(".btn.primary", footer).focus({ preventScroll: true });
   }
