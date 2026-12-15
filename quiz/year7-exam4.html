@@ -50,6 +50,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .miss li{display:flex;gap:10px;align-items:center}
 .miss span.b{height:10px;background:var(--bad);border-radius:5px}
 .hint{font-size:13px;color:var(--mute);margin-top:10px}
+#fsx{display:none}
+.focus header,.focus #opts,.focus .hint{display:none}
+.focus body{background:var(--bg)}
+.focus main{max-width:900px;min-height:100vh;display:flex;flex-direction:column;padding-top:12px}
+.focus #fsx{display:block;position:fixed;top:10px;right:12px;z-index:5;background:var(--card);font-size:15px;min-height:44px}
+.focus .bar{margin-top:4px;padding-right:110px}
+.focus .card{flex:1;font-size:18px}
+.focus .q{font-size:clamp(22px,3.4vw,30px)}
+.focus input{font-size:22px;width:220px}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
 </head>
@@ -68,6 +77,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <button class="ghost" id="reset">처음부터 다시</button>
 <button class="ghost" id="fs">전체화면</button>
 </div>
+<button class="ghost" id="fsx" aria-label="전체화면 끄기">✕ 나가기</button>
 <section class="card" id="stage"></section>
 <p class="hint">답은 숫자만 써도 돼요 (£, €, 단위는 생략 가능). Enter 키로 제출/다음.</p>
 </main>
@@ -206,9 +216,18 @@ document.querySelectorAll('#opts [data-p]').forEach(b=>b.addEventListener('click
 document.getElementById('reset').addEventListener('click',()=>{S=fresh(S.paper);save();show()});
 const fsb=document.getElementById('fs'),de=document.documentElement;
 const fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement;
-const fsSync=()=>{fsb.textContent=fsOn()?'전체화면 끄기':'전체화면'};
-fsb.addEventListener('click',async()=>{try{if(fsOn())await(document.exitFullscreen||document.webkitExitFullscreen).call(document);else await(de.requestFullscreen||de.webkitRequestFullscreen).call(de)}catch(e){fsb.textContent='이 화면에선 전체화면이 안 돼요'}});
-document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);
+const fsSync=()=>{const on=!!fsOn()||de.classList.contains('focus');de.classList.toggle('focus',on);fsb.textContent=on?'전체화면 끄기':'전체화면'};
+const fsSet=async on=>{
+  if(!on){de.classList.remove('focus');if(fsOn())try{await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}fsSync();return}
+  de.classList.add('focus');
+  try{const f=de.requestFullscreen||de.webkitRequestFullscreen;if(f)await f.call(de)}catch(e){}
+  fsSync();
+};
+fsb.addEventListener('click',()=>fsSet(!de.classList.contains('focus')));
+document.getElementById('fsx').addEventListener('click',()=>fsSet(false));
+document.addEventListener('fullscreenchange',()=>{if(!fsOn())de.classList.remove('focus');fsSync()});
+document.addEventListener('webkitfullscreenchange',()=>{if(!fsOn())de.classList.remove('focus');fsSync()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&de.classList.contains('focus'))fsSet(false)});
 show();
 }
 </script>
