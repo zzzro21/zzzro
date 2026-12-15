@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year 7 Exam 4 practice</title>
+<meta name="claude:search" content="A practice quiz for a Year 7 maths exam on decimals: number lines, rounding, adding, subtracting, multiplying and dividing decimals, and money word problems. All questions from Practice Paper A and B appear in random order, and any wrong answer comes back later until every question is answered correctly. Shows the working after each answer, like flashcards with spaced repetition.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1e2023);--ink:light-dark(#111,#eee);--mute:light-dark(#5c6066,#a3a7ad);--line:light-dark(#cfd2d6,#34373b);--acc:#ff4f00;--ok:light-dark(#0a7d3b,#4ad07f);--bad:light-dark(#c4261d,#ff6b60)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+header h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:8px 0 6px;font-weight:500}
+header p{margin:0;color:var(--mute)}
+.bar{display:flex;gap:12px;align-items:center;margin:20px 0 8px;flex-wrap:wrap}
+.track{flex:1 1 240px;height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.fill{height:100%;background:var(--acc);width:0;transition:width .3s}
+.count{font-weight:700;font-variant-numeric:tabular-nums}
+.stats{display:flex;gap:16px;color:var(--mute);font-size:14px;flex-wrap:wrap}
+.card{background:var(--card);border-radius:14px;padding:22px 20px;margin-top:14px;box-shadow:0 1px 0 var(--line)}
+.tag{display:inline-flex;gap:8px;font-size:14px;color:var(--mute);margin-bottom:8px}
+.tag b{color:var(--acc)}
+.q{font-size:20px;line-height:1.45;margin:0 0 14px}
+svg{width:100%;height:auto;display:block;margin:4px 0 14px}
+.parts{display:grid;gap:10px}
+.part{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.part label{min-width:5.5em;font-weight:500}
+input{font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:180px;min-height:44px}
+input:focus{outline:none;border-color:var(--acc)}
+input.ok{border-color:var(--ok)}input.bad{border-color:var(--bad)}
+.mark{font-size:14px;font-weight:700}
+.mark.ok{color:var(--ok)}.mark.bad{color:var(--bad)}
+button{font:inherit;font-weight:700;font-size:17px;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.fb{margin-top:16px;padding:14px 16px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.fb.bad{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.fb strong{display:block;font-size:18px;margin-bottom:4px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.opts button{font-size:15px;min-height:44px}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.done h2{font-size:34px;line-height:1.1;margin:0 0 8px;font-weight:500}
+.miss{display:grid;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.miss li{display:flex;gap:10px;align-items:center}
+.miss span.b{height:10px;background:var(--bad);border-radius:5px}
+.hint{font-size:13px;color:var(--mute);margin-top:10px}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Year 7 Exam #4 연습</h1>
+<p>Paper A + B 전체 문제를 랜덤으로 풀어요. 틀린 문제는 나중에 다시 나오고, 전부 맞혀야 끝나요.</p>
+</header>
+<div class="bar"><div class="track"><div class="fill" id="fill"></div></div><span class="count" id="count">0 / 0</span></div>
+<div class="stats" id="stats"></div>
+<div class="opts" id="opts">
+<button class="ghost" data-p="AB" aria-pressed="true">A + B 전체</button>
+<button class="ghost" data-p="A" aria-pressed="false">Paper A만</button>
+<button class="ghost" data-p="B" aria-pressed="false">Paper B만</button>
+<button class="ghost" id="reset">처음부터 다시</button>
+</div>
+<section class="card" id="stage"></section>
+<p class="hint">답은 숫자만 써도 돼요 (£, €, 단위는 생략 가능). Enter 키로 제출/다음.</p>
+</main>
+<script>
+{
+const nl=(lo,hi,pts,showVals)=>{
+  const W=640,H=110,pad=30,s=(W-2*pad)/(hi-lo);let t='';
+  for(let i=0;i<=(hi-lo)*10;i++){const x=pad+i*s/10,maj=i%10===0,mid=i%5===0;
+    t+=`<line x1="${x}" x2="${x}" y1="${maj?50:mid?56:60}" y2="${maj?80:mid?74:70}" stroke="currentColor" stroke-width="${maj?2:1}"/>`;
+    if(maj)t+=`<text x="${x}" y="100" text-anchor="middle" font-size="16" fill="currentColor">${lo+i/10}</text>`;}
+  pts.forEach(([lab,v])=>{const x=pad+(v-lo)*s;
+    t+=`<line x1="${x}" x2="${x}" y1="22" y2="58" stroke="#ff4f00" stroke-width="2.5"/><path d="M${x-6} 50 L${x} 60 L${x+6} 50Z" fill="#ff4f00"/><text x="${x}" y="16" text-anchor="middle" font-size="15" font-weight="700" fill="#ff4f00">${lab}</text>`;});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="number line from ${lo} to ${hi}"><line x1="${pad}" x2="${W-pad}" y1="65" y2="65" stroke="currentColor" stroke-width="2"/>${t}</svg>`;
+};
+const Q=[
+// Paper A
+{id:'A1',m:2,q:'What number is each arrow pointing to?',svg:nl(3,10,[['1',3.4],['2',5.8],['3',7.2],['4',9.5]]),p:[['Arrow 1',3.4],['Arrow 2',5.8],['Arrow 3',7.2],['Arrow 4',9.5]],w:'Each small step is 0.1. Arrow 1 = 3.4, Arrow 2 = 5.8, Arrow 3 = 7.2, Arrow 4 = 9.5'},
+{id:'A2',m:2,q:'Points A–D are marked on the 11–19 line. What number is each point?',svg:nl(11,19,[['A',11.8],['B',15.2],['C',16.4],['D',18.6]]),p:[['A',11.8],['B',15.2],['C',16.4],['D',18.6]],w:'A = 11.8 (8 tenths past 11), B = 15.2 (2 tenths past 15), C = 16.4 (4 tenths past 16), D = 18.6 (6 tenths past 18)'},
+{id:'A3',m:3,q:'Round 648.3748 to:',p:[['a. nearest 100',600],['b. 2 d.p.',648.37],['c. 3 d.p.',648.375]],w:'a. 600 | b. 648.37 (next digit 4 → round down) | c. 648.375 (next digit 8 → round up)'},
+{id:'A4',m:2,q:'Write as a decimal: 8 thousandths and 5 hundred-thousandths.',p:[['Answer',0.00805]],w:'0.008 + 0.00005 = 0.00805'},
+{id:'A5',m:1,q:'34.28 + 57.64',p:[['Answer',91.92]],w:'34.28 + 57.64 = 91.92'},
+{id:'A6',m:1,q:'68.79 − 34.45',p:[['Answer',34.34]],w:'68.79 − 34.45 = 34.34'},
+{id:'A7',m:1,q:'248.4 − 0.809',p:[['Answer',247.591]],w:'248.400 − 0.809 = 247.591 (0을 채워서 자리 맞추기)'},
+{id:'A8',m:1,q:'359.8 − 64.95',p:[['Answer',294.85]],w:'359.80 − 64.95 = 294.85'},
+{id:'A9',m:1,q:'47.28 − 4.069',p:[['Answer',43.211]],w:'47.280 − 4.069 = 43.211'},
+{id:'A10',m:1,q:'14.28 + 36.57 + 2.684',p:[['Answer',53.534]],w:'14.280 + 36.570 + 2.684 = 53.534'},
+{id:'A11',m:2,q:'428.7 − 215.3 + 38.4',p:[['Answer',251.8]],w:'428.7 − 215.3 = 213.4; 213.4 + 38.4 = 251.8'},
+{id:'A12',m:2,q:'6.824 + 214.5 − 189.47',p:[['Answer',31.854]],w:'6.824 + 214.5 = 221.324; 221.324 − 189.47 = 31.854'},
+{id:'A13',m:1,q:'9 − 5.46',p:[['Answer',3.54]],w:'9.00 − 5.46 = 3.54'},
+{id:'A14',m:2,q:'34 − 31.8',p:[['Answer',2.2]],w:'34.0 − 31.8 = 2.2'},
+{id:'A15',m:2,q:'128 − 85.4',p:[['Answer',42.6]],w:'128.0 − 85.4 = 42.6'},
+{id:'A16',m:1,q:'4.2 × 0.7',p:[['Answer',2.94]],w:'42 × 7 = 294; 소수점 아래 2자리 → 2.94'},
+{id:'A17',m:1,q:'4.4 × 0.2',p:[['Answer',0.88]],w:'44 × 2 = 88; 소수점 아래 2자리 → 0.88'},
+{id:'A18',m:1,q:'0.19 × 0.3',p:[['Answer',0.057]],w:'19 × 3 = 57; 소수점 아래 3자리 → 0.057'},
+{id:'A19',m:2,q:'0.73 × 0.5',p:[['Answer',0.365]],w:'73 × 5 = 365; 소수점 아래 3자리 → 0.365'},
+{id:'A20',m:1,q:'40 ÷ 0.4',p:[['Answer',100]],w:'둘 다 ×10: 400 ÷ 4 = 100'},
+{id:'A21',m:2,q:'8 ÷ 0.4',p:[['Answer',20]],w:'둘 다 ×10: 80 ÷ 4 = 20'},
+{id:'A22',m:2,q:'360 ÷ 0.9',p:[['Answer',400]],w:'둘 다 ×10: 3600 ÷ 9 = 400'},
+{id:'A23',m:2,q:'0.18 ÷ 0.9',p:[['Answer',0.2]],w:'둘 다 ×10: 1.8 ÷ 9 = 0.2'},
+{id:'A24',m:1,q:'4.4 ÷ 0.11',p:[['Answer',40]],w:'둘 다 ×100: 440 ÷ 11 = 40'},
+{id:'A25',m:2,q:'0.49 ÷ 0.7',p:[['Answer',0.7]],w:'둘 다 ×10: 4.9 ÷ 7 = 0.7'},
+{id:'A26',m:3,q:'Tom buys 2 shirts at £19.50 each and 3 T-shirts at £16.30 each. How much does he pay in total? (£)',p:[['£',87.9]],w:'2 × £19.50 = £39.00; 3 × £16.30 = £48.90; £39.00 + £48.90 = £87.90'},
+{id:'A27',m:3,q:'Sweets cost €0.18 each. What is the greatest number of sweets you can buy with €6.80?',p:[['Sweets',37]],w:'€6.80 ÷ €0.18 = 37.77… → 반올림이 아니라 버림! 최대 37개'},
+{id:'A28',m:5,q:'Sam buys 4 notebooks at £2.45 each and 3 identical pens. He pays £14.69 in total. How much does one pen cost? (£)',p:[['£',1.63]],w:'4 × £2.45 = £9.80; £14.69 − £9.80 = £4.89; £4.89 ÷ 3 = £1.63'},
+// Paper B
+{id:'B1',m:2,q:'What number is each arrow pointing to?',svg:nl(4,11,[['1',4.7],['2',6.3],['3',8.9],['4',10.1]]),p:[['Arrow 1',4.7],['Arrow 2',6.3],['Arrow 3',8.9],['Arrow 4',10.1]],w:'Each small step is 0.1. Arrow 1 = 4.7, Arrow 2 = 6.3, Arrow 3 = 8.9, Arrow 4 = 10.1'},
+{id:'B2',m:2,q:'Points A–D are marked on the 12–20 line. What number is each point?',svg:nl(12,20,[['A',12.7],['B',16.4],['C',17.5],['D',19.8]]),p:[['A',12.7],['B',16.4],['C',17.5],['D',19.8]],w:'A = 12.7 (7 tenths past 12), B = 16.4 (4 tenths past 16), C = 17.5 (halfway between 17 & 18), D = 19.8 (8 tenths past 19)'},
+{id:'B3',m:3,q:'Round 836.4276 to:',p:[['a. nearest 100',800],['b. 2 d.p.',836.43],['c. 3 d.p.',836.428]],w:'a. 800 | b. 836.43 (next digit 7 → round up) | c. 836.428 (next digit 6 → round up)'},
+{id:'B4',m:2,q:'Write as a decimal: 4 thousandths and 8 hundred-thousandths.',p:[['Answer',0.00408]],w:'0.004 + 0.00008 = 0.00408'},
+{id:'B5',m:1,q:'46.39 + 38.75',p:[['Answer',85.14]],w:'46.39 + 38.75 = 85.14'},
+{id:'B6',m:1,q:'87.96 − 42.63',p:[['Answer',45.33]],w:'87.96 − 42.63 = 45.33'},
+{id:'B7',m:1,q:'315.6 − 0.608',p:[['Answer',314.992]],w:'315.600 − 0.608 = 314.992 (0을 채워서 자리 맞추기)'},
+{id:'B8',m:1,q:'418.6 − 53.84',p:[['Answer',364.76]],w:'418.60 − 53.84 = 364.76'},
+{id:'B9',m:1,q:'56.37 − 6.084',p:[['Answer',50.286]],w:'56.370 − 6.084 = 50.286'},
+{id:'B10',m:1,q:'18.45 + 43.78 + 3.496',p:[['Answer',65.726]],w:'18.450 + 43.780 + 3.496 = 65.726'},
+{id:'B11',m:2,q:'514.8 − 243.5 + 29.6',p:[['Answer',300.9]],w:'514.8 − 243.5 = 271.3; 271.3 + 29.6 = 300.9'},
+{id:'B12',m:2,q:'8.516 + 247.3 − 194.68',p:[['Answer',61.136]],w:'8.516 + 247.3 = 255.816; 255.816 − 194.68 = 61.136'},
+{id:'B13',m:1,q:'8 − 3.64',p:[['Answer',4.36]],w:'8.00 − 3.64 = 4.36'},
+{id:'B14',m:2,q:'42 − 39.6',p:[['Answer',2.4]],w:'42.0 − 39.6 = 2.4'},
+{id:'B15',m:2,q:'135 − 92.6',p:[['Answer',42.4]],w:'135.0 − 92.6 = 42.4'},
+{id:'B16',m:1,q:'4.8 × 0.4',p:[['Answer',1.92]],w:'48 × 4 = 192; 소수점 아래 2자리 → 1.92'},
+{id:'B17',m:1,q:'2.3 × 0.3',p:[['Answer',0.69]],w:'23 × 3 = 69; 소수점 아래 2자리 → 0.69'},
+{id:'B18',m:1,q:'0.16 × 0.4',p:[['Answer',0.064]],w:'16 × 4 = 64; 소수점 아래 3자리 → 0.064'},
+{id:'B19',m:2,q:'0.84 × 0.5',p:[['Answer',0.42]],w:'84 × 5 = 420; 소수점 아래 3자리 → 0.420 = 0.42'},
+{id:'B20',m:1,q:'50 ÷ 0.5',p:[['Answer',100]],w:'둘 다 ×10: 500 ÷ 5 = 100'},
+{id:'B21',m:2,q:'6 ÷ 0.2',p:[['Answer',30]],w:'둘 다 ×10: 60 ÷ 2 = 30'},
+{id:'B22',m:2,q:'420 ÷ 0.6',p:[['Answer',700]],w:'둘 다 ×10: 4200 ÷ 6 = 700'},
+{id:'B23',m:2,q:'0.24 ÷ 0.8',p:[['Answer',0.3]],w:'둘 다 ×10: 2.4 ÷ 8 = 0.3'},
+{id:'B24',m:1,q:'5.5 ÷ 0.11',p:[['Answer',50]],w:'둘 다 ×100: 550 ÷ 11 = 50'},
+{id:'B25',m:2,q:'0.64 ÷ 0.8',p:[['Answer',0.8]],w:'둘 다 ×10: 6.4 ÷ 8 = 0.8'},
+{id:'B26',m:3,q:'Mia buys 2 jumpers at £17.80 each and 3 scarves at £14.60 each. How much does she pay in total? (£)',p:[['£',79.4]],w:'2 × £17.80 = £35.60; 3 × £14.60 = £43.80; £35.60 + £43.80 = £79.40'},
+{id:'B27',m:3,q:'Lollipops cost €0.16 each. What is the greatest number of lollipops you can buy with €5.50?',p:[['Lollipops',34]],w:'€5.50 ÷ €0.16 = 34.375 → 반올림이 아니라 버림! 최대 34개'},
+{id:'B28',m:5,q:'Leo buys 4 sandwiches at £2.38 each and 3 identical drinks. He pays £15.16 in total. How much does one drink cost? (£)',p:[['£',1.88]],w:'4 × £2.38 = £9.52; £15.16 − £9.52 = £5.64; £5.64 ÷ 3 = £1.88'}
+];
+const byId=Object.fromEntries(Q.map(x=>[x.id,x]));
+const KEY='y7exam4-v1';
+let S;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=paper=>({paper,deck:shuffle(Q.filter(x=>paper.includes(x.id[0])).map(x=>x.id)),done:[],miss:{},tries:0,firstOk:0});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.deck)||S.deck.some(id=>!byId[id]))S=fresh('AB');
+const stage=document.getElementById('stage');
+let answered=false;
+const num=s=>{const m=String(s).replace(/,/g,'').replace(/\s/g,'').match(/-?\d*\.?\d+/);return m?parseFloat(m[0]):NaN};
+const total=()=>S.deck.length+S.done.length;
+function bar(){
+  const t=total(),d=S.done.length;
+  document.getElementById('fill').style.width=(t?d/t*100:0)+'%';
+  document.getElementById('count').textContent=`${d} / ${t} 완료`;
+  const wrong=Object.values(S.miss).reduce((a,b)=>a+b,0);
+  document.getElementById('stats').innerHTML=`<span>남은 문제 ${S.deck.length}</span><span>시도 ${S.tries}</span><span>틀린 횟수 ${wrong}</span>`;
+  document.querySelectorAll('#opts [data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.paper));
+}
+function show(){
+  bar();answered=false;
+  if(!S.deck.length)return finish();
+  const x=byId[S.deck[0]],again=S.miss[x.id];
+  stage.innerHTML=`<div class="tag"><b>Paper ${x.id[0]} · Q${x.id.slice(1)}</b><span>[${x.m} mark${x.m>1?'s':''}]</span>${again?`<span>· 다시 도전 (${again}번 틀림)</span>`:''}</div>
+  <p class="q">${x.q}</p>${x.svg||''}
+  <form id="f" class="parts" autocomplete="off">${x.p.map((p,i)=>`<div class="part"><label for="i${i}">${p[0]}</label><input id="i${i}" inputmode="decimal" enterkeyhint="${i<x.p.length-1?'next':'done'}"><span class="mark" id="m${i}"></span></div>`).join('')}
+  <div class="row"><button type="submit" id="go">채점하기</button></div></form>
+  <div class="fb" id="fb"></div>`;
+  const f=document.getElementById('f');
+  f.addEventListener('submit',e=>{e.preventDefault();answered?next():check(x)});
+  f.querySelectorAll('input').forEach((inp,i,all)=>inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!answered&&i<all.length-1&&!inp.value.trim()){e.preventDefault();all[i+1].focus()}}));
+  document.getElementById('i0').focus({preventScroll:true});
+}
+function check(x){
+  const ins=[...stage.querySelectorAll('input')];
+  if(ins.every(i=>!i.value.trim())){ins[0].focus();return}
+  answered=true;S.tries++;
+  let ok=true;
+  x.p.forEach((p,i)=>{const v=num(ins[i].value),good=Math.abs(v-p[1])<1e-9;ok=ok&&good;
+    ins[i].classList.add(good?'ok':'bad');ins[i].readOnly=true;
+    const m=document.getElementById('m'+i);m.className='mark '+(good?'ok':'bad');m.textContent=good?'맞음':'정답 '+p[1];});
+  const fb=document.getElementById('fb');
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.innerHTML=`<strong>${ok?'정답!':'아쉬워요 — 나중에 다시 나와요'}</strong>${x.w}`;
+  const id=S.deck.shift();
+  if(ok){S.done.push(id);if(!S.miss[id])S.firstOk++}
+  else{S.miss[id]=(S.miss[id]||0)+1;const pos=Math.min(S.deck.length,3+Math.floor(Math.random()*5));S.deck.splice(pos,0,id)}
+  save();bar();
+  const go=document.getElementById('go');go.textContent=S.deck.length?'다음 문제 →':'결과 보기';go.focus({preventScroll:true});
+}
+function next(){show();stage.scrollIntoView({block:'nearest'})}
+function finish(){
+  const ms=Object.entries(S.miss).sort((a,b)=>b[1]-a[1]),mx=ms.length?ms[0][1]:1;
+  stage.innerHTML=`<div class="done"><h2>전부 맞혔어요!</h2>
+  <p>${total()}문제 중 ${S.firstOk}문제를 한 번에 맞혔고, 총 ${S.tries}번 시도했어요.</p>
+  ${ms.length?`<p><b>많이 틀린 문제</b> — 시험 전에 한 번 더 보세요</p><ul class="miss">${ms.slice(0,10).map(([id,n])=>`<li><span style="width:4.5em">${id[0]} Q${id.slice(1)}</span><span class="b" style="width:${n/mx*50}%"></span><span>${n}번</span></li>`).join('')}</ul>`:'<p>한 번도 안 틀렸어요. 완벽해요!</p>'}
+  <div class="row"><button id="again">다시 섞어서 풀기</button></div></div>`;
+  document.getElementById('again').addEventListener('click',()=>{S=fresh(S.paper);save();show()});
+}
+document.querySelectorAll('#opts [data-p]').forEach(b=>b.addEventListener('click',()=>{S=fresh(b.dataset.p);save();show()}));
+document.getElementById('reset').addEventListener('click',()=>{S=fresh(S.paper);save();show()});
+show();
+}
+</script>
+</body>
+</html>
