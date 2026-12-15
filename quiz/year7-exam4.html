@@ -14,6 +14,8 @@
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
 header h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:8px 0 6px;font-weight:500}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#fs{flex:none}
 header p{margin:0;color:var(--mute)}
 .bar{display:flex;gap:12px;align-items:center;margin:20px 0 8px;flex-wrap:wrap}
 .track{flex:1 1 240px;height:14px;background:var(--line);border-radius:7px;overflow:hidden}
@@ -65,7 +67,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <body>
 <main>
 <header>
-<h1>Year 7 Exam #4 연습</h1>
+<div class="top"><h1>Year 7 Exam #4 연습</h1><button id="fs">⛶ 전체화면</button></div>
 <p>Paper A + B 전체 문제를 랜덤으로 풀어요. 틀린 문제는 나중에 다시 나오고, 전부 맞혀야 끝나요.</p>
 </header>
 <div class="bar"><div class="track"><div class="fill" id="fill"></div></div><span class="count" id="count">0 / 0</span></div>
@@ -75,7 +77,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 <button class="ghost" data-p="A" aria-pressed="false">Paper A만</button>
 <button class="ghost" data-p="B" aria-pressed="false">Paper B만</button>
 <button class="ghost" id="reset">처음부터 다시</button>
-<button class="ghost" id="fs">전체화면</button>
 </div>
 <button class="ghost" id="fsx" aria-label="전체화면 끄기">✕ 나가기</button>
 <section class="card" id="stage"></section>
