@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1일차 영어 학습지</title>
-<meta name="claude:search" content="초등 2학년과 6학년을 위한 영어 문법 학습지. have·has, have got, was·were를 문제 풀기, 짧은 글 읽기, 요약 고르기, 단어 카드로 문장 만들기, 직접 쓰기로 연습하고 바로 채점한다. 파란 교실 칠판 띠와 노란 포인트의 밝은 워크북 화면.">
+<meta name="claude:search" content="Year 3(초2), Year 7(초6), 성인을 위한 영어 문법 학습지. have·has, have got, was·were를 문제 풀기, 짧은 글 읽기, 요약 고르기, 단어 카드로 문장 만들기, 직접 쓰기로 연습하고 바로 채점한다. 파란 교실 칠판 띠와 노란 포인트의 밝은 워크북 화면.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@600;800&family=Noto+Sans+KR:wght@400;600;700&display=swap">
 <style>
@@ -115,6 +115,7 @@ nav.scroll a.pp{background:var(--blue);color:#fff;border-color:var(--blue)}
    <div class="tabs" role="group" aria-label="반 고르기">
     <button id="t2" type="button" aria-pressed="true">Year 3 (초2)</button>
     <button id="t6" type="button" aria-pressed="false">Year 7 (초6)</button>
+    <button id="ta" type="button" aria-pressed="false">성인</button>
    </div>
    <div class="score"><strong id="scoreTxt">0 / 0</strong><div class="bar" aria-hidden="true"><i id="scoreBar"></i></div><button class="btn ghost" id="reset" type="button" style="color:#fff;border-color:#fff">처음부터</button></div>
   </div>
@@ -327,8 +328,98 @@ const G6 = {
   ] },
  ] };
 
+const GA = {
+ tab: "성인",
+ intro: "성인 · 1일차. 영국식 have got과 have의 차이(소유 vs 행동, 과거형 had), was / were와 there was / there were를 직장·일상 상황으로 연습해요. 오늘의 단어 5개도 익혀요. 1교시 40분, 2교시 40분이에요.",
+ words: [
+  { w: "commute", ko: "통근, 통근하다", ex: "My commute was terrible this morning.", exko: "오늘 아침 출근길이 끔찍했어요." },
+  { w: "appointment", ko: "(병원·업무) 예약, 약속", ex: "I've got a dentist appointment at three.", exko: "3시에 치과 예약이 있어요." },
+  { w: "deadline", ko: "마감 기한", ex: "We haven't got much time before the deadline.", exko: "마감까지 시간이 별로 없어요." },
+  { w: "colleague", ko: "직장 동료", ex: "My colleague wasn't in the office yesterday.", exko: "제 동료는 어제 사무실에 없었어요." },
+  { w: "exhausted", ko: "기진맥진한, 녹초가 된", ex: "We were exhausted after the long meeting.", exko: "긴 회의 후에 우리는 녹초가 됐어요." },
+ ],
+ rules: [
+  { h: "have got은 '소유·상태'에만", p: ["영국 구어에서는 가진 것·가족·병·일정을 말할 때 have got을 아주 많이 써요.", "식사·샤워·회의 같은 '행동'에는 have만: have lunch, have a shower, have a meeting (진행 중이면 I'm having lunch).", "'일정이 잡혀 있다'는 소유처럼 보고 have got 가능: I've got a meeting at ten."], ex: ["She's <b>got</b> two children. = She <b>has</b> two children.", "I <b>have</b> a shower every morning. (got ✗)"] },
+  { h: "부정·질문을 섞지 않기", p: ["have 계열: don't / doesn't have, Do / Does … have?", "have got 계열: haven't / hasn't got, Have / Has … got?", "섞으면 틀려요: Do you have got …? ✗ · I don't have got ✗", "과거는 had / didn't have / Did you have …? (had got으로 소유를 말하지 않아요)"], ex: ["<b>Have</b> you <b>got</b> a minute? No, I <b>haven't</b>.", "<b>Did</b> you <b>have</b> a car in London?"] },
+  { h: "was / were, there was / there were", p: ["I · he · she · it → was / wasn't, you · we · they → were / weren't", "있었다: There was + 단수·셀 수 없는 명사, There were + 복수 명사", "질문: Was / Were + 주어 …? · Were there any …?"], ex: ["<b>There was</b> a lot of traffic.", "<b>Were there</b> any messages for me?"] },
+ ],
+ table: [["", "현재 (have)", "현재 (have got)", "과거"], ["긍정", "I have / she has", "I've got / she's got", "I had / she had"], ["부정", "I don't have / she doesn't have", "I haven't got / she hasn't got", "I didn't have"], ["질문", "Do you have …? / Does she have …?", "Have you got …? / Has she got …?", "Did you have …?"], ["be 과거", "I · he · she · it was", "you · we · they were", "there was / there were"]],
+ secs: [
+  { id: "w", p: 1, min: 6, h: "오늘의 단어 5개", lead: "단어와 예문을 듣고 따라 말해요. 예문 속 have got · was · were도 함께 봐요.", vocab: true, qs: [] },
+  { id: "wq", p: 1, min: 4, h: "단어 뜻 확인", lead: "예문 속 단어의 뜻을 골라요.", qs: [
+   { t: "mc", q: "My commute was terrible this morning.", ko: "commute 의 뜻은?", o: ["회의", "통근", "점심시간"], a: 1, why: "commute = 통근(길)" },
+   { t: "mc", q: "I've got a dentist appointment at three.", ko: "appointment 의 뜻은?", o: ["예약, 약속", "임명", "실망"], a: 0, why: "여기서 appointment = (치과) 예약" },
+   { t: "mc", q: "We haven't got much time before the deadline.", ko: "deadline 의 뜻은?", o: ["출발 시간", "마감 기한", "점심 마감"], a: 1, why: "deadline = 마감 기한" },
+   { t: "mc", q: "We were exhausted after the long meeting.", ko: "exhausted 의 뜻은?", o: ["신이 난", "지루한", "녹초가 된"], a: 2, why: "exhausted = 기진맥진한" },
+  ] },
+  { id: "r", p: 1, min: 6, h: "규칙 정리", lead: "표와 규칙을 읽고, ▶ 예문을 따라 말해요.", rules: true, qs: [] },
+  { id: "s1", p: 1, min: 9, h: "빈칸 채우기: have / have got / had", lead: "빈칸에 들어갈 말을 쓰고 Check를 눌러요. 괄호 안 조건을 지켜요.", qs: [
+   { t: "fi", q: "___ you got a minute?", a: ["have"], why: "have got 질문: Have you got …?" },
+   { t: "fi", q: "Our office ___ got a car park. (부정)", a: ["hasn't", "has not"], why: "office = it → hasn't got" },
+   { t: "fi", q: "\"Does your company have a gym?\" \"Yes, it ___.\"", a: ["does"], why: "Does로 물으면 does로 대답" },
+   { t: "fi", q: "I usually ___ lunch at my desk. (have / have got 중 알맞은 것)", a: ["have"], why: "식사는 행동 → have만 (have got ✗)" },
+   { t: "fi", q: "She ___ a meeting at ten, so she can't talk now. (have got, 줄임형)", a: ["'s got", "’s got", "has got"], why: "예정된 일정은 have got 가능: She's got a meeting." },
+   { t: "fi", q: "We ___ enough chairs for everyone. (not have got)", a: ["haven't got", "have not got"], why: "we → haven't got" },
+   { t: "fi", q: "Last year we ___ an office in Manchester. (have의 과거)", a: ["had"], why: "소유의 과거는 had (had got ✗)" },
+   { t: "fi", q: "\"Has he got your number?\" \"No, he ___.\"", a: ["hasn't", "has not"], why: "Has … got? → No, he hasn't." },
+  ] },
+  { id: "s2", p: 1, min: 7, h: "have got을 쓸 수 있을까?", lead: "자연스러운 쪽을 골라요. '소유·상태'인지 '행동'인지 먼저 생각해요.", qs: [
+   { t: "mc", q: "I ___ a shower every morning.", o: ["have", "'ve got"], a: 0, why: "샤워는 행동 → have" },
+   { t: "mc", q: "She ___ two children.", o: ["has", "'s got", "둘 다 가능"], a: 2, why: "가족은 소유 → 둘 다 가능" },
+   { t: "mc", q: "We ___ a great time at the party last night.", o: ["had", "had got"], a: 0, why: "과거·경험 → had" },
+   { t: "mc", q: "___ a car when you lived in London?", o: ["Did you have", "Had you got"], a: 0, why: "과거 소유 질문은 Did you have …?" },
+   { t: "mc", q: "I can't come. I ___ a terrible cold.", o: ["'ve got", "'m having got"], a: 0, why: "병·증상은 have got 가능 (I've got a cold)" },
+  ] },
+  { id: "s3", p: 1, min: 8, h: "was / were / there was / there were", lead: "알맞은 말을 써요. (2단어 답도 있어요)", qs: [
+   { t: "fi", q: "___ a lot of traffic on the way to work. (2단어)", a: ["there was"], why: "traffic은 셀 수 없음 → There was" },
+   { t: "fi", q: "___ any messages for me while I was out? (2단어)", a: ["were there"], why: "messages(복수) 질문 → Were there …?" },
+   { t: "fi", q: "The trains ___ on time yesterday, so I was late. (부정)", a: ["weren't", "were not"], why: "trains(복수) → weren't" },
+   { t: "fi", q: "\"___ the presentation OK?\" \"Yes, it went really well.\"", a: ["was"], why: "presentation(단수) → Was …?" },
+   { t: "fi", q: "Where ___ you on Friday afternoon?", a: ["were"], why: "you → were" },
+   { t: "fi", q: "I ___ at home when you called. I was at the gym.", a: ["wasn't", "was not"], why: "집에 없었으니 wasn't" },
+  ] },
+  { id: "s4", p: 2, min: 6, h: "틀린 문장 고치기", lead: "올바른 문장을 골라요.", qs: [
+   { t: "mc", q: "Do you have got a pen?", o: ["Do you got a pen?", "Have you got a pen?", "Have you a got pen?"], a: 1, why: "have got 질문은 Have you got …? (또는 Do you have …?)" },
+   { t: "mc", q: "There was three people in the room.", o: ["There were three people in the room.", "There are three people in the room yesterday.", "There was three peoples in the room."], a: 0, why: "people(복수) → There were" },
+   { t: "mc", q: "Did you had a good weekend?", o: ["Did you have a good weekend?", "Had you got a good weekend?", "Did you got a good weekend?"], a: 0, why: "did 뒤에는 동사원형 have" },
+   { t: "mc", q: "She's got lunch at twelve every day.", o: ["She has lunch at twelve every day.", "She's having got lunch at twelve.", "She got lunch at twelve every day."], a: 0, why: "식사(행동)·습관 → has lunch" },
+  ] },
+  { id: "s5", p: 2, min: 14, h: "독해: 동료의 이메일", lead: "이메일을 듣고 두 번 읽어요. 질문에 답한 뒤, 마지막엔 전체 내용을 가장 잘 요약한 문장을 골라요.",
+   story: { title: "Re: Monday's meeting", lines: [
+    "Hi Daniel,",
+    "Sorry I wasn't at the meeting on Monday. My commute was a nightmare: there were no trains because of the strike, and the buses were completely full. By the time I got to the office, I was exhausted and the meeting was over.",
+    "I've got the notes from Priya, so I know the main points. The deadline for the report is now the 15th, and we haven't got much time.",
+    "Have you got any time on Thursday morning? I've got a dentist appointment at eleven, but I'm free from nine to half past ten.",
+    "Also, were the clients happy with the new design? Priya said there were a few questions about the price.",
+    "Thanks, Emma"],
+    ko: "다니엘에게, 월요일 회의에 못 가서 미안해요. 출근길이 악몽이었어요. 파업 때문에 기차가 없었고 버스는 꽉 찼어요. 사무실에 도착했을 땐 녹초였고 회의는 끝나 있었어요. 프리야에게 회의록을 받아서 요점은 알아요. 보고서 마감이 15일로 바뀌었고 시간이 많지 않아요. 목요일 오전에 시간 있어요? 11시에 치과 예약이 있지만 9시부터 10시 반까지는 괜찮아요. 그리고 고객들은 새 디자인을 마음에 들어 했나요? 프리야 말로는 가격에 대해 질문이 몇 개 있었다고 하네요. 고마워요, 엠마" },
+   qs: [
+   { t: "mc", q: "Why wasn't Emma at the meeting?", o: ["She was ill.", "She had travel problems.", "She was with a client."], a: 1, why: "기차가 없고 버스가 꽉 차서 늦었어요 (commute was a nightmare)." },
+   { t: "mc", q: "How does Emma know the main points?", o: ["She has got Priya's notes.", "Daniel phoned her.", "She was at the end of the meeting."], a: 0, why: "I've got the notes from Priya." },
+   { t: "mc", q: "What is the new deadline?", o: ["Thursday", "the 15th", "Monday"], a: 1, why: "The deadline for the report is now the 15th." },
+   { t: "mc", q: "When is Emma free on Thursday?", o: ["from 9 to 10:30", "at 11", "all afternoon"], a: 0, why: "I'm free from nine to half past ten. (11시는 치과)" },
+   { t: "mc", q: "What does Emma want to know about the clients?", o: ["if they were happy with the new design", "if they have got a new office", "if they were late"], a: 0, why: "Were the clients happy with the new design?" },
+   { t: "mc", sum: true, q: "이 이메일을 가장 잘 요약한 문장은?", o: ["Emma was ill on Monday and can't work this week.", "Emma missed Monday's meeting because of travel problems and wants to meet Daniel on Thursday to work on the report before the deadline.", "Daniel has got a dentist appointment on Thursday morning."], a: 1, why: "결석 이유 → 마감 → 목요일 일정 제안, 핵심을 모두 담았어요." },
+  ] },
+  { id: "s6", p: 2, min: 6, h: "문장 만들기", lead: "단어 카드를 순서대로 눌러 문장을 만들어요.", qs: [
+   { t: "sc", w: ["got", "Have", "a minute?", "you"], a: "Have you got a minute?", ko: "잠깐 시간 있어요?" },
+   { t: "sc", w: ["any", "Were", "problems?", "there"], a: "Were there any problems?", ko: "문제가 있었나요?" },
+   { t: "sc", w: ["your", "How", "commute?", "was"], a: "How was your commute?", ko: "출근길은 어땠어요?" },
+   { t: "sc", w: ["hasn't", "got", "The office", "a printer."], a: "The office hasn't got a printer.", ko: "사무실에 프린터가 없어요." },
+  ] },
+  { id: "s7", p: 2, min: 10, h: "영작: 나의 상황", lead: "조건에 맞게 써요. Check를 누르면 조건을 지켰는지 알려 주고 예시 답안을 보여 줘요.", qs: [
+   { t: "wr", q: "동료에게 메시지: 오늘 아침 회의에 늦은 이유를 was 또는 were로 2문장.", need: /\b(was|were)\b/i, needMsg: "was 나 were 를 넣어 써 보세요.", model: "Sorry I was late this morning. There was an accident on the motorway and the traffic was awful." },
+   { t: "wr", q: "요즘 나의 상황: have got 긍정 1문장, 부정 1문장.", need: /\b(i've|i have)\s+got\b/i, need2: /\b(haven'?t|have not)\s+got\b/i, needMsg: "I've got … 와 I haven't got … 를 둘 다 써 보세요.", model: "I've got a lot of work this week. I haven't got time for the gym." },
+   { t: "wr", q: "지난 주말 묘사: There was 와 There were 를 모두 사용.", need: /\bthere\s+was\b/i, need2: /\bthere\s+were\b/i, needMsg: "There was … 와 There were … 를 둘 다 써 보세요.", model: "There was a small market near my flat. There were lots of people, so it was busy." },
+   { t: "wr", q: "일정 잡기: Have you got …? 로 묻고, appointment 나 deadline 을 넣어 이유를 말해요.", need: /\bhave\s+you\s+got\b/i, need2: /\b(appointment|deadline)\b/i, needMsg: "Have you got …? 와 appointment / deadline 을 넣어 써 보세요.", model: "Have you got any time on Friday? I've got an appointment on Thursday, and the deadline is next Monday." },
+  ] },
+  { id: "s8", p: 2, min: 4, h: "단어 받아쓰기", lead: "▶를 눌러 듣고 철자를 써요.", qs: [
+   { t: "sp", w: "commute", ko: "통근" }, { t: "sp", w: "appointment", ko: "예약" }, { t: "sp", w: "deadline", ko: "마감" }, { t: "sp", w: "colleague", ko: "동료" }, { t: "sp", w: "exhausted", ko: "녹초가 된" },
+  ] },
+ ] };
+
 // ---------- state ----------
-const KEY = "ws-2026-12-26";
+const KEY = "ws-2026-12-26" + ((/^#only-([26a])$/.exec(location.hash) || [])[1] ? "-" + location.hash.slice(6) : "");
 let st = { g: "2", a: {} };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.a) st = s; } catch (_) {}
 const hot = self.claude && self.claude.hot;
@@ -336,7 +427,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catc
 if (hot) hot.snapshot(() => st);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const norm = s => String(s).trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").replace(/[.?!]+$/, "");
-const D = () => st.g === "6" ? G6 : G2;
+const D = () => st.g === "6" ? G6 : st.g === "a" ? GA : G2;
 const ans = id => st.a[st.g + ":" + id];
 const setAns = (id, v) => { st.a[st.g + ":" + id] = v; save(); };
 const shuffleOnce = (id, arr) => { const k = id + ":order"; let o = ans(k); if (!o) { o = arr.map((_, i) => i).sort(() => Math.random() - .5); setAns(k, o); } return o.map(i => arr[i]); };
@@ -405,6 +496,7 @@ function render() {
  const d = D();
  document.getElementById("t2").setAttribute("aria-pressed", String(st.g === "2"));
  document.getElementById("t6").setAttribute("aria-pressed", String(st.g === "6"));
+ document.getElementById("ta").setAttribute("aria-pressed", String(st.g === "a"));
  document.getElementById("intro").textContent = d.intro;
  let n = 0;
  const num = new Map(d.secs.map(s => [s.id, ++n]));
@@ -436,6 +528,7 @@ function rerenderQ(id) {
 // ---------- events ----------
 document.getElementById("t2").addEventListener("click", () => { st.g = "2"; save(); render(); scrollTo(0, 0); });
 document.getElementById("t6").addEventListener("click", () => { st.g = "6"; save(); render(); scrollTo(0, 0); });
+document.getElementById("ta").addEventListener("click", () => { st.g = "a"; save(); render(); scrollTo(0, 0); });
 let armed = false;
 document.getElementById("reset").addEventListener("click", e => {
  if (!armed) { armed = true; e.target.textContent = "정말 지울까요?"; setTimeout(() => { armed = false; e.target.textContent = "처음부터"; }, 3000); return; }
@@ -493,7 +586,7 @@ document.getElementById("main").addEventListener("input", e => {
 document.getElementById("main").addEventListener("keydown", e => {
  if (e.key === "Enter" && e.target.matches("input.f")) { const b = e.target.parentNode.querySelector("[data-fi],[data-sp]"); if (b) b.click(); }
 });
-function start(data) { if (data && data.a) st = data; const h = location.hash.slice(1); if (/^[26]-/.test(h)) st.g = h[0]; render(); if (h) { const el = document.getElementById(h); if (el) el.scrollIntoView(); } }
+function start(data) { if (data && data.a) st = data; const h = location.hash.slice(1); const lock = /^only-([26a])$/.exec(h); if (lock) { st.g = lock[1]; ["t2", "t6", "ta"].forEach(id => { if (id !== "t" + lock[1]) document.getElementById(id).hidden = true; }); } else if (/^[26a]-/.test(h)) st.g = h[0]; render(); if (h && !lock) { const el = document.getElementById(h); if (el) el.scrollIntoView(); } }
 if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
 }
 </script>
