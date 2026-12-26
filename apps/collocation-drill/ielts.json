@@ -1,0 +1,4876 @@
+{
+ "title": "아이엘츠 라이팅 만점 비록",
+ "formulas": [
+  {
+   "n": 1,
+   "pattern": "[주장], + -ing 덩어리.",
+   "en": "Many people drive to work, leading to air pollution.",
+   "ko": "많은 사람이 차로 출근해서 대기 오염으로 이어진다."
+  },
+  {
+   "n": 2,
+   "pattern": "This + 동사s 덩어리.",
+   "en": "Cities should build more parks. This improves the quality of life.",
+   "ko": "도시는 공원을 더 지어야 한다. 이는 삶의 질을 높인다."
+  },
+  {
+   "n": 3,
+   "pattern": "... because it + 동사s 덩어리.",
+   "en": "Online learning is popular because it saves time and money.",
+   "ko": "온라인 학습은 시간과 돈을 아껴 주기 때문에 인기가 있다."
+  },
+  {
+   "n": 4,
+   "pattern": "... by + -ing 덩어리. (해결책)",
+   "en": "Governments can tackle this problem by creating jobs in small towns.",
+   "ko": "정부는 작은 도시에 일자리를 만들어 이 문제를 해결할 수 있다."
+  },
+  {
+   "n": 5,
+   "pattern": "[주어] is + 명사 덩어리.",
+   "en": "Some people think space research is a waste of time and resources.",
+   "ko": "어떤 사람들은 우주 연구가 시간과 자원 낭비라고 생각한다."
+  },
+  {
+   "n": 6,
+   "pattern": "Although [부정], [긍정]. (양쪽 다 쓸 때)",
+   "en": "Although tourism raises the cost of living, it creates jobs and boosts the local economy.",
+   "ko": "관광은 생활비를 올리지만, 일자리를 만들고 지역 경제를 살린다."
+  }
+ ],
+ "forms": [
+  [
+   "creating jobs",
+   "-ing · 콤마 뒤, by 뒤"
+  ],
+  [
+   "create jobs",
+   "동사원형 · should, can, to 뒤"
+  ],
+  [
+   "creates jobs",
+   "동사s · This, it 뒤"
+  ]
+ ],
+ "formNote": "긍정 덩어리는 장점·해결 문단에, 부정 덩어리는 단점·문제 문단에 쓴다. [X]에는 문제에 나온 주제를 넣는다.",
+ "groups": [
+  [
+   "sent",
+   "만능 문장 40",
+   "[X]에 주제만 넣으면 어떤 토픽에도 쓰는 문장"
+  ],
+  [
+   "pos",
+   "긍정적 뒷받침 30",
+   "장점·찬성·해결 문단에서 주장 뒤에 붙이는 덩어리"
+  ],
+  [
+   "neg",
+   "부정적 뒷받침 30",
+   "단점·반대·문제 문단에서 주장 뒤에 붙이는 덩어리"
+  ],
+  [
+   "topic",
+   "만능 토픽 12",
+   "토픽별 콜로케이션 10 + 아이디어 문장 8"
+  ],
+  [
+   "word",
+   "단어별 콜로케이션 20",
+   "자주 쓰는 단어 20개의 짝꿍 표현"
+  ],
+  [
+   "task1",
+   "Task 1 콜로케이션 15",
+   "그래프·표·지도·공정 묘사 표현"
+  ]
+ ],
+ "sets": [
+  {
+   "id": "S1",
+   "group": "sent",
+   "title": "만능 문장 01–14",
+   "sub": "도입·추세 · 장점",
+   "items": [
+    {
+     "id": "s01",
+     "en": "[X] has become an essential part of modern life.",
+     "ko": "[X]는 현대 생활에서 빠질 수 없는 부분이 되었다.",
+     "tag": "도입·추세",
+     "kind": "s"
+    },
+    {
+     "id": "s02",
+     "en": "[X] plays an important role in people's lives.",
+     "ko": "[X]는 사람들의 삶에서 중요한 역할을 한다.",
+     "tag": "도입·추세",
+     "kind": "s"
+    },
+    {
+     "id": "s03",
+     "en": "An increasing number of people [동사] these days.",
+     "ko": "요즘 점점 더 많은 사람이 ~한다.",
+     "tag": "도입·추세",
+     "kind": "s"
+    },
+    {
+     "id": "s04",
+     "en": "[X] is one of the most serious problems in many countries.",
+     "ko": "[X]는 많은 나라에서 가장 심각한 문제 중 하나다.",
+     "tag": "도입·추세",
+     "kind": "s"
+    },
+    {
+     "id": "s05",
+     "en": "In the past, people [과거동사], but nowadays this has changed.",
+     "ko": "예전에는 사람들이 ~했지만 요즘은 달라졌다.",
+     "tag": "도입·추세",
+     "kind": "s"
+    },
+    {
+     "id": "s06",
+     "en": "Some people think that [X] is a good thing, while others disagree.",
+     "ko": "[X]를 좋게 보는 사람도 있고 그렇지 않은 사람도 있다.",
+     "tag": "도입·추세",
+     "kind": "s"
+    },
+    {
+     "id": "s07",
+     "en": "The main advantage is that it saves a great deal of time and money.",
+     "ko": "가장 큰 장점은 시간과 돈을 크게 아껴 준다는 것이다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "s08",
+     "en": "It gives people more opportunities to [동사].",
+     "ko": "사람들에게 ~할 기회를 더 많이 준다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "s09",
+     "en": "It makes daily life much more convenient.",
+     "ko": "일상생활을 훨씬 더 편리하게 만든다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "s10",
+     "en": "It helps people develop useful skills for the future.",
+     "ko": "미래에 쓸모 있는 능력을 기르도록 돕는다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "s11",
+     "en": "It has a positive effect on both individuals and society.",
+     "ko": "개인과 사회 모두에 긍정적인 영향을 준다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "s12",
+     "en": "It is a cheap and easy way to [동사].",
+     "ko": "~하는 싸고 쉬운 방법이다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "s13",
+     "en": "It creates jobs and helps the economy grow.",
+     "ko": "일자리를 만들고 경제 성장을 돕는다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "s14",
+     "en": "It helps people save time and enjoy their lives more.",
+     "ko": "시간을 아끼고 삶을 더 즐기도록 돕는다.",
+     "tag": "장점",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "group": "sent",
+   "title": "만능 문장 15–27",
+   "sub": "단점·문제 · 원인",
+   "items": [
+    {
+     "id": "s15",
+     "en": "The main disadvantage is that it can be very expensive.",
+     "ko": "가장 큰 단점은 비용이 많이 들 수 있다는 것이다.",
+     "tag": "단점·문제",
+     "kind": "s"
+    },
+    {
+     "id": "s16",
+     "en": "It has a negative effect on people's health.",
+     "ko": "사람들의 건강에 부정적인 영향을 준다.",
+     "tag": "단점·문제",
+     "kind": "s"
+    },
+    {
+     "id": "s17",
+     "en": "People may become too dependent on [X].",
+     "ko": "사람들이 [X]에 지나치게 의존하게 될 수 있다.",
+     "tag": "단점·문제",
+     "kind": "s"
+    },
+    {
+     "id": "s18",
+     "en": "It puts a lot of pressure on families and young people.",
+     "ko": "가족과 젊은 사람들에게 큰 부담을 준다.",
+     "tag": "단점·문제",
+     "kind": "s"
+    },
+    {
+     "id": "s19",
+     "en": "In the long run, this can lead to serious problems.",
+     "ko": "장기적으로 이는 심각한 문제로 이어질 수 있다.",
+     "tag": "단점·문제",
+     "kind": "s"
+    },
+    {
+     "id": "s20",
+     "en": "Not everyone can afford it, so it is unfair to poor people.",
+     "ko": "누구나 감당할 수 있는 것은 아니어서 가난한 사람에게 불공평하다.",
+     "tag": "단점·문제",
+     "kind": "s"
+    },
+    {
+     "id": "s21",
+     "en": "It can cause stress and health problems.",
+     "ko": "스트레스와 건강 문제를 일으킬 수 있다.",
+     "tag": "단점·문제",
+     "kind": "s"
+    },
+    {
+     "id": "s22",
+     "en": "It takes a lot of time and energy.",
+     "ko": "시간과 에너지가 많이 든다.",
+     "tag": "단점·문제",
+     "kind": "s"
+    },
+    {
+     "id": "s23",
+     "en": "The main reason for this is that people are busier than in the past.",
+     "ko": "주된 이유는 사람들이 예전보다 바빠졌기 때문이다.",
+     "tag": "원인",
+     "kind": "s"
+    },
+    {
+     "id": "s24",
+     "en": "This is mainly because of a lack of money, time or education.",
+     "ko": "이는 주로 돈, 시간 또는 교육의 부족 때문이다.",
+     "tag": "원인",
+     "kind": "s"
+    },
+    {
+     "id": "s25",
+     "en": "Another reason is that [X] is cheap and easy to get.",
+     "ko": "또 다른 이유는 [X]가 싸고 구하기 쉽기 때문이다.",
+     "tag": "원인",
+     "kind": "s"
+    },
+    {
+     "id": "s26",
+     "en": "Many people do not know how serious the problem is.",
+     "ko": "많은 사람이 문제가 얼마나 심각한지 모른다.",
+     "tag": "원인",
+     "kind": "s"
+    },
+    {
+     "id": "s27",
+     "en": "People want to save time and money.",
+     "ko": "사람들은 시간과 돈을 아끼고 싶어 한다.",
+     "tag": "원인",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "group": "sent",
+   "title": "만능 문장 28–40",
+   "sub": "해결 · 결과·예시·양보 · 결론",
+   "items": [
+    {
+     "id": "s28",
+     "en": "Governments should spend more money on [X].",
+     "ko": "정부는 [X]에 더 많은 돈을 써야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "s29",
+     "en": "Stricter laws should be introduced to solve this problem.",
+     "ko": "이 문제를 해결하려면 더 엄격한 법을 도입해야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "s30",
+     "en": "Schools should teach children about [X] from an early age.",
+     "ko": "학교는 어릴 때부터 아이들에게 [X]를 가르쳐야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "s31",
+     "en": "Individuals should also take responsibility for their own actions.",
+     "ko": "개인도 자신의 행동에 책임을 져야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "s32",
+     "en": "The media can raise public awareness of this issue.",
+     "ko": "언론은 이 문제에 대한 대중의 인식을 높일 수 있다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "s33",
+     "en": "The best way to solve this problem is to educate people.",
+     "ko": "이 문제를 해결하는 가장 좋은 방법은 사람들을 교육하는 것이다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "s34",
+     "en": "As a result, more and more people [동사].",
+     "ko": "그 결과 점점 더 많은 사람이 ~한다.",
+     "tag": "결과·예시·양보",
+     "kind": "s"
+    },
+    {
+     "id": "s35",
+     "en": "For example, in my country, many people [동사].",
+     "ko": "예를 들어 우리나라에서는 많은 사람이 ~한다.",
+     "tag": "결과·예시·양보",
+     "kind": "s"
+    },
+    {
+     "id": "s36",
+     "en": "This is especially true for young people in big cities.",
+     "ko": "이는 특히 대도시의 젊은 사람들에게 해당한다.",
+     "tag": "결과·예시·양보",
+     "kind": "s"
+    },
+    {
+     "id": "s37",
+     "en": "Without [X], life would be much more difficult.",
+     "ko": "[X]가 없다면 삶은 훨씬 더 힘들 것이다.",
+     "tag": "결과·예시·양보",
+     "kind": "s"
+    },
+    {
+     "id": "s38",
+     "en": "Although there are some disadvantages, I believe the benefits are greater.",
+     "ko": "단점이 몇 가지 있지만 장점이 더 크다고 생각한다.",
+     "tag": "결과·예시·양보",
+     "kind": "s"
+    },
+    {
+     "id": "s39",
+     "en": "It benefits not only individuals but also society as a whole.",
+     "ko": "개인뿐 아니라 사회 전체에 이롭다.",
+     "tag": "결론",
+     "kind": "s"
+    },
+    {
+     "id": "s40",
+     "en": "In conclusion, I believe that [X] does more good than harm.",
+     "ko": "결론적으로 [X]는 해보다 득이 더 많다고 생각한다.",
+     "tag": "결론",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "P1",
+   "group": "pos",
+   "title": "긍정 덩어리 1",
+   "sub": "경제·돈 · 개인·능력",
+   "items": [
+    {
+     "id": "p01",
+     "en": "creating more jobs for local people",
+     "ko": "지역 주민에게 일자리를 더 만든다",
+     "tag": "경제·돈",
+     "kind": "c"
+    },
+    {
+     "id": "p02",
+     "en": "boosting the local economy and tourism",
+     "ko": "지역 경제와 관광을 살린다",
+     "tag": "경제·돈",
+     "kind": "c"
+    },
+    {
+     "id": "p03",
+     "en": "saving people a great deal of time and money",
+     "ko": "시간과 돈을 크게 아껴 준다",
+     "tag": "경제·돈",
+     "kind": "c"
+    },
+    {
+     "id": "p04",
+     "en": "leading to advancements in technology",
+     "ko": "기술 발전으로 이어진다",
+     "tag": "경제·돈",
+     "kind": "c"
+    },
+    {
+     "id": "p05",
+     "en": "reducing the cost of living for families",
+     "ko": "가계의 생활비를 줄인다",
+     "tag": "경제·돈",
+     "kind": "c"
+    },
+    {
+     "id": "p06",
+     "en": "helping small businesses to grow",
+     "ko": "작은 사업체의 성장을 돕는다",
+     "tag": "경제·돈",
+     "kind": "c"
+    },
+    {
+     "id": "p07",
+     "en": "attracting more visitors to the area",
+     "ko": "지역에 방문객을 더 끌어온다",
+     "tag": "경제·돈",
+     "kind": "c"
+    },
+    {
+     "id": "p08",
+     "en": "developing practical skills for the future",
+     "ko": "미래에 필요한 실용 기술을 기른다",
+     "tag": "개인·능력",
+     "kind": "c"
+    },
+    {
+     "id": "p09",
+     "en": "improving job prospects after graduation",
+     "ko": "졸업 후 취업 전망을 높인다",
+     "tag": "개인·능력",
+     "kind": "c"
+    },
+    {
+     "id": "p10",
+     "en": "broadening people's horizons",
+     "ko": "시야를 넓힌다",
+     "tag": "개인·능력",
+     "kind": "c"
+    },
+    {
+     "id": "p11",
+     "en": "building confidence and independence",
+     "ko": "자신감과 독립심을 키운다",
+     "tag": "개인·능력",
+     "kind": "c"
+    },
+    {
+     "id": "p12",
+     "en": "giving people more opportunities to learn",
+     "ko": "배울 기회를 더 많이 준다",
+     "tag": "개인·능력",
+     "kind": "c"
+    },
+    {
+     "id": "p13",
+     "en": "helping people make better decisions",
+     "ko": "더 나은 결정을 내리도록 돕는다",
+     "tag": "개인·능력",
+     "kind": "c"
+    },
+    {
+     "id": "p14",
+     "en": "encouraging people to work harder",
+     "ko": "더 열심히 일하도록 북돋운다",
+     "tag": "개인·능력",
+     "kind": "c"
+    },
+    {
+     "id": "p15",
+     "en": "teaching children how to work in a team",
+     "ko": "아이들에게 협동하는 법을 가르친다",
+     "tag": "개인·능력",
+     "kind": "c"
+    },
+    {
+     "id": "px11",
+     "en": "Tourism is important for small towns, creating more jobs for local people.",
+     "ko": "관광은 작은 도시에 중요하며, 지역 주민에게 일자리를 더 만든다.",
+     "tag": "예문",
+     "kind": "s"
+    },
+    {
+     "id": "px12",
+     "en": "Students should do part-time jobs, developing practical skills for the future.",
+     "ko": "학생은 아르바이트를 하며 미래에 필요한 실용 기술을 길러야 한다.",
+     "tag": "예문",
+     "kind": "s"
+    },
+    {
+     "id": "px13",
+     "en": "Online shopping is popular because it saves people a great deal of time and money.",
+     "ko": "온라인 쇼핑은 시간과 돈을 크게 아껴 주기 때문에 인기가 있다.",
+     "tag": "예문",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "group": "pos",
+   "title": "긍정 덩어리 2",
+   "sub": "건강·삶 · 사회·환경",
+   "items": [
+    {
+     "id": "p16",
+     "en": "improving both physical and mental health",
+     "ko": "신체와 정신 건강을 모두 좋게 한다",
+     "tag": "건강·삶",
+     "kind": "c"
+    },
+    {
+     "id": "p17",
+     "en": "reducing stress and anxiety in daily life",
+     "ko": "일상의 스트레스와 불안을 줄인다",
+     "tag": "건강·삶",
+     "kind": "c"
+    },
+    {
+     "id": "p18",
+     "en": "improving the quality of life",
+     "ko": "삶의 질을 높인다",
+     "tag": "건강·삶",
+     "kind": "c"
+    },
+    {
+     "id": "p19",
+     "en": "making daily life much more convenient",
+     "ko": "일상을 훨씬 편리하게 한다",
+     "tag": "건강·삶",
+     "kind": "c"
+    },
+    {
+     "id": "p20",
+     "en": "helping people stay fit and healthy",
+     "ko": "건강한 몸을 유지하도록 돕는다",
+     "tag": "건강·삶",
+     "kind": "c"
+    },
+    {
+     "id": "p21",
+     "en": "strengthening family bonds",
+     "ko": "가족 유대를 강하게 한다",
+     "tag": "건강·삶",
+     "kind": "c"
+    },
+    {
+     "id": "p22",
+     "en": "giving people more free time to relax",
+     "ko": "쉴 수 있는 여가 시간을 더 준다",
+     "tag": "건강·삶",
+     "kind": "c"
+    },
+    {
+     "id": "p23",
+     "en": "protecting the environment for future generations",
+     "ko": "미래 세대를 위해 환경을 보호한다",
+     "tag": "사회·환경",
+     "kind": "c"
+    },
+    {
+     "id": "p24",
+     "en": "reducing air pollution in big cities",
+     "ko": "대도시의 대기 오염을 줄인다",
+     "tag": "사회·환경",
+     "kind": "c"
+    },
+    {
+     "id": "p25",
+     "en": "building a strong sense of community",
+     "ko": "강한 공동체 의식을 만든다",
+     "tag": "사회·환경",
+     "kind": "c"
+    },
+    {
+     "id": "p26",
+     "en": "reducing the gap between rich and poor",
+     "ko": "빈부 격차를 줄인다",
+     "tag": "사회·환경",
+     "kind": "c"
+    },
+    {
+     "id": "p27",
+     "en": "making society safer for everyone",
+     "ko": "모두에게 더 안전한 사회를 만든다",
+     "tag": "사회·환경",
+     "kind": "c"
+    },
+    {
+     "id": "p28",
+     "en": "giving everyone an equal chance to succeed",
+     "ko": "모두에게 성공할 동등한 기회를 준다",
+     "tag": "사회·환경",
+     "kind": "c"
+    },
+    {
+     "id": "p29",
+     "en": "keeping traditional culture alive",
+     "ko": "전통문화를 지킨다",
+     "tag": "사회·환경",
+     "kind": "c"
+    },
+    {
+     "id": "p30",
+     "en": "benefiting society as a whole",
+     "ko": "사회 전체에 이롭다",
+     "tag": "사회·환경",
+     "kind": "c"
+    },
+    {
+     "id": "px21",
+     "en": "Governments should invest in public transport, reducing air pollution in big cities.",
+     "ko": "정부는 대중교통에 투자해 대도시의 대기 오염을 줄여야 한다.",
+     "tag": "예문",
+     "kind": "s"
+    },
+    {
+     "id": "px22",
+     "en": "Regular exercise is important, improving both physical and mental health.",
+     "ko": "규칙적인 운동은 중요하며, 신체와 정신 건강을 모두 좋게 한다.",
+     "tag": "예문",
+     "kind": "s"
+    },
+    {
+     "id": "px23",
+     "en": "Free education is fair because it gives everyone an equal chance to succeed.",
+     "ko": "무상 교육은 모두에게 성공할 동등한 기회를 주기 때문에 공정하다.",
+     "tag": "예문",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "N1",
+   "group": "neg",
+   "title": "부정 덩어리 1",
+   "sub": "환경 · 돈·경제",
+   "items": [
+    {
+     "id": "n01",
+     "en": "leading to air and water pollution",
+     "ko": "대기·수질 오염으로 이어진다",
+     "tag": "환경",
+     "kind": "c"
+    },
+    {
+     "id": "n02",
+     "en": "leading to climate change and global warming",
+     "ko": "기후 변화와 지구 온난화로 이어진다",
+     "tag": "환경",
+     "kind": "c"
+    },
+    {
+     "id": "n03",
+     "en": "leading to other environmental issues",
+     "ko": "다른 환경 문제로 이어진다",
+     "tag": "환경",
+     "kind": "c"
+    },
+    {
+     "id": "n04",
+     "en": "destroying forests and natural habitats",
+     "ko": "숲과 자연 서식지를 파괴한다",
+     "tag": "환경",
+     "kind": "c"
+    },
+    {
+     "id": "n05",
+     "en": "producing a large amount of waste",
+     "ko": "많은 양의 쓰레기를 만든다",
+     "tag": "환경",
+     "kind": "c"
+    },
+    {
+     "id": "n06",
+     "en": "using up natural resources",
+     "ko": "천연자원을 고갈시킨다",
+     "tag": "환경",
+     "kind": "c"
+    },
+    {
+     "id": "n07",
+     "en": "a waste of time and resources",
+     "ko": "시간과 자원 낭비",
+     "tag": "돈·경제",
+     "kind": "c"
+    },
+    {
+     "id": "n08",
+     "en": "a waste of taxpayers' money",
+     "ko": "세금 낭비",
+     "tag": "돈·경제",
+     "kind": "c"
+    },
+    {
+     "id": "n09",
+     "en": "putting financial pressure on families",
+     "ko": "가계에 경제적 부담을 준다",
+     "tag": "돈·경제",
+     "kind": "c"
+    },
+    {
+     "id": "n10",
+     "en": "raising the cost of living in cities",
+     "ko": "도시의 생활비를 올린다",
+     "tag": "돈·경제",
+     "kind": "c"
+    },
+    {
+     "id": "n11",
+     "en": "leading to higher unemployment",
+     "ko": "실업 증가로 이어진다",
+     "tag": "돈·경제",
+     "kind": "c"
+    },
+    {
+     "id": "n12",
+     "en": "widening the gap between rich and poor",
+     "ko": "빈부 격차를 벌린다",
+     "tag": "돈·경제",
+     "kind": "c"
+    },
+    {
+     "id": "n13",
+     "en": "being too expensive for ordinary people",
+     "ko": "평범한 사람들에게 너무 비싸다",
+     "tag": "돈·경제",
+     "kind": "c"
+    },
+    {
+     "id": "nx11",
+     "en": "Factories burn coal and oil, leading to climate change and global warming.",
+     "ko": "공장이 석탄과 석유를 태워 기후 변화와 지구 온난화로 이어진다.",
+     "tag": "예문",
+     "kind": "s"
+    },
+    {
+     "id": "nx12",
+     "en": "House prices are rising in big cities, putting financial pressure on families.",
+     "ko": "대도시 집값이 올라 가계에 경제적 부담을 준다.",
+     "tag": "예문",
+     "kind": "s"
+    },
+    {
+     "id": "nx13",
+     "en": "Some people think space research is a waste of taxpayers' money.",
+     "ko": "어떤 사람들은 우주 연구가 세금 낭비라고 생각한다.",
+     "tag": "예문",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "N2",
+   "group": "neg",
+   "title": "부정 덩어리 2",
+   "sub": "건강·마음 · 사회·관계",
+   "items": [
+    {
+     "id": "n14",
+     "en": "causing anxiety and frustration",
+     "ko": "불안과 좌절을 일으킨다",
+     "tag": "건강·마음",
+     "kind": "c"
+    },
+    {
+     "id": "n15",
+     "en": "causing stress and serious health problems",
+     "ko": "스트레스와 심각한 건강 문제를 일으킨다",
+     "tag": "건강·마음",
+     "kind": "c"
+    },
+    {
+     "id": "n16",
+     "en": "leading to obesity and heart disease",
+     "ko": "비만과 심장병으로 이어진다",
+     "tag": "건강·마음",
+     "kind": "c"
+    },
+    {
+     "id": "n17",
+     "en": "leading to addiction to phones and games",
+     "ko": "휴대폰·게임 중독으로 이어진다",
+     "tag": "건강·마음",
+     "kind": "c"
+    },
+    {
+     "id": "n18",
+     "en": "leading to a lack of sleep and exercise",
+     "ko": "수면과 운동 부족으로 이어진다",
+     "tag": "건강·마음",
+     "kind": "c"
+    },
+    {
+     "id": "n19",
+     "en": "making people lazy and less active",
+     "ko": "사람들을 게으르고 덜 움직이게 만든다",
+     "tag": "건강·마음",
+     "kind": "c"
+    },
+    {
+     "id": "n20",
+     "en": "harming children's development",
+     "ko": "아이의 발달을 해친다",
+     "tag": "건강·마음",
+     "kind": "c"
+    },
+    {
+     "id": "n21",
+     "en": "leading to loneliness and social isolation",
+     "ko": "외로움과 사회적 고립으로 이어진다",
+     "tag": "사회·관계",
+     "kind": "c"
+    },
+    {
+     "id": "n22",
+     "en": "damaging relationships with family and friends",
+     "ko": "가족·친구와의 관계를 해친다",
+     "tag": "사회·관계",
+     "kind": "c"
+    },
+    {
+     "id": "n23",
+     "en": "increasing the crime rate",
+     "ko": "범죄율을 높인다",
+     "tag": "사회·관계",
+     "kind": "c"
+    },
+    {
+     "id": "n24",
+     "en": "putting pressure on public services",
+     "ko": "공공 서비스에 부담을 준다",
+     "tag": "사회·관계",
+     "kind": "c"
+    },
+    {
+     "id": "n25",
+     "en": "leading to the loss of traditional culture",
+     "ko": "전통문화의 상실로 이어진다",
+     "tag": "사회·관계",
+     "kind": "c"
+    },
+    {
+     "id": "n26",
+     "en": "reducing face-to-face communication",
+     "ko": "대면 소통을 줄인다",
+     "tag": "사회·관계",
+     "kind": "c"
+    },
+    {
+     "id": "n27",
+     "en": "making people too dependent on technology",
+     "ko": "기술에 지나치게 의존하게 만든다",
+     "tag": "사회·관계",
+     "kind": "c"
+    },
+    {
+     "id": "n28",
+     "en": "lowering students' academic performance",
+     "ko": "학생의 학업 성취를 떨어뜨린다",
+     "tag": "사회·관계",
+     "kind": "c"
+    },
+    {
+     "id": "n29",
+     "en": "taking jobs away from local people",
+     "ko": "지역 주민의 일자리를 빼앗는다",
+     "tag": "사회·관계",
+     "kind": "c"
+    },
+    {
+     "id": "n30",
+     "en": "causing traffic congestion and noise",
+     "ko": "교통 체증과 소음을 일으킨다",
+     "tag": "사회·관계",
+     "kind": "c"
+    },
+    {
+     "id": "nx21",
+     "en": "Students use their phones late at night, leading to a lack of sleep and exercise.",
+     "ko": "학생들이 밤늦게 휴대폰을 써서 수면과 운동 부족으로 이어진다.",
+     "tag": "예문",
+     "kind": "s"
+    },
+    {
+     "id": "nx22",
+     "en": "More people are moving to cities, causing traffic congestion and noise.",
+     "ko": "더 많은 사람이 도시로 이주해 교통 체증과 소음을 일으킨다.",
+     "tag": "예문",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "T01",
+   "group": "topic",
+   "title": "01 환경·오염",
+   "sub": "Environment",
+   "items": [
+    {
+     "id": "t01c01",
+     "en": "air pollution and water pollution",
+     "ko": "대기 오염과 수질 오염",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t01c02",
+     "en": "cause serious damage to the environment",
+     "ko": "환경에 심각한 피해를 주다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t01c03",
+     "en": "climate change and global warming",
+     "ko": "기후 변화와 지구 온난화",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t01c04",
+     "en": "cut down trees",
+     "ko": "나무를 베다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t01c05",
+     "en": "throw away plastic waste",
+     "ko": "플라스틱 쓰레기를 버리다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t01c06",
+     "en": "use public transport instead of cars",
+     "ko": "차 대신 대중교통을 이용하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t01c07",
+     "en": "recycle paper, glass and plastic",
+     "ko": "종이·유리·플라스틱을 재활용하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t01c08",
+     "en": "save energy and water",
+     "ko": "에너지와 물을 아끼다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t01c09",
+     "en": "clean energy such as solar and wind power",
+     "ko": "태양광·풍력 같은 청정에너지",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t01c10",
+     "en": "protect the environment for future generations",
+     "ko": "미래 세대를 위해 환경을 보호하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t01i01",
+     "en": "Cars and factories are the main causes of air pollution.",
+     "ko": "자동차와 공장이 대기 오염의 주된 원인이다.",
+     "tag": "원인",
+     "kind": "s"
+    },
+    {
+     "id": "t01i02",
+     "en": "People throw away too much plastic, which pollutes rivers and oceans.",
+     "ko": "사람들이 플라스틱을 너무 많이 버려 강과 바다를 오염시킨다.",
+     "tag": "원인",
+     "kind": "s"
+    },
+    {
+     "id": "t01i03",
+     "en": "Air pollution causes serious health problems, especially for children and elderly people.",
+     "ko": "대기 오염은 특히 아이와 노인에게 심각한 건강 문제를 일으킨다.",
+     "tag": "문제",
+     "kind": "s"
+    },
+    {
+     "id": "t01i04",
+     "en": "Many people know about the problem, but they do not change their habits.",
+     "ko": "많은 사람이 문제를 알지만 습관을 바꾸지 않는다.",
+     "tag": "문제",
+     "kind": "s"
+    },
+    {
+     "id": "t01i05",
+     "en": "Governments should invest in clean energy such as solar and wind power.",
+     "ko": "정부는 태양광·풍력 같은 청정에너지에 투자해야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t01i06",
+     "en": "People can help by recycling, saving energy and using public transport.",
+     "ko": "사람들은 재활용, 에너지 절약, 대중교통 이용으로 도울 수 있다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t01i07",
+     "en": "Schools should teach children how to protect the environment from an early age.",
+     "ko": "학교는 어릴 때부터 환경을 보호하는 법을 가르쳐야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t01i08",
+     "en": "If everyone makes small changes, the environment will be much cleaner in the future.",
+     "ko": "모두가 작은 변화를 실천하면 미래의 환경은 훨씬 깨끗해질 것이다.",
+     "tag": "긍정",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "T02",
+   "group": "topic",
+   "title": "02 교육",
+   "sub": "Education",
+   "items": [
+    {
+     "id": "t02c01",
+     "en": "receive a good education",
+     "ko": "좋은 교육을 받다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t02c02",
+     "en": "get good grades",
+     "ko": "좋은 성적을 받다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t02c03",
+     "en": "go to university",
+     "ko": "대학에 가다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t02c04",
+     "en": "learn practical skills",
+     "ko": "실용 기술을 배우다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t02c05",
+     "en": "find a good job after graduation",
+     "ko": "졸업 후 좋은 직장을 구하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t02c06",
+     "en": "study online at home",
+     "ko": "집에서 온라인으로 공부하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t02c07",
+     "en": "be under pressure from exams",
+     "ko": "시험 압박을 받다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t02c08",
+     "en": "pay high tuition fees",
+     "ko": "비싼 등록금을 내다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t02c09",
+     "en": "work in a team",
+     "ko": "팀으로 협력하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t02c10",
+     "en": "think for themselves",
+     "ko": "스스로 생각하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t02i01",
+     "en": "A good education helps people find a good job and earn more money.",
+     "ko": "좋은 교육은 좋은 직장을 구하고 돈을 더 벌게 해 준다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t02i02",
+     "en": "Students learn not only knowledge but also how to work with other people.",
+     "ko": "학생은 지식뿐 아니라 다른 사람과 협력하는 법도 배운다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t02i03",
+     "en": "Online courses are cheap and flexible, so people can study at any time.",
+     "ko": "온라인 수업은 싸고 유연해서 언제든 공부할 수 있다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t02i04",
+     "en": "Too many exams put students under a lot of pressure.",
+     "ko": "시험이 너무 많으면 학생이 큰 압박을 받는다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t02i05",
+     "en": "Students who study only online have less contact with teachers and friends.",
+     "ko": "온라인으로만 공부하는 학생은 교사·친구와 접촉이 적다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t02i06",
+     "en": "Many poor families cannot afford high tuition fees.",
+     "ko": "많은 가난한 가정은 비싼 등록금을 감당할 수 없다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t02i07",
+     "en": "Schools should teach practical skills such as cooking and managing money.",
+     "ko": "학교는 요리나 돈 관리 같은 실용 기술을 가르쳐야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t02i08",
+     "en": "Governments should make education free for children from poor families.",
+     "ko": "정부는 가난한 가정의 아이에게 교육을 무료로 제공해야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "T03",
+   "group": "topic",
+   "title": "03 기술·인터넷·SNS",
+   "sub": "Technology",
+   "items": [
+    {
+     "id": "t03c01",
+     "en": "use the internet every day",
+     "ko": "매일 인터넷을 쓰다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t03c02",
+     "en": "find information quickly and easily",
+     "ko": "정보를 빠르고 쉽게 찾다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t03c03",
+     "en": "keep in touch with friends and family",
+     "ko": "친구·가족과 연락을 유지하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t03c04",
+     "en": "spend too much time on social media",
+     "ko": "SNS에 시간을 너무 많이 쓰다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t03c05",
+     "en": "become addicted to phones",
+     "ko": "휴대폰에 중독되다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t03c06",
+     "en": "talk face to face",
+     "ko": "얼굴을 보고 대화하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t03c07",
+     "en": "work and study from home",
+     "ko": "집에서 일하고 공부하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t03c08",
+     "en": "share personal information online",
+     "ko": "온라인에 개인 정보를 올리다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t03c09",
+     "en": "replace workers with machines",
+     "ko": "노동자를 기계로 대체하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t03c10",
+     "en": "learn new skills",
+     "ko": "새로운 기술을 배우다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t03i01",
+     "en": "Thanks to the internet, people can find information quickly and easily.",
+     "ko": "인터넷 덕분에 정보를 빠르고 쉽게 찾을 수 있다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t03i02",
+     "en": "People can keep in touch with friends and family who live far away.",
+     "ko": "멀리 사는 친구·가족과 연락을 유지할 수 있다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t03i03",
+     "en": "Technology saves a lot of time because people can work, study and shop at home.",
+     "ko": "집에서 일하고 공부하고 쇼핑할 수 있어 시간이 많이 절약된다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t03i04",
+     "en": "Many young people spend too much time on social media and become addicted.",
+     "ko": "많은 젊은이가 SNS에 시간을 너무 많이 쓰고 중독된다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t03i05",
+     "en": "People talk face to face less often, so many of them feel lonely.",
+     "ko": "얼굴을 보고 대화하는 일이 줄어 많은 사람이 외로움을 느낀다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t03i06",
+     "en": "Some workers may lose their jobs because machines can do their work.",
+     "ko": "기계가 일을 대신할 수 있어 일부 노동자는 일자리를 잃을 수 있다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t03i07",
+     "en": "Parents should limit the time their children spend on phones.",
+     "ko": "부모는 자녀가 휴대폰에 쓰는 시간을 제한해야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t03i08",
+     "en": "People need to keep learning new skills to find jobs in the future.",
+     "ko": "미래에 일자리를 구하려면 새로운 기술을 계속 배워야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "T04",
+   "group": "topic",
+   "title": "04 건강",
+   "sub": "Health",
+   "items": [
+    {
+     "id": "t04c01",
+     "en": "eat healthy food",
+     "ko": "건강한 음식을 먹다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t04c02",
+     "en": "eat too much fast food",
+     "ko": "패스트푸드를 너무 많이 먹다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t04c03",
+     "en": "do regular exercise",
+     "ko": "규칙적으로 운동하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t04c04",
+     "en": "sit at a desk all day",
+     "ko": "하루 종일 책상에 앉아 있다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t04c05",
+     "en": "gain weight",
+     "ko": "살이 찌다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t04c06",
+     "en": "get enough sleep",
+     "ko": "잠을 충분히 자다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t04c07",
+     "en": "feel tired and stressed",
+     "ko": "피곤하고 스트레스를 받다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t04c08",
+     "en": "health problems such as obesity",
+     "ko": "비만 같은 건강 문제",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t04c09",
+     "en": "stay fit and healthy",
+     "ko": "건강한 몸을 유지하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t04c10",
+     "en": "build parks and sports centres",
+     "ko": "공원과 체육 시설을 짓다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t04i01",
+     "en": "Many people eat fast food because it is cheap and quick.",
+     "ko": "많은 사람이 싸고 빠르다는 이유로 패스트푸드를 먹는다.",
+     "tag": "원인",
+     "kind": "s"
+    },
+    {
+     "id": "t04i02",
+     "en": "People sit at a desk all day and do not get enough exercise.",
+     "ko": "사람들은 하루 종일 책상에 앉아 있고 운동이 부족하다.",
+     "tag": "원인",
+     "kind": "s"
+    },
+    {
+     "id": "t04i03",
+     "en": "As a result, more and more people gain weight and have health problems.",
+     "ko": "그 결과 점점 더 많은 사람이 살이 찌고 건강 문제를 겪는다.",
+     "tag": "문제",
+     "kind": "s"
+    },
+    {
+     "id": "t04i04",
+     "en": "Regular exercise keeps people healthy and helps them feel less stressed.",
+     "ko": "규칙적인 운동은 건강을 지키고 스트레스를 덜 느끼게 한다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t04i05",
+     "en": "Healthy people can work better and enjoy their lives more.",
+     "ko": "건강한 사람은 일을 더 잘하고 삶을 더 즐길 수 있다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t04i06",
+     "en": "Schools should teach children about healthy food and give them more time for sports.",
+     "ko": "학교는 건강한 음식을 가르치고 운동 시간을 더 줘야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t04i07",
+     "en": "Governments could build more parks and sports centres in every area.",
+     "ko": "정부는 지역마다 공원과 체육 시설을 더 지을 수 있다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t04i08",
+     "en": "People should take responsibility for their own health by eating well and exercising.",
+     "ko": "사람들은 잘 먹고 운동하며 자신의 건강을 스스로 책임져야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "T05",
+   "group": "topic",
+   "title": "05 도시·교통·주거",
+   "sub": "City life",
+   "items": [
+    {
+     "id": "t05c01",
+     "en": "move to big cities",
+     "ko": "대도시로 이주하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t05c02",
+     "en": "find a better job",
+     "ko": "더 좋은 일자리를 구하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t05c03",
+     "en": "traffic jams during rush hour",
+     "ko": "출퇴근 시간의 교통 체증",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t05c04",
+     "en": "crowded buses and trains",
+     "ko": "붐비는 버스와 기차",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t05c05",
+     "en": "high house prices",
+     "ko": "비싼 집값",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t05c06",
+     "en": "the cost of living",
+     "ko": "생활비",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t05c07",
+     "en": "build more cheap houses",
+     "ko": "저렴한 집을 더 짓다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t05c08",
+     "en": "improve public transport",
+     "ko": "대중교통을 개선하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t05c09",
+     "en": "live in the countryside",
+     "ko": "시골에 살다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t05c10",
+     "en": "noise and air pollution",
+     "ko": "소음과 대기 오염",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t05i01",
+     "en": "Many people move to big cities to find better jobs and schools.",
+     "ko": "많은 사람이 더 좋은 일자리와 학교를 찾아 대도시로 이주한다.",
+     "tag": "원인",
+     "kind": "s"
+    },
+    {
+     "id": "t05i02",
+     "en": "Cities have more jobs, shops, hospitals and things to do.",
+     "ko": "도시에는 일자리, 상점, 병원, 할 거리가 더 많다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t05i03",
+     "en": "Because of this, cities become crowded and house prices go up.",
+     "ko": "이 때문에 도시는 붐비고 집값이 오른다.",
+     "tag": "문제",
+     "kind": "s"
+    },
+    {
+     "id": "t05i04",
+     "en": "There are too many cars on the road, which causes traffic jams and air pollution.",
+     "ko": "도로에 차가 너무 많아 교통 체증과 대기 오염이 생긴다.",
+     "tag": "문제",
+     "kind": "s"
+    },
+    {
+     "id": "t05i05",
+     "en": "Life in a big city is expensive and stressful for many people.",
+     "ko": "대도시 생활은 많은 사람에게 비싸고 스트레스가 많다.",
+     "tag": "문제",
+     "kind": "s"
+    },
+    {
+     "id": "t05i06",
+     "en": "Governments should build more cheap houses and improve public transport.",
+     "ko": "정부는 저렴한 집을 더 짓고 대중교통을 개선해야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t05i07",
+     "en": "Creating jobs in small towns would help people stay there.",
+     "ko": "작은 도시에 일자리를 만들면 사람들이 그곳에 머물 수 있다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t05i08",
+     "en": "People should use buses, trains or bicycles instead of driving.",
+     "ko": "운전하는 대신 버스, 기차, 자전거를 이용해야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "T06",
+   "group": "topic",
+   "title": "06 일·직업",
+   "sub": "Work",
+   "items": [
+    {
+     "id": "t06c01",
+     "en": "earn a high salary",
+     "ko": "높은 급여를 받다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t06c02",
+     "en": "enjoy their job",
+     "ko": "자기 일을 즐기다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t06c03",
+     "en": "work long hours",
+     "ko": "장시간 일하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t06c04",
+     "en": "work from home",
+     "ko": "재택근무를 하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t06c05",
+     "en": "have a good work-life balance",
+     "ko": "일과 삶의 균형이 좋다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t06c06",
+     "en": "lose their job",
+     "ko": "일자리를 잃다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t06c07",
+     "en": "change jobs",
+     "ko": "직장을 옮기다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t06c08",
+     "en": "feel tired and stressed",
+     "ko": "피곤하고 스트레스를 받다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t06c09",
+     "en": "spend time with family",
+     "ko": "가족과 시간을 보내다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t06c10",
+     "en": "flexible working hours",
+     "ko": "유연한 근무 시간",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t06i01",
+     "en": "A good salary helps people support their families and feel safe.",
+     "ko": "좋은 급여는 가족을 부양하고 안정감을 느끼게 해 준다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t06i02",
+     "en": "People who enjoy their job work harder and feel happier.",
+     "ko": "자기 일을 즐기는 사람은 더 열심히 일하고 더 행복하다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t06i03",
+     "en": "Working from home saves time because people do not need to travel.",
+     "ko": "재택근무는 이동할 필요가 없어 시간을 아껴 준다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t06i04",
+     "en": "People who work long hours feel tired and have little time for their families.",
+     "ko": "장시간 일하는 사람은 피곤하고 가족과 보낼 시간이 거의 없다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t06i05",
+     "en": "People who work at home may feel lonely and find it hard to stop working.",
+     "ko": "집에서 일하는 사람은 외롭고 일을 멈추기 어려울 수 있다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t06i06",
+     "en": "Money alone cannot make people happy if they hate their job.",
+     "ko": "자기 일을 싫어한다면 돈만으로는 행복해질 수 없다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t06i07",
+     "en": "Companies should give workers flexible hours and enough holidays.",
+     "ko": "회사는 직원에게 유연한 근무 시간과 충분한 휴가를 줘야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t06i08",
+     "en": "Young people should choose a job that matches their interests and skills.",
+     "ko": "젊은 사람은 자신의 관심과 능력에 맞는 직업을 골라야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "T07",
+   "group": "topic",
+   "title": "07 정부·돈",
+   "sub": "Government and money",
+   "items": [
+    {
+     "id": "t07c01",
+     "en": "spend public money on",
+     "ko": "공공 예산을 ~에 쓰다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t07c02",
+     "en": "pay taxes",
+     "ko": "세금을 내다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t07c03",
+     "en": "hospitals and schools",
+     "ko": "병원과 학교",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t07c04",
+     "en": "roads and public transport",
+     "ko": "도로와 대중교통",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t07c05",
+     "en": "help poor families",
+     "ko": "가난한 가정을 돕다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t07c06",
+     "en": "make new laws",
+     "ko": "새 법을 만들다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t07c07",
+     "en": "raise taxes on",
+     "ko": "~에 세금을 올리다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t07c08",
+     "en": "free healthcare and education",
+     "ko": "무료 의료와 교육",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t07c09",
+     "en": "basic needs",
+     "ko": "기본적인 필요",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t07c10",
+     "en": "the gap between rich and poor",
+     "ko": "빈부 격차",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t07i01",
+     "en": "Governments do not have enough money for everything, so they must choose carefully.",
+     "ko": "정부는 모든 일에 쓸 돈이 충분하지 않아 신중히 골라야 한다.",
+     "tag": "주장",
+     "kind": "s"
+    },
+    {
+     "id": "t07i02",
+     "en": "They should spend money on basic needs such as hospitals and schools first.",
+     "ko": "병원과 학교 같은 기본적인 필요에 먼저 돈을 써야 한다.",
+     "tag": "주장",
+     "kind": "s"
+    },
+    {
+     "id": "t07i03",
+     "en": "Spending money on [X] creates jobs and helps the economy grow.",
+     "ko": "[X]에 돈을 쓰면 일자리가 생기고 경제가 성장한다.",
+     "tag": "찬성",
+     "kind": "s"
+    },
+    {
+     "id": "t07i04",
+     "en": "Spending money on [X] is a waste when many people still need houses and healthcare.",
+     "ko": "많은 사람에게 아직 집과 의료가 필요한데 [X]에 돈을 쓰는 것은 낭비다.",
+     "tag": "반대",
+     "kind": "s"
+    },
+    {
+     "id": "t07i05",
+     "en": "Only the government has enough money and power to solve big problems.",
+     "ko": "큰 문제를 해결할 돈과 힘은 정부만 가지고 있다.",
+     "tag": "정부",
+     "kind": "s"
+    },
+    {
+     "id": "t07i06",
+     "en": "However, individuals and companies should also do their part.",
+     "ko": "하지만 개인과 기업도 자기 몫을 해야 한다.",
+     "tag": "개인",
+     "kind": "s"
+    },
+    {
+     "id": "t07i07",
+     "en": "Governments can change people's behaviour by making new laws and raising taxes.",
+     "ko": "정부는 새 법을 만들고 세금을 올려 사람들의 행동을 바꿀 수 있다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t07i08",
+     "en": "Helping poor families reduces the gap between rich and poor.",
+     "ko": "가난한 가정을 도우면 빈부 격차가 줄어든다.",
+     "tag": "긍정",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "T08",
+   "group": "topic",
+   "title": "08 범죄",
+   "sub": "Crime",
+   "items": [
+    {
+     "id": "t08c01",
+     "en": "commit a crime",
+     "ko": "범죄를 저지르다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t08c02",
+     "en": "break the law",
+     "ko": "법을 어기다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t08c03",
+     "en": "go to prison",
+     "ko": "감옥에 가다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t08c04",
+     "en": "a long prison sentence",
+     "ko": "긴 징역형",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t08c05",
+     "en": "be poor and have no job",
+     "ko": "가난하고 직업이 없다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t08c06",
+     "en": "learn job skills in prison",
+     "ko": "감옥에서 직업 기술을 배우다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t08c07",
+     "en": "commit crimes again",
+     "ko": "다시 범죄를 저지르다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t08c08",
+     "en": "keep society safe",
+     "ko": "사회를 안전하게 지키다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t08c09",
+     "en": "strict punishment",
+     "ko": "엄한 처벌",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t08c10",
+     "en": "more police on the streets",
+     "ko": "거리에 더 많은 경찰",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t08i01",
+     "en": "Many people commit crimes because they are poor and have no job.",
+     "ko": "많은 사람이 가난하고 직업이 없어서 범죄를 저지른다.",
+     "tag": "원인",
+     "kind": "s"
+    },
+    {
+     "id": "t08i02",
+     "en": "Some young people break the law because of bad friends or a lack of education.",
+     "ko": "일부 청소년은 나쁜 친구나 교육 부족 때문에 법을 어긴다.",
+     "tag": "원인",
+     "kind": "s"
+    },
+    {
+     "id": "t08i03",
+     "en": "Long prison sentences keep dangerous people away from society.",
+     "ko": "긴 징역형은 위험한 사람을 사회에서 떼어 놓는다.",
+     "tag": "찬성",
+     "kind": "s"
+    },
+    {
+     "id": "t08i04",
+     "en": "Strict punishment makes other people afraid to commit crimes.",
+     "ko": "엄한 처벌은 다른 사람이 범죄를 저지르기 두렵게 만든다.",
+     "tag": "찬성",
+     "kind": "s"
+    },
+    {
+     "id": "t08i05",
+     "en": "However, many people commit crimes again after they leave prison.",
+     "ko": "하지만 많은 사람이 출소 후 다시 범죄를 저지른다.",
+     "tag": "반대",
+     "kind": "s"
+    },
+    {
+     "id": "t08i06",
+     "en": "Prisons should teach job skills so that people can find work later.",
+     "ko": "감옥은 나중에 일자리를 구할 수 있도록 직업 기술을 가르쳐야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t08i07",
+     "en": "Governments should create more jobs and improve education to reduce crime.",
+     "ko": "정부는 범죄를 줄이기 위해 일자리를 늘리고 교육을 개선해야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t08i08",
+     "en": "More police on the streets would make people feel safer.",
+     "ko": "거리에 경찰이 늘면 사람들이 더 안전하다고 느낄 것이다.",
+     "tag": "해결",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "T09",
+   "group": "topic",
+   "title": "09 가족·아이·노인",
+   "sub": "Family",
+   "items": [
+    {
+     "id": "t09c01",
+     "en": "spend time with family",
+     "ko": "가족과 시간을 보내다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t09c02",
+     "en": "bring up children",
+     "ko": "아이를 키우다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t09c03",
+     "en": "both parents work",
+     "ko": "부모가 맞벌이하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t09c04",
+     "en": "set clear rules",
+     "ko": "분명한 규칙을 정하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t09c05",
+     "en": "teach children right and wrong",
+     "ko": "옳고 그름을 가르치다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t09c06",
+     "en": "play computer games all day",
+     "ko": "하루 종일 컴퓨터 게임을 하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t09c07",
+     "en": "grow up in a happy family",
+     "ko": "행복한 가정에서 자라다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t09c08",
+     "en": "look after elderly parents",
+     "ko": "나이 든 부모를 돌보다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t09c09",
+     "en": "live alone",
+     "ko": "혼자 살다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t09c10",
+     "en": "older people",
+     "ko": "노인",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t09i01",
+     "en": "Parents are the first teachers, so they have the biggest influence on children.",
+     "ko": "부모는 첫 번째 선생님이라 아이에게 가장 큰 영향을 준다.",
+     "tag": "주장",
+     "kind": "s"
+    },
+    {
+     "id": "t09i02",
+     "en": "These days both parents work, so they spend less time with their children.",
+     "ko": "요즘은 부모가 맞벌이해서 아이와 보내는 시간이 줄었다.",
+     "tag": "문제",
+     "kind": "s"
+    },
+    {
+     "id": "t09i03",
+     "en": "Children who play computer games all day do not get enough exercise or sleep.",
+     "ko": "하루 종일 게임을 하는 아이는 운동과 잠이 부족하다.",
+     "tag": "문제",
+     "kind": "s"
+    },
+    {
+     "id": "t09i04",
+     "en": "Parents should set clear rules and spend more time talking with their children.",
+     "ko": "부모는 분명한 규칙을 정하고 아이와 대화하는 시간을 늘려야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t09i05",
+     "en": "Children who grow up in a happy family become more confident.",
+     "ko": "행복한 가정에서 자란 아이는 자신감이 더 크다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t09i06",
+     "en": "The number of older people is increasing, so governments need more money for healthcare.",
+     "ko": "노인 인구가 늘어 정부는 의료에 더 많은 돈이 필요하다.",
+     "tag": "문제",
+     "kind": "s"
+    },
+    {
+     "id": "t09i07",
+     "en": "Older people have a lot of experience and can teach young people many things.",
+     "ko": "노인은 경험이 많아 젊은 사람에게 많은 것을 가르칠 수 있다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t09i08",
+     "en": "Families and the government should both look after elderly people.",
+     "ko": "가족과 정부가 함께 노인을 돌봐야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "T10",
+   "group": "topic",
+   "title": "10 문화·관광·세계화",
+   "sub": "Culture and tourism",
+   "items": [
+    {
+     "id": "t10c01",
+     "en": "travel abroad",
+     "ko": "해외여행을 하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t10c02",
+     "en": "learn about other cultures",
+     "ko": "다른 문화를 배우다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t10c03",
+     "en": "create jobs for local people",
+     "ko": "지역 주민의 일자리를 만들다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t10c04",
+     "en": "bring money to the area",
+     "ko": "지역에 돈을 가져오다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t10c05",
+     "en": "too many tourists",
+     "ko": "너무 많은 관광객",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t10c06",
+     "en": "traditional culture",
+     "ko": "전통문화",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t10c07",
+     "en": "learn a foreign language",
+     "ko": "외국어를 배우다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t10c08",
+     "en": "big international companies",
+     "ko": "큰 다국적 기업",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t10c09",
+     "en": "small local shops",
+     "ko": "작은 동네 가게",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t10c10",
+     "en": "forget their own traditions",
+     "ko": "자기 전통을 잊다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t10i01",
+     "en": "Tourism brings money to the area and creates jobs for local people.",
+     "ko": "관광은 지역에 돈을 가져오고 주민의 일자리를 만든다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t10i02",
+     "en": "When people travel abroad, they learn about other cultures and ways of life.",
+     "ko": "해외여행을 하면 다른 문화와 생활 방식을 배운다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t10i03",
+     "en": "Speaking English makes it easier to work and study in other countries.",
+     "ko": "영어를 하면 다른 나라에서 일하고 공부하기가 쉬워진다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t10i04",
+     "en": "Too many tourists make places crowded, dirty and expensive.",
+     "ko": "관광객이 너무 많으면 그곳이 붐비고 더러워지고 비싸진다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t10i05",
+     "en": "Young people follow foreign culture and forget their own traditions.",
+     "ko": "젊은 사람들이 외국 문화를 따르고 자기 전통을 잊는다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t10i06",
+     "en": "Small local shops close because people buy from big international companies.",
+     "ko": "사람들이 큰 다국적 기업에서 사기 때문에 작은 동네 가게가 문을 닫는다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t10i07",
+     "en": "Governments should protect old buildings and traditional festivals.",
+     "ko": "정부는 오래된 건물과 전통 축제를 보호해야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t10i08",
+     "en": "Schools should teach children about the history and culture of their country.",
+     "ko": "학교는 아이들에게 자기 나라의 역사와 문화를 가르쳐야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "T11",
+   "group": "topic",
+   "title": "11 미디어·광고·소비",
+   "sub": "Media and advertising",
+   "items": [
+    {
+     "id": "t11c01",
+     "en": "watch advertisements",
+     "ko": "광고를 보다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t11c02",
+     "en": "buy things they do not need",
+     "ko": "필요 없는 물건을 사다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t11c03",
+     "en": "waste money",
+     "ko": "돈을 낭비하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t11c04",
+     "en": "new products",
+     "ko": "신제품",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t11c05",
+     "en": "famous people",
+     "ko": "유명인",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t11c06",
+     "en": "have a strong influence on",
+     "ko": "~에 큰 영향을 주다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t11c07",
+     "en": "children and teenagers",
+     "ko": "아이와 청소년",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t11c08",
+     "en": "read the news online",
+     "ko": "온라인으로 뉴스를 읽다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t11c09",
+     "en": "news that is not true",
+     "ko": "사실이 아닌 뉴스",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t11c10",
+     "en": "check where the news comes from",
+     "ko": "뉴스의 출처를 확인하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t11i01",
+     "en": "Advertisements tell people about new products and help them choose.",
+     "ko": "광고는 신제품을 알려 주고 선택을 돕는다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t11i02",
+     "en": "The internet lets people read the news quickly and for free.",
+     "ko": "인터넷으로 뉴스를 빠르고 무료로 읽을 수 있다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t11i03",
+     "en": "Advertisements make people buy things they do not really need.",
+     "ko": "광고는 꼭 필요하지 않은 물건을 사게 만든다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t11i04",
+     "en": "Children see advertisements for fast food and sweets, which is bad for their health.",
+     "ko": "아이들이 패스트푸드와 단 음식 광고를 보는데, 이는 건강에 나쁘다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t11i05",
+     "en": "Famous people have a strong influence on teenagers, and it is not always good.",
+     "ko": "유명인은 청소년에게 큰 영향을 주는데 항상 좋은 것은 아니다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t11i06",
+     "en": "A lot of news on the internet is not true.",
+     "ko": "인터넷의 많은 뉴스는 사실이 아니다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t11i07",
+     "en": "Advertisements for unhealthy food should not be shown to children.",
+     "ko": "건강에 나쁜 음식 광고는 아이들에게 보여 주지 말아야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t11i08",
+     "en": "People should check where the news comes from before they believe it.",
+     "ko": "뉴스를 믿기 전에 출처를 확인해야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "T12",
+   "group": "topic",
+   "title": "12 여가·스포츠·예술",
+   "sub": "Leisure, sport and the arts",
+   "items": [
+    {
+     "id": "t12c01",
+     "en": "play team sports",
+     "ko": "팀 스포츠를 하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t12c02",
+     "en": "have a hobby",
+     "ko": "취미가 있다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t12c03",
+     "en": "relax after work or school",
+     "ko": "퇴근·방과 후에 쉬다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t12c04",
+     "en": "make new friends",
+     "ko": "새 친구를 사귀다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t12c05",
+     "en": "learn to work in a team",
+     "ko": "협동하는 법을 배우다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t12c06",
+     "en": "watch TV and play games",
+     "ko": "TV를 보고 게임을 하다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t12c07",
+     "en": "go to museums and concerts",
+     "ko": "박물관과 공연에 가다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t12c08",
+     "en": "art and music lessons",
+     "ko": "미술·음악 수업",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t12c09",
+     "en": "build sports centres",
+     "ko": "체육 시설을 짓다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t12c10",
+     "en": "spend their free time",
+     "ko": "여가 시간을 보내다",
+     "tag": "콜로케이션",
+     "kind": "c"
+    },
+    {
+     "id": "t12i01",
+     "en": "Sport keeps people healthy and helps them make new friends.",
+     "ko": "스포츠는 건강을 지키고 새 친구를 사귀게 해 준다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t12i02",
+     "en": "Team sports teach children how to work together and follow rules.",
+     "ko": "팀 스포츠는 아이들에게 협력하고 규칙을 지키는 법을 가르친다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t12i03",
+     "en": "Hobbies such as music and art help people relax after work or school.",
+     "ko": "음악·미술 같은 취미는 퇴근·방과 후에 쉬도록 돕는다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t12i04",
+     "en": "Museums and concerts help people learn about their culture and history.",
+     "ko": "박물관과 공연은 자기 문화와 역사를 배우도록 돕는다.",
+     "tag": "장점",
+     "kind": "s"
+    },
+    {
+     "id": "t12i05",
+     "en": "Many people spend their free time watching TV or playing games instead of being active.",
+     "ko": "많은 사람이 몸을 움직이는 대신 TV나 게임으로 여가를 보낸다.",
+     "tag": "단점",
+     "kind": "s"
+    },
+    {
+     "id": "t12i06",
+     "en": "Some people think art and music are a waste of money because they are not useful for jobs.",
+     "ko": "미술과 음악은 취업에 쓸모없어 돈 낭비라고 보는 사람도 있다.",
+     "tag": "반대",
+     "kind": "s"
+    },
+    {
+     "id": "t12i07",
+     "en": "Schools should give children enough time for sports, art and music.",
+     "ko": "학교는 아이들에게 체육·미술·음악 시간을 충분히 줘야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    },
+    {
+     "id": "t12i08",
+     "en": "Governments should build sports centres and make museums free for everyone.",
+     "ko": "정부는 체육 시설을 짓고 박물관을 모두에게 무료로 열어야 한다.",
+     "tag": "해결",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "W1",
+   "group": "word",
+   "title": "단어별 콜로케이션 1",
+   "sub": "문제·해결책·영향·역할",
+   "items": [
+    {
+     "id": "w1problem1",
+     "en": "cause serious problems",
+     "ko": "심각한 문제를 일으키다",
+     "tag": "problem · 문제",
+     "kind": "c"
+    },
+    {
+     "id": "w1problem2",
+     "en": "tackle the problem",
+     "ko": "문제를 해결하다",
+     "tag": "problem · 문제",
+     "kind": "c"
+    },
+    {
+     "id": "w1problem3",
+     "en": "a growing problem in many countries",
+     "ko": "많은 나라에서 커지는 문제",
+     "tag": "problem · 문제",
+     "kind": "c"
+    },
+    {
+     "id": "w1problem4",
+     "en": "face many problems",
+     "ko": "많은 문제에 부딪히다",
+     "tag": "problem · 문제",
+     "kind": "c"
+    },
+    {
+     "id": "w1problemx",
+     "en": "Traffic congestion causes serious problems in big cities.",
+     "ko": "교통 체증은 대도시에 심각한 문제를 일으킨다.",
+     "tag": "problem · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w1solution1",
+     "en": "an effective solution",
+     "ko": "효과적인 해결책",
+     "tag": "solution · 해결책",
+     "kind": "c"
+    },
+    {
+     "id": "w1solution2",
+     "en": "take measures to + 동사",
+     "ko": "~할 조치를 취하다",
+     "tag": "solution · 해결책",
+     "kind": "c"
+    },
+    {
+     "id": "w1solution3",
+     "en": "introduce stricter laws",
+     "ko": "더 엄격한 법을 도입하다",
+     "tag": "solution · 해결책",
+     "kind": "c"
+    },
+    {
+     "id": "w1solution4",
+     "en": "the best way to solve this problem",
+     "ko": "이 문제를 해결하는 가장 좋은 방법",
+     "tag": "solution · 해결책",
+     "kind": "c"
+    },
+    {
+     "id": "w1solutionx",
+     "en": "Governments should take measures to reduce pollution.",
+     "ko": "정부는 오염을 줄일 조치를 취해야 한다.",
+     "tag": "solution · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w1effect1",
+     "en": "have a positive effect on",
+     "ko": "~에 긍정적 영향을 주다",
+     "tag": "effect · 영향",
+     "kind": "c"
+    },
+    {
+     "id": "w1effect2",
+     "en": "have a negative impact on",
+     "ko": "~에 부정적 영향을 주다",
+     "tag": "effect · 영향",
+     "kind": "c"
+    },
+    {
+     "id": "w1effect3",
+     "en": "have a strong influence on",
+     "ko": "~에 큰 영향을 주다",
+     "tag": "effect · 영향",
+     "kind": "c"
+    },
+    {
+     "id": "w1effect4",
+     "en": "in the long run",
+     "ko": "장기적으로",
+     "tag": "effect · 영향",
+     "kind": "c"
+    },
+    {
+     "id": "w1effectx",
+     "en": "Social media has a negative impact on young people's sleep.",
+     "ko": "SNS는 젊은 사람들의 수면에 부정적 영향을 준다.",
+     "tag": "effect · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w1role1",
+     "en": "play an important role in",
+     "ko": "~에서 중요한 역할을 하다",
+     "tag": "role · 역할",
+     "kind": "c"
+    },
+    {
+     "id": "w1role2",
+     "en": "be responsible for",
+     "ko": "~에 책임이 있다",
+     "tag": "role · 역할",
+     "kind": "c"
+    },
+    {
+     "id": "w1role3",
+     "en": "take responsibility for",
+     "ko": "~을 책임지다",
+     "tag": "role · 역할",
+     "kind": "c"
+    },
+    {
+     "id": "w1role4",
+     "en": "a key factor in",
+     "ko": "~의 핵심 요인",
+     "tag": "role · 역할",
+     "kind": "c"
+    },
+    {
+     "id": "w1rolex",
+     "en": "Parents play an important role in their children's education.",
+     "ko": "부모는 자녀 교육에서 중요한 역할을 한다.",
+     "tag": "role · 예문",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "W2",
+   "group": "word",
+   "title": "단어별 콜로케이션 2",
+   "sub": "정부·돈·시간·일·직업",
+   "items": [
+    {
+     "id": "w2government1",
+     "en": "invest money in",
+     "ko": "~에 돈을 투자하다",
+     "tag": "government · 정부",
+     "kind": "c"
+    },
+    {
+     "id": "w2government2",
+     "en": "provide financial support for",
+     "ko": "~에 재정 지원을 하다",
+     "tag": "government · 정부",
+     "kind": "c"
+    },
+    {
+     "id": "w2government3",
+     "en": "spend taxpayers' money on",
+     "ko": "세금을 ~에 쓰다",
+     "tag": "government · 정부",
+     "kind": "c"
+    },
+    {
+     "id": "w2government4",
+     "en": "raise taxes on",
+     "ko": "~에 세금을 올리다",
+     "tag": "government · 정부",
+     "kind": "c"
+    },
+    {
+     "id": "w2governmentx",
+     "en": "Governments should invest money in public transport.",
+     "ko": "정부는 대중교통에 돈을 투자해야 한다.",
+     "tag": "government · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w2money1",
+     "en": "save a lot of money",
+     "ko": "돈을 많이 아끼다",
+     "tag": "money · 돈",
+     "kind": "c"
+    },
+    {
+     "id": "w2money2",
+     "en": "cannot afford to + 동사",
+     "ko": "~할 형편이 안 되다",
+     "tag": "money · 돈",
+     "kind": "c"
+    },
+    {
+     "id": "w2money3",
+     "en": "the cost of living",
+     "ko": "생활비",
+     "tag": "money · 돈",
+     "kind": "c"
+    },
+    {
+     "id": "w2money4",
+     "en": "earn a good salary",
+     "ko": "좋은 급여를 받다",
+     "tag": "money · 돈",
+     "kind": "c"
+    },
+    {
+     "id": "w2moneyx",
+     "en": "Many young people cannot afford to buy a house.",
+     "ko": "많은 젊은이가 집을 살 형편이 안 된다.",
+     "tag": "money · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w2time1",
+     "en": "save a lot of time",
+     "ko": "시간을 많이 아끼다",
+     "tag": "time · 시간",
+     "kind": "c"
+    },
+    {
+     "id": "w2time2",
+     "en": "spend too much time on",
+     "ko": "~에 시간을 너무 많이 쓰다",
+     "tag": "time · 시간",
+     "kind": "c"
+    },
+    {
+     "id": "w2time3",
+     "en": "a waste of time",
+     "ko": "시간 낭비",
+     "tag": "time · 시간",
+     "kind": "c"
+    },
+    {
+     "id": "w2time4",
+     "en": "have enough free time",
+     "ko": "여가 시간이 충분하다",
+     "tag": "time · 시간",
+     "kind": "c"
+    },
+    {
+     "id": "w2timex",
+     "en": "Children spend too much time on their phones.",
+     "ko": "아이들은 휴대폰에 시간을 너무 많이 쓴다.",
+     "tag": "time · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w2job1",
+     "en": "create jobs for local people",
+     "ko": "지역 주민의 일자리를 만들다",
+     "tag": "job · 일·직업",
+     "kind": "c"
+    },
+    {
+     "id": "w2job2",
+     "en": "find a good job",
+     "ko": "좋은 일자리를 구하다",
+     "tag": "job · 일·직업",
+     "kind": "c"
+    },
+    {
+     "id": "w2job3",
+     "en": "lose their jobs",
+     "ko": "일자리를 잃다",
+     "tag": "job · 일·직업",
+     "kind": "c"
+    },
+    {
+     "id": "w2job4",
+     "en": "work long hours",
+     "ko": "장시간 일하다",
+     "tag": "job · 일·직업",
+     "kind": "c"
+    },
+    {
+     "id": "w2jobx",
+     "en": "New factories create jobs for local people.",
+     "ko": "새 공장은 지역 주민에게 일자리를 만들어 준다.",
+     "tag": "job · 예문",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "W3",
+   "group": "word",
+   "title": "단어별 콜로케이션 3",
+   "sub": "기술·능력·교육·건강·스트레스",
+   "items": [
+    {
+     "id": "w3skill1",
+     "en": "develop practical skills",
+     "ko": "실용 기술을 기르다",
+     "tag": "skill · 기술·능력",
+     "kind": "c"
+    },
+    {
+     "id": "w3skill2",
+     "en": "learn new skills",
+     "ko": "새로운 기술을 배우다",
+     "tag": "skill · 기술·능력",
+     "kind": "c"
+    },
+    {
+     "id": "w3skill3",
+     "en": "communication skills",
+     "ko": "의사소통 능력",
+     "tag": "skill · 기술·능력",
+     "kind": "c"
+    },
+    {
+     "id": "w3skill4",
+     "en": "gain work experience",
+     "ko": "직장 경험을 쌓다",
+     "tag": "skill · 기술·능력",
+     "kind": "c"
+    },
+    {
+     "id": "w3skillx",
+     "en": "Part-time jobs help students develop practical skills.",
+     "ko": "아르바이트는 학생이 실용 기술을 기르도록 돕는다.",
+     "tag": "skill · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w3education1",
+     "en": "receive a good education",
+     "ko": "좋은 교육을 받다",
+     "tag": "education · 교육",
+     "kind": "c"
+    },
+    {
+     "id": "w3education2",
+     "en": "have access to education",
+     "ko": "교육을 받을 수 있다",
+     "tag": "education · 교육",
+     "kind": "c"
+    },
+    {
+     "id": "w3education3",
+     "en": "get good grades",
+     "ko": "좋은 성적을 받다",
+     "tag": "education · 교육",
+     "kind": "c"
+    },
+    {
+     "id": "w3education4",
+     "en": "academic performance",
+     "ko": "학업 성적",
+     "tag": "education · 교육",
+     "kind": "c"
+    },
+    {
+     "id": "w3educationx",
+     "en": "Every child should have access to education.",
+     "ko": "모든 아이는 교육을 받을 수 있어야 한다.",
+     "tag": "education · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w3health1",
+     "en": "a healthy lifestyle",
+     "ko": "건강한 생활 방식",
+     "tag": "health · 건강",
+     "kind": "c"
+    },
+    {
+     "id": "w3health2",
+     "en": "cause health problems",
+     "ko": "건강 문제를 일으키다",
+     "tag": "health · 건강",
+     "kind": "c"
+    },
+    {
+     "id": "w3health3",
+     "en": "physical and mental health",
+     "ko": "신체와 정신 건강",
+     "tag": "health · 건강",
+     "kind": "c"
+    },
+    {
+     "id": "w3health4",
+     "en": "stay fit and healthy",
+     "ko": "건강한 몸을 유지하다",
+     "tag": "health · 건강",
+     "kind": "c"
+    },
+    {
+     "id": "w3healthx",
+     "en": "Fast food can cause health problems such as obesity.",
+     "ko": "패스트푸드는 비만 같은 건강 문제를 일으킬 수 있다.",
+     "tag": "health · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w3stress1",
+     "en": "be under pressure to + 동사",
+     "ko": "~하라는 압박을 받다",
+     "tag": "stress · 스트레스",
+     "kind": "c"
+    },
+    {
+     "id": "w3stress2",
+     "en": "suffer from stress",
+     "ko": "스트레스에 시달리다",
+     "tag": "stress · 스트레스",
+     "kind": "c"
+    },
+    {
+     "id": "w3stress3",
+     "en": "feel tired and stressed",
+     "ko": "피곤하고 스트레스를 받다",
+     "tag": "stress · 스트레스",
+     "kind": "c"
+    },
+    {
+     "id": "w3stress4",
+     "en": "reduce stress",
+     "ko": "스트레스를 줄이다",
+     "tag": "stress · 스트레스",
+     "kind": "c"
+    },
+    {
+     "id": "w3stressx",
+     "en": "Many students are under pressure to get good grades.",
+     "ko": "많은 학생이 좋은 성적을 받으라는 압박을 받는다.",
+     "tag": "stress · 예문",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "W4",
+   "group": "word",
+   "title": "단어별 콜로케이션 4",
+   "sub": "환경·기술·아이·청소년·사회",
+   "items": [
+    {
+     "id": "w4environment1",
+     "en": "protect the environment",
+     "ko": "환경을 보호하다",
+     "tag": "environment · 환경",
+     "kind": "c"
+    },
+    {
+     "id": "w4environment2",
+     "en": "environmentally friendly products",
+     "ko": "친환경 제품",
+     "tag": "environment · 환경",
+     "kind": "c"
+    },
+    {
+     "id": "w4environment3",
+     "en": "damage the environment",
+     "ko": "환경을 해치다",
+     "tag": "environment · 환경",
+     "kind": "c"
+    },
+    {
+     "id": "w4environment4",
+     "en": "be harmful to the environment",
+     "ko": "환경에 해롭다",
+     "tag": "environment · 환경",
+     "kind": "c"
+    },
+    {
+     "id": "w4environmentx",
+     "en": "People should use environmentally friendly products.",
+     "ko": "사람들은 친환경 제품을 써야 한다.",
+     "tag": "environment · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w4technology1",
+     "en": "rely on technology",
+     "ko": "기술에 의존하다",
+     "tag": "technology · 기술",
+     "kind": "c"
+    },
+    {
+     "id": "w4technology2",
+     "en": "modern technology",
+     "ko": "현대 기술",
+     "tag": "technology · 기술",
+     "kind": "c"
+    },
+    {
+     "id": "w4technology3",
+     "en": "advances in technology",
+     "ko": "기술 발전",
+     "tag": "technology · 기술",
+     "kind": "c"
+    },
+    {
+     "id": "w4technology4",
+     "en": "thanks to technology",
+     "ko": "기술 덕분에",
+     "tag": "technology · 기술",
+     "kind": "c"
+    },
+    {
+     "id": "w4technologyx",
+     "en": "People rely on technology too much these days.",
+     "ko": "요즘 사람들은 기술에 너무 많이 의존한다.",
+     "tag": "technology · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w4children1",
+     "en": "bring up children",
+     "ko": "아이를 키우다",
+     "tag": "children · 아이·청소년",
+     "kind": "c"
+    },
+    {
+     "id": "w4children2",
+     "en": "from an early age",
+     "ko": "어릴 때부터",
+     "tag": "children · 아이·청소년",
+     "kind": "c"
+    },
+    {
+     "id": "w4children3",
+     "en": "young people",
+     "ko": "젊은 사람들·청소년",
+     "tag": "children · 아이·청소년",
+     "kind": "c"
+    },
+    {
+     "id": "w4children4",
+     "en": "a good role model",
+     "ko": "좋은 본보기",
+     "tag": "children · 아이·청소년",
+     "kind": "c"
+    },
+    {
+     "id": "w4childrenx",
+     "en": "Parents should be good role models for their children.",
+     "ko": "부모는 자녀에게 좋은 본보기가 되어야 한다.",
+     "tag": "children · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w4society1",
+     "en": "benefit society as a whole",
+     "ko": "사회 전체에 이롭다",
+     "tag": "society · 사회",
+     "kind": "c"
+    },
+    {
+     "id": "w4society2",
+     "en": "a sense of community",
+     "ko": "공동체 의식",
+     "tag": "society · 사회",
+     "kind": "c"
+    },
+    {
+     "id": "w4society3",
+     "en": "social problems",
+     "ko": "사회 문제",
+     "tag": "society · 사회",
+     "kind": "c"
+    },
+    {
+     "id": "w4society4",
+     "en": "the gap between rich and poor",
+     "ko": "빈부 격차",
+     "tag": "society · 사회",
+     "kind": "c"
+    },
+    {
+     "id": "w4societyx",
+     "en": "Volunteer work benefits society as a whole.",
+     "ko": "봉사 활동은 사회 전체에 이롭다.",
+     "tag": "society · 예문",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "W5",
+   "group": "word",
+   "title": "단어별 콜로케이션 5",
+   "sub": "기회·인식·삶·도시",
+   "items": [
+    {
+     "id": "w5opportunity1",
+     "en": "have more opportunities to + 동사",
+     "ko": "~할 기회가 더 많다",
+     "tag": "opportunity · 기회",
+     "kind": "c"
+    },
+    {
+     "id": "w5opportunity2",
+     "en": "equal opportunities",
+     "ko": "동등한 기회",
+     "tag": "opportunity · 기회",
+     "kind": "c"
+    },
+    {
+     "id": "w5opportunity3",
+     "en": "job opportunities",
+     "ko": "취업 기회",
+     "tag": "opportunity · 기회",
+     "kind": "c"
+    },
+    {
+     "id": "w5opportunity4",
+     "en": "give everyone a chance to + 동사",
+     "ko": "모두에게 ~할 기회를 주다",
+     "tag": "opportunity · 기회",
+     "kind": "c"
+    },
+    {
+     "id": "w5opportunityx",
+     "en": "People in cities have more opportunities to find work.",
+     "ko": "도시 사람들은 일자리를 찾을 기회가 더 많다.",
+     "tag": "opportunity · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w5awareness1",
+     "en": "raise public awareness of",
+     "ko": "~에 대한 대중의 인식을 높이다",
+     "tag": "awareness · 인식",
+     "kind": "c"
+    },
+    {
+     "id": "w5awareness2",
+     "en": "be aware of",
+     "ko": "~을 알고 있다",
+     "tag": "awareness · 인식",
+     "kind": "c"
+    },
+    {
+     "id": "w5awareness3",
+     "en": "a lack of awareness",
+     "ko": "인식 부족",
+     "tag": "awareness · 인식",
+     "kind": "c"
+    },
+    {
+     "id": "w5awareness4",
+     "en": "pay attention to",
+     "ko": "~에 주의를 기울이다",
+     "tag": "awareness · 인식",
+     "kind": "c"
+    },
+    {
+     "id": "w5awarenessx",
+     "en": "The media can raise public awareness of climate change.",
+     "ko": "언론은 기후 변화에 대한 대중의 인식을 높일 수 있다.",
+     "tag": "awareness · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w5life1",
+     "en": "the quality of life",
+     "ko": "삶의 질",
+     "tag": "life · 삶",
+     "kind": "c"
+    },
+    {
+     "id": "w5life2",
+     "en": "daily life",
+     "ko": "일상생활",
+     "tag": "life · 삶",
+     "kind": "c"
+    },
+    {
+     "id": "w5life3",
+     "en": "work-life balance",
+     "ko": "일과 삶의 균형",
+     "tag": "life · 삶",
+     "kind": "c"
+    },
+    {
+     "id": "w5life4",
+     "en": "enjoy their lives",
+     "ko": "삶을 즐기다",
+     "tag": "life · 삶",
+     "kind": "c"
+    },
+    {
+     "id": "w5lifex",
+     "en": "Parks improve the quality of life in cities.",
+     "ko": "공원은 도시의 삶의 질을 높인다.",
+     "tag": "life · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "w5city1",
+     "en": "move to cities to find work",
+     "ko": "일자리를 찾아 도시로 이주하다",
+     "tag": "city · 도시",
+     "kind": "c"
+    },
+    {
+     "id": "w5city2",
+     "en": "traffic congestion",
+     "ko": "교통 체증",
+     "tag": "city · 도시",
+     "kind": "c"
+    },
+    {
+     "id": "w5city3",
+     "en": "affordable housing",
+     "ko": "저렴한 주택",
+     "tag": "city · 도시",
+     "kind": "c"
+    },
+    {
+     "id": "w5city4",
+     "en": "public transport",
+     "ko": "대중교통",
+     "tag": "city · 도시",
+     "kind": "c"
+    },
+    {
+     "id": "w5cityx",
+     "en": "Many young people move to cities to find work.",
+     "ko": "많은 젊은이가 일자리를 찾아 도시로 이주한다.",
+     "tag": "city · 예문",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "K1",
+   "group": "task1",
+   "title": "Task 1 콜로케이션 1",
+   "sub": "오르다·내리다·유지·최고·최저",
+   "items": [
+    {
+     "id": "k1increase1",
+     "en": "rise sharply",
+     "ko": "급격히 오르다",
+     "tag": "increase · 오르다",
+     "kind": "c"
+    },
+    {
+     "id": "k1increase2",
+     "en": "a steady increase in",
+     "ko": "~의 꾸준한 증가",
+     "tag": "increase · 오르다",
+     "kind": "c"
+    },
+    {
+     "id": "k1increase3",
+     "en": "rise from A to B",
+     "ko": "A에서 B로 오르다",
+     "tag": "increase · 오르다",
+     "kind": "c"
+    },
+    {
+     "id": "k1increase4",
+     "en": "more than double",
+     "ko": "두 배 넘게 늘다",
+     "tag": "increase · 오르다",
+     "kind": "c"
+    },
+    {
+     "id": "k1increasex",
+     "en": "The figure rose sharply from 20% to 45%.",
+     "ko": "수치는 20%에서 45%로 급격히 올랐다.",
+     "tag": "increase · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "k1decrease1",
+     "en": "fall slightly",
+     "ko": "약간 떨어지다",
+     "tag": "decrease · 내리다",
+     "kind": "c"
+    },
+    {
+     "id": "k1decrease2",
+     "en": "a sharp drop in",
+     "ko": "~의 급격한 하락",
+     "tag": "decrease · 내리다",
+     "kind": "c"
+    },
+    {
+     "id": "k1decrease3",
+     "en": "fall by 10%",
+     "ko": "10%만큼 떨어지다",
+     "tag": "decrease · 내리다",
+     "kind": "c"
+    },
+    {
+     "id": "k1decrease4",
+     "en": "a gradual decline in",
+     "ko": "~의 점진적인 감소",
+     "tag": "decrease · 내리다",
+     "kind": "c"
+    },
+    {
+     "id": "k1decreasex",
+     "en": "There was a sharp drop in car sales in 2010.",
+     "ko": "2010년에 자동차 판매가 급격히 하락했다.",
+     "tag": "decrease · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "k1stable1",
+     "en": "remain stable",
+     "ko": "안정적으로 유지되다",
+     "tag": "stable · 유지",
+     "kind": "c"
+    },
+    {
+     "id": "k1stable2",
+     "en": "stay at around",
+     "ko": "약 ~에 머물다",
+     "tag": "stable · 유지",
+     "kind": "c"
+    },
+    {
+     "id": "k1stable3",
+     "en": "level off",
+     "ko": "더 변하지 않고 평평해지다",
+     "tag": "stable · 유지",
+     "kind": "c"
+    },
+    {
+     "id": "k1stable4",
+     "en": "show little change",
+     "ko": "거의 변화가 없다",
+     "tag": "stable · 유지",
+     "kind": "c"
+    },
+    {
+     "id": "k1stablex",
+     "en": "The number remained stable at around 500.",
+     "ko": "그 수는 약 500에서 안정적으로 유지되었다.",
+     "tag": "stable · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "k1peak1",
+     "en": "reach a peak of",
+     "ko": "최고점 ~에 이르다",
+     "tag": "peak · 최고·최저",
+     "kind": "c"
+    },
+    {
+     "id": "k1peak2",
+     "en": "peak at",
+     "ko": "~에서 정점을 찍다",
+     "tag": "peak · 최고·최저",
+     "kind": "c"
+    },
+    {
+     "id": "k1peak3",
+     "en": "fall to a low of",
+     "ko": "최저 ~까지 떨어지다",
+     "tag": "peak · 최고·최저",
+     "kind": "c"
+    },
+    {
+     "id": "k1peak4",
+     "en": "the lowest point",
+     "ko": "최저점",
+     "tag": "peak · 최고·최저",
+     "kind": "c"
+    },
+    {
+     "id": "k1peakx",
+     "en": "Prices reached a peak of $80 in 2015.",
+     "ko": "가격은 2015년에 최고점 80달러에 이르렀다.",
+     "tag": "peak · 예문",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "K2",
+   "group": "task1",
+   "title": "Task 1 콜로케이션 2",
+   "sub": "수치·비율·비교·어림·분수",
+   "items": [
+    {
+     "id": "k2figure1",
+     "en": "the figure for",
+     "ko": "~의 수치",
+     "tag": "figure · 수치",
+     "kind": "c"
+    },
+    {
+     "id": "k2figure2",
+     "en": "the number of people who",
+     "ko": "~하는 사람의 수",
+     "tag": "figure · 수치",
+     "kind": "c"
+    },
+    {
+     "id": "k2figure3",
+     "en": "the amount of money spent on",
+     "ko": "~에 쓴 금액",
+     "tag": "figure · 수치",
+     "kind": "c"
+    },
+    {
+     "id": "k2figure4",
+     "en": "stand at",
+     "ko": "~을 기록하다",
+     "tag": "figure · 수치",
+     "kind": "c"
+    },
+    {
+     "id": "k2figurex",
+     "en": "The figure for Japan stood at 30% in 2000.",
+     "ko": "일본의 수치는 2000년에 30%를 기록했다.",
+     "tag": "figure · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "k2proportion1",
+     "en": "account for",
+     "ko": "~을 차지하다",
+     "tag": "proportion · 비율",
+     "kind": "c"
+    },
+    {
+     "id": "k2proportion2",
+     "en": "make up",
+     "ko": "~을 이루다",
+     "tag": "proportion · 비율",
+     "kind": "c"
+    },
+    {
+     "id": "k2proportion3",
+     "en": "the proportion of",
+     "ko": "~의 비율",
+     "tag": "proportion · 비율",
+     "kind": "c"
+    },
+    {
+     "id": "k2proportion4",
+     "en": "the majority of",
+     "ko": "~의 대다수",
+     "tag": "proportion · 비율",
+     "kind": "c"
+    },
+    {
+     "id": "k2proportionx",
+     "en": "Students accounted for 44% of all users.",
+     "ko": "학생이 전체 이용자의 44%를 차지했다.",
+     "tag": "proportion · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "k2compare1",
+     "en": "twice as high as",
+     "ko": "~의 두 배만큼 높은",
+     "tag": "compare · 비교",
+     "kind": "c"
+    },
+    {
+     "id": "k2compare2",
+     "en": "by far the most popular",
+     "ko": "단연 가장 인기 있는",
+     "tag": "compare · 비교",
+     "kind": "c"
+    },
+    {
+     "id": "k2compare3",
+     "en": ", followed by",
+     "ko": "그다음은 ~",
+     "tag": "compare · 비교",
+     "kind": "c"
+    },
+    {
+     "id": "k2compare4",
+     "en": "while / whereas",
+     "ko": "~인 반면",
+     "tag": "compare · 비교",
+     "kind": "c"
+    },
+    {
+     "id": "k2comparex",
+     "en": "Coffee was by far the most popular drink, followed by tea.",
+     "ko": "커피가 단연 가장 인기 있는 음료였고, 그다음은 차였다.",
+     "tag": "compare · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "k2amount1",
+     "en": "just over half",
+     "ko": "절반을 조금 넘는",
+     "tag": "amount · 어림·분수",
+     "kind": "c"
+    },
+    {
+     "id": "k2amount2",
+     "en": "nearly a quarter",
+     "ko": "거의 4분의 1",
+     "tag": "amount · 어림·분수",
+     "kind": "c"
+    },
+    {
+     "id": "k2amount3",
+     "en": "around a third",
+     "ko": "약 3분의 1",
+     "tag": "amount · 어림·분수",
+     "kind": "c"
+    },
+    {
+     "id": "k2amount4",
+     "en": "approximately",
+     "ko": "대략",
+     "tag": "amount · 어림·분수",
+     "kind": "c"
+    },
+    {
+     "id": "k2amountx",
+     "en": "Just over half of the students chose online classes.",
+     "ko": "학생의 절반 조금 넘게 온라인 수업을 골랐다.",
+     "tag": "amount · 예문",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "K3",
+   "group": "task1",
+   "title": "Task 1 콜로케이션 3",
+   "sub": "개요·복합 문제·서론·시간",
+   "items": [
+    {
+     "id": "k3overview1",
+     "en": "Overall,",
+     "ko": "전반적으로",
+     "tag": "overview · 개요",
+     "kind": "c"
+    },
+    {
+     "id": "k3overview2",
+     "en": "It is clear that",
+     "ko": "~임이 분명하다",
+     "tag": "overview · 개요",
+     "kind": "c"
+    },
+    {
+     "id": "k3overview3",
+     "en": "the largest group",
+     "ko": "가장 큰 집단",
+     "tag": "overview · 개요",
+     "kind": "c"
+    },
+    {
+     "id": "k3overview4",
+     "en": "showed an upward trend",
+     "ko": "상승 추세를 보였다",
+     "tag": "overview · 개요",
+     "kind": "c"
+    },
+    {
+     "id": "k3overviewx",
+     "en": "Overall, students made up the largest group of users.",
+     "ko": "전반적으로 학생이 가장 큰 이용자 집단이었다.",
+     "tag": "overview · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "k3mixedcharts1",
+     "en": "According to the pie chart,",
+     "ko": "파이 차트에 따르면",
+     "tag": "mixed charts · 복합 문제",
+     "kind": "c"
+    },
+    {
+     "id": "k3mixedcharts2",
+     "en": "Turning to the table,",
+     "ko": "표를 보면",
+     "tag": "mixed charts · 복합 문제",
+     "kind": "c"
+    },
+    {
+     "id": "k3mixedcharts3",
+     "en": "As for",
+     "ko": "~에 관해서는",
+     "tag": "mixed charts · 복합 문제",
+     "kind": "c"
+    },
+    {
+     "id": "k3mixedcharts4",
+     "en": "respectively",
+     "ko": "각각",
+     "tag": "mixed charts · 복합 문제",
+     "kind": "c"
+    },
+    {
+     "id": "k3mixedchartsx",
+     "en": "A and B stood at 20% and 19% respectively.",
+     "ko": "A와 B는 각각 20%와 19%를 기록했다.",
+     "tag": "mixed charts · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "k3introduction1",
+     "en": "The chart illustrates",
+     "ko": "차트는 ~을 보여 준다",
+     "tag": "introduction · 서론",
+     "kind": "c"
+    },
+    {
+     "id": "k3introduction2",
+     "en": "The chart compares",
+     "ko": "차트는 ~을 비교한다",
+     "tag": "introduction · 서론",
+     "kind": "c"
+    },
+    {
+     "id": "k3introduction3",
+     "en": "The table gives information about",
+     "ko": "표는 ~에 대한 정보를 준다",
+     "tag": "introduction · 서론",
+     "kind": "c"
+    },
+    {
+     "id": "k3introduction4",
+     "en": "between 2000 and 2020",
+     "ko": "2000년부터 2020년까지",
+     "tag": "introduction · 서론",
+     "kind": "c"
+    },
+    {
+     "id": "k3introductionx",
+     "en": "The chart compares the number of visitors to three museums.",
+     "ko": "차트는 세 박물관의 방문객 수를 비교한다.",
+     "tag": "introduction · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "k3time1",
+     "en": "over the period",
+     "ko": "그 기간 동안",
+     "tag": "time · 시간",
+     "kind": "c"
+    },
+    {
+     "id": "k3time2",
+     "en": "in the following year",
+     "ko": "그다음 해에",
+     "tag": "time · 시간",
+     "kind": "c"
+    },
+    {
+     "id": "k3time3",
+     "en": "from 2010 onwards",
+     "ko": "2010년부터 계속",
+     "tag": "time · 시간",
+     "kind": "c"
+    },
+    {
+     "id": "k3time4",
+     "en": "by the end of the period",
+     "ko": "기간이 끝날 무렵",
+     "tag": "time · 시간",
+     "kind": "c"
+    },
+    {
+     "id": "k3timex",
+     "en": "By the end of the period, the figure had reached 80%.",
+     "ko": "기간이 끝날 무렵 수치는 80%에 이르렀다.",
+     "tag": "time · 예문",
+     "kind": "s"
+    }
+   ]
+  },
+  {
+   "id": "K4",
+   "group": "task1",
+   "title": "Task 1 콜로케이션 4",
+   "sub": "지도·공정·미래 예측",
+   "items": [
+    {
+     "id": "k4map1",
+     "en": "was built",
+     "ko": "지어졌다",
+     "tag": "map · 지도",
+     "kind": "c"
+    },
+    {
+     "id": "k4map2",
+     "en": "was replaced by",
+     "ko": "~로 대체되었다",
+     "tag": "map · 지도",
+     "kind": "c"
+    },
+    {
+     "id": "k4map3",
+     "en": "was turned into",
+     "ko": "~로 바뀌었다",
+     "tag": "map · 지도",
+     "kind": "c"
+    },
+    {
+     "id": "k4map4",
+     "en": "in the north of the town",
+     "ko": "마을 북쪽에",
+     "tag": "map · 지도",
+     "kind": "c"
+    },
+    {
+     "id": "k4mapx",
+     "en": "The old factory was replaced by a shopping centre.",
+     "ko": "오래된 공장은 쇼핑센터로 대체되었다.",
+     "tag": "map · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "k4process1",
+     "en": "First,",
+     "ko": "먼저",
+     "tag": "process · 공정",
+     "kind": "c"
+    },
+    {
+     "id": "k4process2",
+     "en": "After that,",
+     "ko": "그다음에",
+     "tag": "process · 공정",
+     "kind": "c"
+    },
+    {
+     "id": "k4process3",
+     "en": "is then + p.p.",
+     "ko": "그런 다음 ~된다",
+     "tag": "process · 공정",
+     "kind": "c"
+    },
+    {
+     "id": "k4process4",
+     "en": "Finally,",
+     "ko": "마지막으로",
+     "tag": "process · 공정",
+     "kind": "c"
+    },
+    {
+     "id": "k4processx",
+     "en": "First, the fruit is washed. It is then cut into small pieces.",
+     "ko": "먼저 과일을 씻는다. 그런 다음 작은 조각으로 자른다.",
+     "tag": "process · 예문",
+     "kind": "s"
+    },
+    {
+     "id": "k4future1",
+     "en": "is expected to rise",
+     "ko": "오를 것으로 예상된다",
+     "tag": "future · 미래 예측",
+     "kind": "c"
+    },
+    {
+     "id": "k4future2",
+     "en": "is predicted to fall",
+     "ko": "떨어질 것으로 예측된다",
+     "tag": "future · 미래 예측",
+     "kind": "c"
+    },
+    {
+     "id": "k4future3",
+     "en": "will remain stable",
+     "ko": "안정적으로 유지될 것이다",
+     "tag": "future · 미래 예측",
+     "kind": "c"
+    },
+    {
+     "id": "k4future4",
+     "en": "by 2050",
+     "ko": "2050년까지",
+     "tag": "future · 미래 예측",
+     "kind": "c"
+    },
+    {
+     "id": "k4futurex",
+     "en": "The population is expected to rise to 10 million by 2050.",
+     "ko": "인구는 2050년까지 1,000만으로 오를 것으로 예상된다.",
+     "tag": "future · 예문",
+     "kind": "s"
+    }
+   ]
+  }
+ ],
+ "pos": [
+  {
+   "id": "p01",
+   "cat": "경제·돈",
+   "en": "creating more jobs for local people",
+   "ko": "지역 주민에게 일자리를 더 만든다",
+   "base": "create more jobs for local people",
+   "third": "creates more jobs for local people"
+  },
+  {
+   "id": "p02",
+   "cat": "경제·돈",
+   "en": "boosting the local economy and tourism",
+   "ko": "지역 경제와 관광을 살린다",
+   "base": "boost the local economy and tourism",
+   "third": "boosts the local economy and tourism"
+  },
+  {
+   "id": "p03",
+   "cat": "경제·돈",
+   "en": "saving people a great deal of time and money",
+   "ko": "시간과 돈을 크게 아껴 준다",
+   "base": "save people a great deal of time and money",
+   "third": "saves people a great deal of time and money"
+  },
+  {
+   "id": "p04",
+   "cat": "경제·돈",
+   "en": "leading to advancements in technology",
+   "ko": "기술 발전으로 이어진다",
+   "base": "lead to advancements in technology",
+   "third": "leads to advancements in technology"
+  },
+  {
+   "id": "p05",
+   "cat": "경제·돈",
+   "en": "reducing the cost of living for families",
+   "ko": "가계의 생활비를 줄인다",
+   "base": "reduce the cost of living for families",
+   "third": "reduces the cost of living for families"
+  },
+  {
+   "id": "p06",
+   "cat": "경제·돈",
+   "en": "helping small businesses to grow",
+   "ko": "작은 사업체의 성장을 돕는다",
+   "base": "help small businesses to grow",
+   "third": "helps small businesses to grow"
+  },
+  {
+   "id": "p07",
+   "cat": "경제·돈",
+   "en": "attracting more visitors to the area",
+   "ko": "지역에 방문객을 더 끌어온다",
+   "base": "attract more visitors to the area",
+   "third": "attracts more visitors to the area"
+  },
+  {
+   "id": "p08",
+   "cat": "개인·능력",
+   "en": "developing practical skills for the future",
+   "ko": "미래에 필요한 실용 기술을 기른다",
+   "base": "develop practical skills for the future",
+   "third": "develops practical skills for the future"
+  },
+  {
+   "id": "p09",
+   "cat": "개인·능력",
+   "en": "improving job prospects after graduation",
+   "ko": "졸업 후 취업 전망을 높인다",
+   "base": "improve job prospects after graduation",
+   "third": "improves job prospects after graduation"
+  },
+  {
+   "id": "p10",
+   "cat": "개인·능력",
+   "en": "broadening people's horizons",
+   "ko": "시야를 넓힌다",
+   "base": "broaden people's horizons",
+   "third": "broadens people's horizons"
+  },
+  {
+   "id": "p11",
+   "cat": "개인·능력",
+   "en": "building confidence and independence",
+   "ko": "자신감과 독립심을 키운다",
+   "base": "build confidence and independence",
+   "third": "builds confidence and independence"
+  },
+  {
+   "id": "p12",
+   "cat": "개인·능력",
+   "en": "giving people more opportunities to learn",
+   "ko": "배울 기회를 더 많이 준다",
+   "base": "give people more opportunities to learn",
+   "third": "gives people more opportunities to learn"
+  },
+  {
+   "id": "p13",
+   "cat": "개인·능력",
+   "en": "helping people make better decisions",
+   "ko": "더 나은 결정을 내리도록 돕는다",
+   "base": "help people make better decisions",
+   "third": "helps people make better decisions"
+  },
+  {
+   "id": "p14",
+   "cat": "개인·능력",
+   "en": "encouraging people to work harder",
+   "ko": "더 열심히 일하도록 북돋운다",
+   "base": "encourage people to work harder",
+   "third": "encourages people to work harder"
+  },
+  {
+   "id": "p15",
+   "cat": "개인·능력",
+   "en": "teaching children how to work in a team",
+   "ko": "아이들에게 협동하는 법을 가르친다",
+   "base": "teach children how to work in a team",
+   "third": "teaches children how to work in a team"
+  },
+  {
+   "id": "p16",
+   "cat": "건강·삶",
+   "en": "improving both physical and mental health",
+   "ko": "신체와 정신 건강을 모두 좋게 한다",
+   "base": "improve both physical and mental health",
+   "third": "improves both physical and mental health"
+  },
+  {
+   "id": "p17",
+   "cat": "건강·삶",
+   "en": "reducing stress and anxiety in daily life",
+   "ko": "일상의 스트레스와 불안을 줄인다",
+   "base": "reduce stress and anxiety in daily life",
+   "third": "reduces stress and anxiety in daily life"
+  },
+  {
+   "id": "p18",
+   "cat": "건강·삶",
+   "en": "improving the quality of life",
+   "ko": "삶의 질을 높인다",
+   "base": "improve the quality of life",
+   "third": "improves the quality of life"
+  },
+  {
+   "id": "p19",
+   "cat": "건강·삶",
+   "en": "making daily life much more convenient",
+   "ko": "일상을 훨씬 편리하게 한다",
+   "base": "make daily life much more convenient",
+   "third": "makes daily life much more convenient"
+  },
+  {
+   "id": "p20",
+   "cat": "건강·삶",
+   "en": "helping people stay fit and healthy",
+   "ko": "건강한 몸을 유지하도록 돕는다",
+   "base": "help people stay fit and healthy",
+   "third": "helps people stay fit and healthy"
+  },
+  {
+   "id": "p21",
+   "cat": "건강·삶",
+   "en": "strengthening family bonds",
+   "ko": "가족 유대를 강하게 한다",
+   "base": "strengthen family bonds",
+   "third": "strengthens family bonds"
+  },
+  {
+   "id": "p22",
+   "cat": "건강·삶",
+   "en": "giving people more free time to relax",
+   "ko": "쉴 수 있는 여가 시간을 더 준다",
+   "base": "give people more free time to relax",
+   "third": "gives people more free time to relax"
+  },
+  {
+   "id": "p23",
+   "cat": "사회·환경",
+   "en": "protecting the environment for future generations",
+   "ko": "미래 세대를 위해 환경을 보호한다",
+   "base": "protect the environment for future generations",
+   "third": "protects the environment for future generations"
+  },
+  {
+   "id": "p24",
+   "cat": "사회·환경",
+   "en": "reducing air pollution in big cities",
+   "ko": "대도시의 대기 오염을 줄인다",
+   "base": "reduce air pollution in big cities",
+   "third": "reduces air pollution in big cities"
+  },
+  {
+   "id": "p25",
+   "cat": "사회·환경",
+   "en": "building a strong sense of community",
+   "ko": "강한 공동체 의식을 만든다",
+   "base": "build a strong sense of community",
+   "third": "builds a strong sense of community"
+  },
+  {
+   "id": "p26",
+   "cat": "사회·환경",
+   "en": "reducing the gap between rich and poor",
+   "ko": "빈부 격차를 줄인다",
+   "base": "reduce the gap between rich and poor",
+   "third": "reduces the gap between rich and poor"
+  },
+  {
+   "id": "p27",
+   "cat": "사회·환경",
+   "en": "making society safer for everyone",
+   "ko": "모두에게 더 안전한 사회를 만든다",
+   "base": "make society safer for everyone",
+   "third": "makes society safer for everyone"
+  },
+  {
+   "id": "p28",
+   "cat": "사회·환경",
+   "en": "giving everyone an equal chance to succeed",
+   "ko": "모두에게 성공할 동등한 기회를 준다",
+   "base": "give everyone an equal chance to succeed",
+   "third": "gives everyone an equal chance to succeed"
+  },
+  {
+   "id": "p29",
+   "cat": "사회·환경",
+   "en": "keeping traditional culture alive",
+   "ko": "전통문화를 지킨다",
+   "base": "keep traditional culture alive",
+   "third": "keeps traditional culture alive"
+  },
+  {
+   "id": "p30",
+   "cat": "사회·환경",
+   "en": "benefiting society as a whole",
+   "ko": "사회 전체에 이롭다",
+   "base": "benefit society as a whole",
+   "third": "benefits society as a whole"
+  }
+ ],
+ "neg": [
+  {
+   "id": "n01",
+   "cat": "환경",
+   "en": "leading to air and water pollution",
+   "ko": "대기·수질 오염으로 이어진다",
+   "base": "lead to air and water pollution",
+   "third": "leads to air and water pollution"
+  },
+  {
+   "id": "n02",
+   "cat": "환경",
+   "en": "leading to climate change and global warming",
+   "ko": "기후 변화와 지구 온난화로 이어진다",
+   "base": "lead to climate change and global warming",
+   "third": "leads to climate change and global warming"
+  },
+  {
+   "id": "n03",
+   "cat": "환경",
+   "en": "leading to other environmental issues",
+   "ko": "다른 환경 문제로 이어진다",
+   "base": "lead to other environmental issues",
+   "third": "leads to other environmental issues"
+  },
+  {
+   "id": "n04",
+   "cat": "환경",
+   "en": "destroying forests and natural habitats",
+   "ko": "숲과 자연 서식지를 파괴한다",
+   "base": "destroy forests and natural habitats",
+   "third": "destroys forests and natural habitats"
+  },
+  {
+   "id": "n05",
+   "cat": "환경",
+   "en": "producing a large amount of waste",
+   "ko": "많은 양의 쓰레기를 만든다",
+   "base": "produce a large amount of waste",
+   "third": "produces a large amount of waste"
+  },
+  {
+   "id": "n06",
+   "cat": "환경",
+   "en": "using up natural resources",
+   "ko": "천연자원을 고갈시킨다",
+   "base": "use up natural resources",
+   "third": "uses up natural resources"
+  },
+  {
+   "id": "n07",
+   "cat": "돈·경제",
+   "en": "a waste of time and resources",
+   "ko": "시간과 자원 낭비",
+   "noun": true
+  },
+  {
+   "id": "n08",
+   "cat": "돈·경제",
+   "en": "a waste of taxpayers' money",
+   "ko": "세금 낭비",
+   "noun": true
+  },
+  {
+   "id": "n09",
+   "cat": "돈·경제",
+   "en": "putting financial pressure on families",
+   "ko": "가계에 경제적 부담을 준다",
+   "base": "put financial pressure on families",
+   "third": "puts financial pressure on families"
+  },
+  {
+   "id": "n10",
+   "cat": "돈·경제",
+   "en": "raising the cost of living in cities",
+   "ko": "도시의 생활비를 올린다",
+   "base": "raise the cost of living in cities",
+   "third": "raises the cost of living in cities"
+  },
+  {
+   "id": "n11",
+   "cat": "돈·경제",
+   "en": "leading to higher unemployment",
+   "ko": "실업 증가로 이어진다",
+   "base": "lead to higher unemployment",
+   "third": "leads to higher unemployment"
+  },
+  {
+   "id": "n12",
+   "cat": "돈·경제",
+   "en": "widening the gap between rich and poor",
+   "ko": "빈부 격차를 벌린다",
+   "base": "widen the gap between rich and poor",
+   "third": "widens the gap between rich and poor"
+  },
+  {
+   "id": "n13",
+   "cat": "돈·경제",
+   "en": "being too expensive for ordinary people",
+   "ko": "평범한 사람들에게 너무 비싸다",
+   "base": "be too expensive for ordinary people",
+   "third": "is too expensive for ordinary people"
+  },
+  {
+   "id": "n14",
+   "cat": "건강·마음",
+   "en": "causing anxiety and frustration",
+   "ko": "불안과 좌절을 일으킨다",
+   "base": "cause anxiety and frustration",
+   "third": "causes anxiety and frustration"
+  },
+  {
+   "id": "n15",
+   "cat": "건강·마음",
+   "en": "causing stress and serious health problems",
+   "ko": "스트레스와 심각한 건강 문제를 일으킨다",
+   "base": "cause stress and serious health problems",
+   "third": "causes stress and serious health problems"
+  },
+  {
+   "id": "n16",
+   "cat": "건강·마음",
+   "en": "leading to obesity and heart disease",
+   "ko": "비만과 심장병으로 이어진다",
+   "base": "lead to obesity and heart disease",
+   "third": "leads to obesity and heart disease"
+  },
+  {
+   "id": "n17",
+   "cat": "건강·마음",
+   "en": "leading to addiction to phones and games",
+   "ko": "휴대폰·게임 중독으로 이어진다",
+   "base": "lead to addiction to phones and games",
+   "third": "leads to addiction to phones and games"
+  },
+  {
+   "id": "n18",
+   "cat": "건강·마음",
+   "en": "leading to a lack of sleep and exercise",
+   "ko": "수면과 운동 부족으로 이어진다",
+   "base": "lead to a lack of sleep and exercise",
+   "third": "leads to a lack of sleep and exercise"
+  },
+  {
+   "id": "n19",
+   "cat": "건강·마음",
+   "en": "making people lazy and less active",
+   "ko": "사람들을 게으르고 덜 움직이게 만든다",
+   "base": "make people lazy and less active",
+   "third": "makes people lazy and less active"
+  },
+  {
+   "id": "n20",
+   "cat": "건강·마음",
+   "en": "harming children's development",
+   "ko": "아이의 발달을 해친다",
+   "base": "harm children's development",
+   "third": "harms children's development"
+  },
+  {
+   "id": "n21",
+   "cat": "사회·관계",
+   "en": "leading to loneliness and social isolation",
+   "ko": "외로움과 사회적 고립으로 이어진다",
+   "base": "lead to loneliness and social isolation",
+   "third": "leads to loneliness and social isolation"
+  },
+  {
+   "id": "n22",
+   "cat": "사회·관계",
+   "en": "damaging relationships with family and friends",
+   "ko": "가족·친구와의 관계를 해친다",
+   "base": "damage relationships with family and friends",
+   "third": "damages relationships with family and friends"
+  },
+  {
+   "id": "n23",
+   "cat": "사회·관계",
+   "en": "increasing the crime rate",
+   "ko": "범죄율을 높인다",
+   "base": "increase the crime rate",
+   "third": "increases the crime rate"
+  },
+  {
+   "id": "n24",
+   "cat": "사회·관계",
+   "en": "putting pressure on public services",
+   "ko": "공공 서비스에 부담을 준다",
+   "base": "put pressure on public services",
+   "third": "puts pressure on public services"
+  },
+  {
+   "id": "n25",
+   "cat": "사회·관계",
+   "en": "leading to the loss of traditional culture",
+   "ko": "전통문화의 상실로 이어진다",
+   "base": "lead to the loss of traditional culture",
+   "third": "leads to the loss of traditional culture"
+  },
+  {
+   "id": "n26",
+   "cat": "사회·관계",
+   "en": "reducing face-to-face communication",
+   "ko": "대면 소통을 줄인다",
+   "base": "reduce face-to-face communication",
+   "third": "reduces face-to-face communication"
+  },
+  {
+   "id": "n27",
+   "cat": "사회·관계",
+   "en": "making people too dependent on technology",
+   "ko": "기술에 지나치게 의존하게 만든다",
+   "base": "make people too dependent on technology",
+   "third": "makes people too dependent on technology"
+  },
+  {
+   "id": "n28",
+   "cat": "사회·관계",
+   "en": "lowering students' academic performance",
+   "ko": "학생의 학업 성취를 떨어뜨린다",
+   "base": "lower students' academic performance",
+   "third": "lowers students' academic performance"
+  },
+  {
+   "id": "n29",
+   "cat": "사회·관계",
+   "en": "taking jobs away from local people",
+   "ko": "지역 주민의 일자리를 빼앗는다",
+   "base": "take jobs away from local people",
+   "third": "takes jobs away from local people"
+  },
+  {
+   "id": "n30",
+   "cat": "사회·관계",
+   "en": "causing traffic congestion and noise",
+   "ko": "교통 체증과 소음을 일으킨다",
+   "base": "cause traffic congestion and noise",
+   "third": "causes traffic congestion and noise"
+  }
+ ],
+ "topics": [
+  {
+   "n": 1,
+   "ko": "환경·오염",
+   "en": "Environment",
+   "ideas": [
+    {
+     "tag": "원인",
+     "en": "Cars and factories are the main causes of air pollution.",
+     "ko": "자동차와 공장이 대기 오염의 주된 원인이다."
+    },
+    {
+     "tag": "원인",
+     "en": "People throw away too much plastic, which pollutes rivers and oceans.",
+     "ko": "사람들이 플라스틱을 너무 많이 버려 강과 바다를 오염시킨다."
+    },
+    {
+     "tag": "문제",
+     "en": "Air pollution causes serious health problems, especially for children and elderly people.",
+     "ko": "대기 오염은 특히 아이와 노인에게 심각한 건강 문제를 일으킨다."
+    },
+    {
+     "tag": "문제",
+     "en": "Many people know about the problem, but they do not change their habits.",
+     "ko": "많은 사람이 문제를 알지만 습관을 바꾸지 않는다."
+    },
+    {
+     "tag": "해결",
+     "en": "Governments should invest in clean energy such as solar and wind power.",
+     "ko": "정부는 태양광·풍력 같은 청정에너지에 투자해야 한다."
+    },
+    {
+     "tag": "해결",
+     "en": "People can help by recycling, saving energy and using public transport.",
+     "ko": "사람들은 재활용, 에너지 절약, 대중교통 이용으로 도울 수 있다."
+    },
+    {
+     "tag": "해결",
+     "en": "Schools should teach children how to protect the environment from an early age.",
+     "ko": "학교는 어릴 때부터 환경을 보호하는 법을 가르쳐야 한다."
+    },
+    {
+     "tag": "긍정",
+     "en": "If everyone makes small changes, the environment will be much cleaner in the future.",
+     "ko": "모두가 작은 변화를 실천하면 미래의 환경은 훨씬 깨끗해질 것이다."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "ko": "교육",
+   "en": "Education",
+   "ideas": [
+    {
+     "tag": "장점",
+     "en": "A good education helps people find a good job and earn more money.",
+     "ko": "좋은 교육은 좋은 직장을 구하고 돈을 더 벌게 해 준다."
+    },
+    {
+     "tag": "장점",
+     "en": "Students learn not only knowledge but also how to work with other people.",
+     "ko": "학생은 지식뿐 아니라 다른 사람과 협력하는 법도 배운다."
+    },
+    {
+     "tag": "장점",
+     "en": "Online courses are cheap and flexible, so people can study at any time.",
+     "ko": "온라인 수업은 싸고 유연해서 언제든 공부할 수 있다."
+    },
+    {
+     "tag": "단점",
+     "en": "Too many exams put students under a lot of pressure.",
+     "ko": "시험이 너무 많으면 학생이 큰 압박을 받는다."
+    },
+    {
+     "tag": "단점",
+     "en": "Students who study only online have less contact with teachers and friends.",
+     "ko": "온라인으로만 공부하는 학생은 교사·친구와 접촉이 적다."
+    },
+    {
+     "tag": "단점",
+     "en": "Many poor families cannot afford high tuition fees.",
+     "ko": "많은 가난한 가정은 비싼 등록금을 감당할 수 없다."
+    },
+    {
+     "tag": "해결",
+     "en": "Schools should teach practical skills such as cooking and managing money.",
+     "ko": "학교는 요리나 돈 관리 같은 실용 기술을 가르쳐야 한다."
+    },
+    {
+     "tag": "해결",
+     "en": "Governments should make education free for children from poor families.",
+     "ko": "정부는 가난한 가정의 아이에게 교육을 무료로 제공해야 한다."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "ko": "기술·인터넷·SNS",
+   "en": "Technology",
+   "ideas": [
+    {
+     "tag": "장점",
+     "en": "Thanks to the internet, people can find information quickly and easily.",
+     "ko": "인터넷 덕분에 정보를 빠르고 쉽게 찾을 수 있다."
+    },
+    {
+     "tag": "장점",
+     "en": "People can keep in touch with friends and family who live far away.",
+     "ko": "멀리 사는 친구·가족과 연락을 유지할 수 있다."
+    },
+    {
+     "tag": "장점",
+     "en": "Technology saves a lot of time because people can work, study and shop at home.",
+     "ko": "집에서 일하고 공부하고 쇼핑할 수 있어 시간이 많이 절약된다."
+    },
+    {
+     "tag": "단점",
+     "en": "Many young people spend too much time on social media and become addicted.",
+     "ko": "많은 젊은이가 SNS에 시간을 너무 많이 쓰고 중독된다."
+    },
+    {
+     "tag": "단점",
+     "en": "People talk face to face less often, so many of them feel lonely.",
+     "ko": "얼굴을 보고 대화하는 일이 줄어 많은 사람이 외로움을 느낀다."
+    },
+    {
+     "tag": "단점",
+     "en": "Some workers may lose their jobs because machines can do their work.",
+     "ko": "기계가 일을 대신할 수 있어 일부 노동자는 일자리를 잃을 수 있다."
+    },
+    {
+     "tag": "해결",
+     "en": "Parents should limit the time their children spend on phones.",
+     "ko": "부모는 자녀가 휴대폰에 쓰는 시간을 제한해야 한다."
+    },
+    {
+     "tag": "해결",
+     "en": "People need to keep learning new skills to find jobs in the future.",
+     "ko": "미래에 일자리를 구하려면 새로운 기술을 계속 배워야 한다."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "ko": "건강",
+   "en": "Health",
+   "ideas": [
+    {
+     "tag": "원인",
+     "en": "Many people eat fast food because it is cheap and quick.",
+     "ko": "많은 사람이 싸고 빠르다는 이유로 패스트푸드를 먹는다."
+    },
+    {
+     "tag": "원인",
+     "en": "People sit at a desk all day and do not get enough exercise.",
+     "ko": "사람들은 하루 종일 책상에 앉아 있고 운동이 부족하다."
+    },
+    {
+     "tag": "문제",
+     "en": "As a result, more and more people gain weight and have health problems.",
+     "ko": "그 결과 점점 더 많은 사람이 살이 찌고 건강 문제를 겪는다."
+    },
+    {
+     "tag": "장점",
+     "en": "Regular exercise keeps people healthy and helps them feel less stressed.",
+     "ko": "규칙적인 운동은 건강을 지키고 스트레스를 덜 느끼게 한다."
+    },
+    {
+     "tag": "장점",
+     "en": "Healthy people can work better and enjoy their lives more.",
+     "ko": "건강한 사람은 일을 더 잘하고 삶을 더 즐길 수 있다."
+    },
+    {
+     "tag": "해결",
+     "en": "Schools should teach children about healthy food and give them more time for sports.",
+     "ko": "학교는 건강한 음식을 가르치고 운동 시간을 더 줘야 한다."
+    },
+    {
+     "tag": "해결",
+     "en": "Governments could build more parks and sports centres in every area.",
+     "ko": "정부는 지역마다 공원과 체육 시설을 더 지을 수 있다."
+    },
+    {
+     "tag": "해결",
+     "en": "People should take responsibility for their own health by eating well and exercising.",
+     "ko": "사람들은 잘 먹고 운동하며 자신의 건강을 스스로 책임져야 한다."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "ko": "도시·교통·주거",
+   "en": "City life",
+   "ideas": [
+    {
+     "tag": "원인",
+     "en": "Many people move to big cities to find better jobs and schools.",
+     "ko": "많은 사람이 더 좋은 일자리와 학교를 찾아 대도시로 이주한다."
+    },
+    {
+     "tag": "장점",
+     "en": "Cities have more jobs, shops, hospitals and things to do.",
+     "ko": "도시에는 일자리, 상점, 병원, 할 거리가 더 많다."
+    },
+    {
+     "tag": "문제",
+     "en": "Because of this, cities become crowded and house prices go up.",
+     "ko": "이 때문에 도시는 붐비고 집값이 오른다."
+    },
+    {
+     "tag": "문제",
+     "en": "There are too many cars on the road, which causes traffic jams and air pollution.",
+     "ko": "도로에 차가 너무 많아 교통 체증과 대기 오염이 생긴다."
+    },
+    {
+     "tag": "문제",
+     "en": "Life in a big city is expensive and stressful for many people.",
+     "ko": "대도시 생활은 많은 사람에게 비싸고 스트레스가 많다."
+    },
+    {
+     "tag": "해결",
+     "en": "Governments should build more cheap houses and improve public transport.",
+     "ko": "정부는 저렴한 집을 더 짓고 대중교통을 개선해야 한다."
+    },
+    {
+     "tag": "해결",
+     "en": "Creating jobs in small towns would help people stay there.",
+     "ko": "작은 도시에 일자리를 만들면 사람들이 그곳에 머물 수 있다."
+    },
+    {
+     "tag": "해결",
+     "en": "People should use buses, trains or bicycles instead of driving.",
+     "ko": "운전하는 대신 버스, 기차, 자전거를 이용해야 한다."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "ko": "일·직업",
+   "en": "Work",
+   "ideas": [
+    {
+     "tag": "장점",
+     "en": "A good salary helps people support their families and feel safe.",
+     "ko": "좋은 급여는 가족을 부양하고 안정감을 느끼게 해 준다."
+    },
+    {
+     "tag": "장점",
+     "en": "People who enjoy their job work harder and feel happier.",
+     "ko": "자기 일을 즐기는 사람은 더 열심히 일하고 더 행복하다."
+    },
+    {
+     "tag": "장점",
+     "en": "Working from home saves time because people do not need to travel.",
+     "ko": "재택근무는 이동할 필요가 없어 시간을 아껴 준다."
+    },
+    {
+     "tag": "단점",
+     "en": "People who work long hours feel tired and have little time for their families.",
+     "ko": "장시간 일하는 사람은 피곤하고 가족과 보낼 시간이 거의 없다."
+    },
+    {
+     "tag": "단점",
+     "en": "People who work at home may feel lonely and find it hard to stop working.",
+     "ko": "집에서 일하는 사람은 외롭고 일을 멈추기 어려울 수 있다."
+    },
+    {
+     "tag": "단점",
+     "en": "Money alone cannot make people happy if they hate their job.",
+     "ko": "자기 일을 싫어한다면 돈만으로는 행복해질 수 없다."
+    },
+    {
+     "tag": "해결",
+     "en": "Companies should give workers flexible hours and enough holidays.",
+     "ko": "회사는 직원에게 유연한 근무 시간과 충분한 휴가를 줘야 한다."
+    },
+    {
+     "tag": "해결",
+     "en": "Young people should choose a job that matches their interests and skills.",
+     "ko": "젊은 사람은 자신의 관심과 능력에 맞는 직업을 골라야 한다."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "ko": "정부·돈",
+   "en": "Government and money",
+   "ideas": [
+    {
+     "tag": "주장",
+     "en": "Governments do not have enough money for everything, so they must choose carefully.",
+     "ko": "정부는 모든 일에 쓸 돈이 충분하지 않아 신중히 골라야 한다."
+    },
+    {
+     "tag": "주장",
+     "en": "They should spend money on basic needs such as hospitals and schools first.",
+     "ko": "병원과 학교 같은 기본적인 필요에 먼저 돈을 써야 한다."
+    },
+    {
+     "tag": "찬성",
+     "en": "Spending money on [X] creates jobs and helps the economy grow.",
+     "ko": "[X]에 돈을 쓰면 일자리가 생기고 경제가 성장한다."
+    },
+    {
+     "tag": "반대",
+     "en": "Spending money on [X] is a waste when many people still need houses and healthcare.",
+     "ko": "많은 사람에게 아직 집과 의료가 필요한데 [X]에 돈을 쓰는 것은 낭비다."
+    },
+    {
+     "tag": "정부",
+     "en": "Only the government has enough money and power to solve big problems.",
+     "ko": "큰 문제를 해결할 돈과 힘은 정부만 가지고 있다."
+    },
+    {
+     "tag": "개인",
+     "en": "However, individuals and companies should also do their part.",
+     "ko": "하지만 개인과 기업도 자기 몫을 해야 한다."
+    },
+    {
+     "tag": "해결",
+     "en": "Governments can change people's behaviour by making new laws and raising taxes.",
+     "ko": "정부는 새 법을 만들고 세금을 올려 사람들의 행동을 바꿀 수 있다."
+    },
+    {
+     "tag": "긍정",
+     "en": "Helping poor families reduces the gap between rich and poor.",
+     "ko": "가난한 가정을 도우면 빈부 격차가 줄어든다."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "ko": "범죄",
+   "en": "Crime",
+   "ideas": [
+    {
+     "tag": "원인",
+     "en": "Many people commit crimes because they are poor and have no job.",
+     "ko": "많은 사람이 가난하고 직업이 없어서 범죄를 저지른다."
+    },
+    {
+     "tag": "원인",
+     "en": "Some young people break the law because of bad friends or a lack of education.",
+     "ko": "일부 청소년은 나쁜 친구나 교육 부족 때문에 법을 어긴다."
+    },
+    {
+     "tag": "찬성",
+     "en": "Long prison sentences keep dangerous people away from society.",
+     "ko": "긴 징역형은 위험한 사람을 사회에서 떼어 놓는다."
+    },
+    {
+     "tag": "찬성",
+     "en": "Strict punishment makes other people afraid to commit crimes.",
+     "ko": "엄한 처벌은 다른 사람이 범죄를 저지르기 두렵게 만든다."
+    },
+    {
+     "tag": "반대",
+     "en": "However, many people commit crimes again after they leave prison.",
+     "ko": "하지만 많은 사람이 출소 후 다시 범죄를 저지른다."
+    },
+    {
+     "tag": "해결",
+     "en": "Prisons should teach job skills so that people can find work later.",
+     "ko": "감옥은 나중에 일자리를 구할 수 있도록 직업 기술을 가르쳐야 한다."
+    },
+    {
+     "tag": "해결",
+     "en": "Governments should create more jobs and improve education to reduce crime.",
+     "ko": "정부는 범죄를 줄이기 위해 일자리를 늘리고 교육을 개선해야 한다."
+    },
+    {
+     "tag": "해결",
+     "en": "More police on the streets would make people feel safer.",
+     "ko": "거리에 경찰이 늘면 사람들이 더 안전하다고 느낄 것이다."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "ko": "가족·아이·노인",
+   "en": "Family",
+   "ideas": [
+    {
+     "tag": "주장",
+     "en": "Parents are the first teachers, so they have the biggest influence on children.",
+     "ko": "부모는 첫 번째 선생님이라 아이에게 가장 큰 영향을 준다."
+    },
+    {
+     "tag": "문제",
+     "en": "These days both parents work, so they spend less time with their children.",
+     "ko": "요즘은 부모가 맞벌이해서 아이와 보내는 시간이 줄었다."
+    },
+    {
+     "tag": "문제",
+     "en": "Children who play computer games all day do not get enough exercise or sleep.",
+     "ko": "하루 종일 게임을 하는 아이는 운동과 잠이 부족하다."
+    },
+    {
+     "tag": "해결",
+     "en": "Parents should set clear rules and spend more time talking with their children.",
+     "ko": "부모는 분명한 규칙을 정하고 아이와 대화하는 시간을 늘려야 한다."
+    },
+    {
+     "tag": "장점",
+     "en": "Children who grow up in a happy family become more confident.",
+     "ko": "행복한 가정에서 자란 아이는 자신감이 더 크다."
+    },
+    {
+     "tag": "문제",
+     "en": "The number of older people is increasing, so governments need more money for healthcare.",
+     "ko": "노인 인구가 늘어 정부는 의료에 더 많은 돈이 필요하다."
+    },
+    {
+     "tag": "장점",
+     "en": "Older people have a lot of experience and can teach young people many things.",
+     "ko": "노인은 경험이 많아 젊은 사람에게 많은 것을 가르칠 수 있다."
+    },
+    {
+     "tag": "해결",
+     "en": "Families and the government should both look after elderly people.",
+     "ko": "가족과 정부가 함께 노인을 돌봐야 한다."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "ko": "문화·관광·세계화",
+   "en": "Culture and tourism",
+   "ideas": [
+    {
+     "tag": "장점",
+     "en": "Tourism brings money to the area and creates jobs for local people.",
+     "ko": "관광은 지역에 돈을 가져오고 주민의 일자리를 만든다."
+    },
+    {
+     "tag": "장점",
+     "en": "When people travel abroad, they learn about other cultures and ways of life.",
+     "ko": "해외여행을 하면 다른 문화와 생활 방식을 배운다."
+    },
+    {
+     "tag": "장점",
+     "en": "Speaking English makes it easier to work and study in other countries.",
+     "ko": "영어를 하면 다른 나라에서 일하고 공부하기가 쉬워진다."
+    },
+    {
+     "tag": "단점",
+     "en": "Too many tourists make places crowded, dirty and expensive.",
+     "ko": "관광객이 너무 많으면 그곳이 붐비고 더러워지고 비싸진다."
+    },
+    {
+     "tag": "단점",
+     "en": "Young people follow foreign culture and forget their own traditions.",
+     "ko": "젊은 사람들이 외국 문화를 따르고 자기 전통을 잊는다."
+    },
+    {
+     "tag": "단점",
+     "en": "Small local shops close because people buy from big international companies.",
+     "ko": "사람들이 큰 다국적 기업에서 사기 때문에 작은 동네 가게가 문을 닫는다."
+    },
+    {
+     "tag": "해결",
+     "en": "Governments should protect old buildings and traditional festivals.",
+     "ko": "정부는 오래된 건물과 전통 축제를 보호해야 한다."
+    },
+    {
+     "tag": "해결",
+     "en": "Schools should teach children about the history and culture of their country.",
+     "ko": "학교는 아이들에게 자기 나라의 역사와 문화를 가르쳐야 한다."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "ko": "미디어·광고·소비",
+   "en": "Media and advertising",
+   "ideas": [
+    {
+     "tag": "장점",
+     "en": "Advertisements tell people about new products and help them choose.",
+     "ko": "광고는 신제품을 알려 주고 선택을 돕는다."
+    },
+    {
+     "tag": "장점",
+     "en": "The internet lets people read the news quickly and for free.",
+     "ko": "인터넷으로 뉴스를 빠르고 무료로 읽을 수 있다."
+    },
+    {
+     "tag": "단점",
+     "en": "Advertisements make people buy things they do not really need.",
+     "ko": "광고는 꼭 필요하지 않은 물건을 사게 만든다."
+    },
+    {
+     "tag": "단점",
+     "en": "Children see advertisements for fast food and sweets, which is bad for their health.",
+     "ko": "아이들이 패스트푸드와 단 음식 광고를 보는데, 이는 건강에 나쁘다."
+    },
+    {
+     "tag": "단점",
+     "en": "Famous people have a strong influence on teenagers, and it is not always good.",
+     "ko": "유명인은 청소년에게 큰 영향을 주는데 항상 좋은 것은 아니다."
+    },
+    {
+     "tag": "단점",
+     "en": "A lot of news on the internet is not true.",
+     "ko": "인터넷의 많은 뉴스는 사실이 아니다."
+    },
+    {
+     "tag": "해결",
+     "en": "Advertisements for unhealthy food should not be shown to children.",
+     "ko": "건강에 나쁜 음식 광고는 아이들에게 보여 주지 말아야 한다."
+    },
+    {
+     "tag": "해결",
+     "en": "People should check where the news comes from before they believe it.",
+     "ko": "뉴스를 믿기 전에 출처를 확인해야 한다."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "ko": "여가·스포츠·예술",
+   "en": "Leisure, sport and the arts",
+   "ideas": [
+    {
+     "tag": "장점",
+     "en": "Sport keeps people healthy and helps them make new friends.",
+     "ko": "스포츠는 건강을 지키고 새 친구를 사귀게 해 준다."
+    },
+    {
+     "tag": "장점",
+     "en": "Team sports teach children how to work together and follow rules.",
+     "ko": "팀 스포츠는 아이들에게 협력하고 규칙을 지키는 법을 가르친다."
+    },
+    {
+     "tag": "장점",
+     "en": "Hobbies such as music and art help people relax after work or school.",
+     "ko": "음악·미술 같은 취미는 퇴근·방과 후에 쉬도록 돕는다."
+    },
+    {
+     "tag": "장점",
+     "en": "Museums and concerts help people learn about their culture and history.",
+     "ko": "박물관과 공연은 자기 문화와 역사를 배우도록 돕는다."
+    },
+    {
+     "tag": "단점",
+     "en": "Many people spend their free time watching TV or playing games instead of being active.",
+     "ko": "많은 사람이 몸을 움직이는 대신 TV나 게임으로 여가를 보낸다."
+    },
+    {
+     "tag": "반대",
+     "en": "Some people think art and music are a waste of money because they are not useful for jobs.",
+     "ko": "미술과 음악은 취업에 쓸모없어 돈 낭비라고 보는 사람도 있다."
+    },
+    {
+     "tag": "해결",
+     "en": "Schools should give children enough time for sports, art and music.",
+     "ko": "학교는 아이들에게 체육·미술·음악 시간을 충분히 줘야 한다."
+    },
+    {
+     "tag": "해결",
+     "en": "Governments should build sports centres and make museums free for everyone.",
+     "ko": "정부는 체육 시설을 짓고 박물관을 모두에게 무료로 열어야 한다."
+    }
+   ]
+  }
+ ]
+}

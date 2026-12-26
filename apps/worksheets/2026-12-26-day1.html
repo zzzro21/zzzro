@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1일차 영어 학습지</title>
+<meta name="claude:search" content="Year 3(초2), Year 7(초6), 성인을 위한 영어 문법 학습지. have·has, have got, was·were를 문제 풀기, 짧은 글 읽기, 요약 고르기, 단어 카드로 문장 만들기, 직접 쓰기로 연습하고 바로 채점한다. 파란 교실 칠판 띠와 노란 포인트의 밝은 워크북 화면.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@600;800&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1b33);--ink:light-dark(#17223b,#eef2fb);--sub:light-dark(#566079,#a9b4cc);
+--blue:light-dark(#1f4e9c,#2b5fb8);--blue2:light-dark(#e8effb,#182a4d);--sun:#ffcc33;--sunInk:#3a2c00;
+--card:light-dark(#ffffff,#152442);--line:light-dark(#d9e1ef,#2a3c62);
+--ok:light-dark(#1d7a46,#6fd49b);--okBg:light-dark(#e3f5ea,#163a2a);--no:light-dark(#c2412d,#ff8e7a);--noBg:light-dark(#fde8e4,#3d1f1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+header{background:var(--blue);color:#fff}
+header .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:700px){header .top{grid-template-columns:minmax(0,1fr)}header svg{max-height:190px}}
+.date{font-weight:600;opacity:.9}
+h1{font:400 clamp(32px,6vw,50px)/1.08 Jua,"Noto Sans KR",sans-serif;margin:6px 0 10px}
+h1 b{font-weight:400;color:var(--sun)}
+header p{margin:0 0 16px;max-width:36em;opacity:.95}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:400 20px Jua,sans-serif;min-height:48px;padding:6px 20px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--sun);color:var(--sunInk);border-color:var(--sun)}
+.score{margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{flex:1 1 180px;height:14px;border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .3s}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.score strong{font:400 22px Jua,sans-serif}
+header svg{width:100%;height:auto}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:var(--blue2);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+section{border-top:1px solid var(--line)}
+h2{font:400 clamp(24px,3.4vw,32px)/1.15 Jua,sans-serif;margin:0 0 6px;color:var(--blue)}
+:root[data-theme=dark] h2{color:#9fc0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#9fc0ff}}
+.lead{color:var(--sub);margin:0 0 18px}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.box h3{margin:0 0 8px;font:400 22px Jua,sans-serif}
+.box .ex{font-family:Nunito,sans-serif;font-weight:800;font-size:18px}
+.box .ex b{background:var(--sun);color:var(--sunInk);border-radius:6px;padding:0 4px}
+.box p{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--blue2)}
+.scrollx{overflow-x:auto}
+.q{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.q.ok{border-color:var(--ok);background:var(--okBg)}
+.q.no{border-color:var(--no);background:var(--noBg)}
+.qt{font-family:Nunito,"Noto Sans KR",sans-serif;font-weight:800;font-size:18px;margin:0 0 10px}
+.qt .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;margin-right:8px}
+.qt u{text-decoration:none;border-bottom:3px solid var(--blue);padding:0 18px}
+.ko{color:var(--sub);font-size:14px;margin:-4px 0 10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button,.tiles button,.chips button{font:800 17px Nunito,"Noto Sans KR",sans-serif;min-height:44px;padding:6px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts.col{flex-direction:column}.opts.col button{text-align:left;font-weight:600;font-size:16px}
+.opts button.pick{border-color:var(--blue);background:var(--blue2)}
+.opts button.right{border-color:var(--ok);background:var(--okBg);color:var(--ok)}
+.opts button.wrong{border-color:var(--no);background:var(--noBg);color:var(--no)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.why{margin:10px 0 0;font-size:15px}
+.ok .why{color:var(--ok)}.no .why{color:var(--no)}
+input.f,textarea.f{font:16px Nunito,"Noto Sans KR",sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input.f.s{width:auto;min-width:9em;max-width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{font:400 18px Jua,sans-serif;min-height:44px;padding:6px 18px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+:root[data-theme=dark] .btn.ghost{color:#9fc0ff;border-color:#9fc0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.ghost{color:#9fc0ff;border-color:#9fc0ff}}
+.built{min-height:48px;border:2px dashed var(--line);border-radius:12px;padding:8px 12px;font:800 18px Nunito,sans-serif;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.built span{background:var(--sun);color:var(--sunInk);border-radius:8px;padding:2px 8px}
+.tiles,.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tiles button[disabled]{opacity:.3}
+.chips button{font-size:15px;padding:4px 12px;min-height:40px}
+.story{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;font:600 18px/1.8 Nunito,"Noto Sans KR",sans-serif;margin-bottom:16px}
+.story p{margin:0 0 8px}
+.story h3{margin:0 0 6px;font:400 24px Jua,sans-serif}
+.play{font:600 15px "Noto Sans KR",sans-serif;background:none;border:0;color:var(--blue);cursor:pointer;min-height:44px;padding:0}
+:root[data-theme=dark] .play{color:#9fc0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .play{color:#9fc0ff}}
+.model{margin-top:8px;font-size:15px;color:var(--sub)}
+footer{color:var(--sub);font-size:14px}
+.min{font:600 14px "Noto Sans KR",sans-serif;background:var(--sun);color:var(--sunInk);border-radius:999px;padding:2px 10px;vertical-align:middle;margin-left:6px}
+.period{background:var(--blue);color:#fff;padding-block:18px}
+.ph{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.ph strong{font:400 30px Jua,sans-serif;color:var(--sun)}
+.ph>span{flex:1 1 260px;opacity:.92;font-size:15px}
+.timer{display:flex;gap:8px;align-items:center}
+.timer span{font:800 26px Nunito,sans-serif;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.timer .btn{background:var(--sun);color:var(--sunInk)}.timer .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+nav.scroll a.pp{background:var(--blue);color:#fff;border-color:var(--blue)}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.word .ww{display:flex;align-items:center;gap:8px;font:800 26px Nunito,sans-serif}
+.play.big{font-size:20px}
+.word .wk{font-weight:700;margin:2px 0 6px}
+.word .ex{font-size:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <div class="date">2026년 12월 26일 · 1일차 · Unit 9–10 · 40분 × 2교시</div>
+   <h1>I <b>have</b> … I'<b>ve got</b> …<br>I <b>was</b> … We <b>were</b> …</h1>
+   <p id="intro">반을 골라 문제를 풀면 바로 채점돼요.</p>
+   <div class="tabs" role="group" aria-label="반 고르기">
+    <button id="t2" type="button" aria-pressed="true">Year 3 (초2)</button>
+    <button id="t6" type="button" aria-pressed="false">Year 7 (초6)</button>
+    <button id="ta" type="button" aria-pressed="false">성인</button>
+   </div>
+   <div class="score"><strong id="scoreTxt">0 / 0</strong><div class="bar" aria-hidden="true"><i id="scoreBar"></i></div><button class="btn ghost" id="reset" type="button" style="color:#fff;border-color:#fff">처음부터</button></div>
+  </div>
+  <svg viewBox="0 0 420 300" role="img" aria-label="왼쪽 아이는 강아지를 안고 I have a dog 라고 말하고, 오른쪽 아이는 시계 아래에서 I was at the park 라고 말하는 그림">
+   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6fc4"/><stop offset="1" stop-color="#2a5bb0"/></linearGradient></defs>
+   <rect x="0" y="0" width="420" height="300" rx="24" fill="url(#sky)"/>
+   <circle cx="210" cy="170" r="22" fill="#ffcc33"/>
+   <rect x="0" y="232" width="420" height="68" fill="#2f8a57"/>
+   <ellipse cx="120" cy="262" rx="78" ry="10" fill="#1f6a41"/>
+   <ellipse cx="300" cy="262" rx="70" ry="10" fill="#1f6a41"/>
+   <!-- kid 1 with dog -->
+   <rect x="92" y="150" width="56" height="88" rx="24" fill="#ff6f59"/>
+   <circle cx="120" cy="124" r="30" fill="#f3c9a5"/>
+   <path d="M90 118 q30 -42 60 0 q-6 -26 -30 -28 q-24 2 -30 28z" fill="#3b2a20"/>
+   <circle cx="110" cy="126" r="3.5" fill="#17223b"/><circle cx="130" cy="126" r="3.5" fill="#17223b"/>
+   <path d="M111 138 q9 7 18 0" stroke="#17223b" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <ellipse cx="152" cy="200" rx="30" ry="20" fill="#d9a066"/>
+   <circle cx="176" cy="186" r="15" fill="#d9a066"/>
+   <ellipse cx="184" cy="176" rx="6" ry="11" fill="#9b6a3c"/>
+   <circle cx="180" cy="186" r="2.6" fill="#17223b"/>
+   <rect x="14" y="30" width="170" height="46" rx="16" fill="#fff"/>
+   <path d="M88 76 l12 18 l6 -18z" fill="#fff"/>
+   <text x="99" y="60" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="20" fill="#17223b">I have a dog!</text>
+   <!-- kid 2 with clock -->
+   <rect x="272" y="152" width="56" height="86" rx="24" fill="#ffcc33"/>
+   <circle cx="300" cy="126" r="30" fill="#c99b78"/>
+   <path d="M270 122 q30 -44 60 -2 q0 -24 -30 -30 q-30 4 -30 32z" fill="#1d1a2e"/>
+   <circle cx="290" cy="128" r="3.5" fill="#17223b"/><circle cx="310" cy="128" r="3.5" fill="#17223b"/>
+   <path d="M291 140 q9 7 18 0" stroke="#17223b" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <circle cx="372" cy="136" r="24" fill="#fff" stroke="#17223b" stroke-width="3"/>
+   <path d="M372 136 v-14 M372 136 h10" stroke="#17223b" stroke-width="3" stroke-linecap="round"/>
+   <text x="372" y="176" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#fff">yesterday</text>
+   <rect x="214" y="30" width="190" height="46" rx="16" fill="#fff"/>
+   <path d="M292 76 l12 18 l6 -18z" fill="#fff"/>
+   <text x="309" y="60" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="18" fill="#17223b">I was at the park.</text>
+  </svg>
+ </div>
+</header>
+<nav class="scroll" id="nav" aria-label="학습지 순서"></nav>
+<main id="main"></main>
+<footer class="band"><div class="wrap">문제와 지문은 교재 Unit 9–10의 문법을 연습하도록 새로 만든 것이에요. 푼 답은 이 기기에만 저장돼요.</div></footer>
+
+<script>
+{
+// ---------- content ----------
+const mcs = arr => arr.map(q => ({ t: "mc", q: q[0], ko: q[1], o: q[2], a: q[3], why: q[4] }));
+const G2 = {
+ tab: "Year 3",
+ intro: "Year 3 · 1일차. 가진 것을 말하는 have / have got과, 어제 있었던 일을 말하는 was / were를 배워요. 오늘의 단어 5개도 익혀요. 1교시 40분, 2교시 40분이에요.",
+ words: [
+  { w: "pet", ko: "반려동물", ex: "I have got a pet rabbit.", exko: "나는 반려 토끼가 있어요." },
+  { w: "garden", ko: "정원, 마당", ex: "We were in the garden.", exko: "우리는 정원에 있었어요." },
+  { w: "holiday", ko: "방학, 휴가", ex: "They were on holiday in Jeju.", exko: "그들은 제주에서 휴가 중이었어요." },
+  { w: "jumper", ko: "스웨터 (영국 영어)", ex: "She has a red jumper.", exko: "그녀는 빨간 스웨터가 있어요." },
+  { w: "sunny", ko: "해가 쨍쨍한", ex: "It was sunny yesterday.", exko: "어제는 해가 쨍쨍했어요." },
+ ],
+ rules: [
+  { h: "have 와 has", p: ["I, you, we, they 뒤에는 <b>have</b>", "he, she, it, 한 사람·한 동물 이름 뒤에는 <b>has</b>", "영국에서는 have got / has got 도 많이 말해요. 뜻은 똑같아요."], ex: ["I <b>have</b> a cat. = I'<b>ve got</b> a cat.", "She <b>has</b> a dog. = She'<b>s got</b> a dog."] },
+  { h: "지금 → 어제", p: ["지금 am·is → 어제 <b>was</b>", "지금 are → 어제 <b>were</b>"], ex: ["I am happy. → I <b>was</b> happy.", "They are at home. → They <b>were</b> at home."] },
+  { h: "물어보고 답하기", p: ["Do you have …? → Yes, I do. / No, I don't.", "Have you got …? → Yes, I have. / No, I haven't.", "Was it …? → Yes, it was. / No, it wasn't."], ex: ["Have you <b>got</b> a pet?", "<b>Were</b> you at school?"] },
+ ],
+ secs: [
+  { id: "w", p: 1, min: 8, h: "오늘의 단어 5개", lead: "카드를 눌러 듣고, 소리 내어 3번 따라 말해요. 예문의 have·was도 눈여겨봐요.", vocab: true, qs: [] },
+  { id: "r", p: 1, min: 7, h: "규칙 정리", lead: "먼저 읽고, ▶를 눌러 예문을 따라 말해요.", rules: true, qs: [] },
+  { id: "s1", p: 1, min: 9, h: "have 일까 has 일까?", lead: "빈칸에 알맞은 말을 눌러요.", qs: mcs([
+   ["I ___ a red bag.", "나는 빨간 가방이 있어요.", ["have", "has"], 0, "I 뒤에는 have!"],
+   ["Tom ___ a big dog.", "톰은 큰 개가 있어요.", ["have", "has"], 1, "Tom은 한 사람이니까 has!"],
+   ["We ___ two cats.", "우리는 고양이 두 마리가 있어요.", ["have", "has"], 0, "We 뒤에는 have!"],
+   ["My mum ___ long hair.", "엄마는 머리가 길어요.", ["have", "has"], 1, "My mum은 한 사람 → has!"],
+   ["The bird ___ blue wings.", "그 새는 파란 날개가 있어요.", ["have", "has"], 1, "the bird는 하나(it) → has!"],
+   ["They ___ got a football.", "그들은 축구공이 있어요.", ["have", "has"], 0, "They 뒤에는 have got!"],
+   ["It ___ got a long tail.", "그것은 꼬리가 길어요.", ["have", "has"], 1, "It 뒤에는 has got!"],
+   ["You ___ a nice jumper.", "너는 멋진 스웨터가 있구나.", ["have", "has"], 0, "You 뒤에는 have!"],
+  ]) },
+  { id: "s2", p: 1, min: 8, h: "was 일까 were 일까?", lead: "어제 있었던 일이에요. 알맞은 말을 눌러요.", qs: mcs([
+   ["Yesterday I ___ in the park.", "어제 나는 공원에 있었어요.", ["was", "were"], 0, "I 뒤에는 was!"],
+   ["We ___ very happy.", "우리는 아주 기뻤어요.", ["was", "were"], 1, "We 뒤에는 were!"],
+   ["The cake ___ yummy.", "케이크가 맛있었어요.", ["was", "were"], 0, "케이크 하나 → was!"],
+   ["My friends ___ at school.", "내 친구들은 학교에 있었어요.", ["was", "were"], 1, "친구들(여럿) → were!"],
+   ["It ___ sunny yesterday.", "어제는 해가 쨍쨍했어요.", ["was", "were"], 0, "It 뒤에는 was!"],
+   ["You ___ tired last night.", "너는 어젯밤 피곤했어.", ["was", "were"], 1, "You 뒤에는 were!"],
+   ["Mum ___ in the garden.", "엄마는 정원에 있었어요.", ["was", "were"], 0, "Mum은 한 사람 → was!"],
+   ["The children ___ on holiday.", "아이들은 휴가 중이었어요.", ["was", "were"], 1, "children(여럿) → were!"],
+  ]) },
+  { id: "s3", p: 1, min: 8, h: "단어 뜻 맞히기", lead: "오늘의 단어 뜻을 골라요.", qs: mcs([
+   ["pet", "", ["반려동물", "정원", "방학"], 0, "pet = 반려동물"],
+   ["garden", "", ["스웨터", "정원, 마당", "해가 쨍쨍한"], 1, "garden = 정원"],
+   ["holiday", "", ["방학, 휴가", "반려동물", "비가 오는"], 0, "holiday = 방학·휴가"],
+   ["jumper", "", ["점프하는 사람", "스웨터", "모자"], 1, "영국에서 jumper는 스웨터예요!"],
+   ["sunny", "", ["바람 부는", "추운", "해가 쨍쨍한"], 2, "sunny = 해가 쨍쨍한"],
+  ]) },
+  { id: "s4", p: 2, min: 6, h: "질문에 알맞은 대답", lead: "질문을 읽고 맞는 대답을 골라요.", qs: [
+   { t: "mc", q: "Do you have a pet?", ko: "너는 반려동물이 있니?", o: ["Yes, I do.", "Yes, I am."], a: 0, why: "Do로 물으면 do로 대답해요." },
+   { t: "mc", q: "Has she got a jumper?", ko: "그녀는 스웨터가 있니?", o: ["Yes, she has.", "Yes, she does."], a: 0, why: "Has로 물으면 has로 대답해요." },
+   { t: "mc", q: "Was it sunny yesterday?", ko: "어제 해가 쨍쨍했니?", o: ["Yes, it was.", "Yes, it were."], a: 0, why: "it 뒤에는 was!" },
+   { t: "mc", q: "Were they in the garden?", ko: "그들은 정원에 있었니?", o: ["No, they wasn't.", "No, they weren't."], a: 1, why: "they 뒤에는 were, 아니면 weren't!" },
+  ] },
+  { id: "s5", p: 2, min: 12, h: "읽고 답해요", lead: "글을 두 번 듣고, 소리 내어 한 번 읽어요. 맞으면 O, 틀리면 X. 마지막엔 이 글을 가장 잘 줄인 문장을 골라요.",
+   story: { title: "Mina's Holiday", lines: ["Hi! I'm Mina. I've got a little brother, Joon.", "Joon has got a pet rabbit. Its name is Bun.", "Last week we were on holiday at Grandma's house.", "It was sunny. We were in the garden all day.", "Bun was in the garden too! Joon was very happy."], ko: "안녕! 나는 미나야. 나는 남동생 준이가 있어. 준이는 반려 토끼가 있어. 이름은 번이야. 지난주에 우리는 할머니 댁에서 방학을 보냈어. 해가 쨍쨍했어. 우리는 하루 종일 정원에 있었어. 번도 정원에 있었어! 준이는 아주 기뻤어." },
+   qs: [
+   { t: "mc", q: "Mina has got a little sister.", ko: "미나는 여동생이 있다.", o: ["O", "X"], a: 1, why: "미나는 남동생(brother)이 있어요." },
+   { t: "mc", q: "Joon has got a pet rabbit.", ko: "준이는 반려 토끼가 있다.", o: ["O", "X"], a: 0, why: "Joon has got a pet rabbit. 맞아요!" },
+   { t: "mc", q: "It was rainy.", ko: "비가 왔다.", o: ["O", "X"], a: 1, why: "It was sunny. 해가 쨍쨍했어요." },
+   { t: "mc", q: "They were in the garden.", ko: "그들은 정원에 있었다.", o: ["O", "X"], a: 0, why: "We were in the garden all day. 맞아요!" },
+   { t: "mc", sum: true, q: "이 글을 가장 잘 줄인 문장은?", o: ["Joon has got a red jumper.", "Mina, Joon and Bun were in Grandma's garden on holiday, and it was sunny.", "Mina was at school all day."], a: 1, why: "할머니 댁 정원에서 즐거운 방학을 보냈다는 게 이 글의 중심이에요." },
+  ] },
+  { id: "s6", p: 2, min: 8, h: "문장 만들기", lead: "단어 카드를 순서대로 눌러 문장을 만들어요. 틀리면 '다시'를 눌러요.", qs: [
+   { t: "sc", w: ["dog.", "I", "a", "have"], a: "I have a dog.", ko: "나는 개가 있어요." },
+   { t: "sc", w: ["cat.", "has", "She", "got", "a"], a: "She has got a cat.", ko: "그녀는 고양이가 있어요." },
+   { t: "sc", w: ["school.", "were", "at", "We"], a: "We were at school.", ko: "우리는 학교에 있었어요." },
+   { t: "sc", w: ["sunny.", "It", "was"], a: "It was sunny.", ko: "해가 쨍쨍했어요." },
+   { t: "sc", w: ["jumper.", "He", "a", "red", "has"], a: "He has a red jumper.", ko: "그는 빨간 스웨터가 있어요." },
+  ] },
+  { id: "s7", p: 2, min: 8, h: "나에 대해 써 봐요", lead: "카드를 눌러 넣거나 직접 써요. Check로 확인하고 ▶로 내 문장을 들어 봐요.", qs: [
+   { t: "wr", q: "I have got ___.", ko: "나는 ___ 이(가) 있어요.", chips: ["I have got a sister.", "I have got a pet fish.", "I have got a blue jumper.", "I have got a big garden."], need: /\bi('ve| have)\s+got\b/i, needMsg: "I have got … 으로 써 보세요.", model: "I have got a little brother." },
+   { t: "wr", q: "Yesterday I was ___.", ko: "어제 나는 ___ 였어요/에 있었어요.", chips: ["Yesterday I was happy.", "Yesterday I was at home.", "Yesterday I was in the garden.", "Yesterday I was tired."], need: /\bi\s+was\b/i, needMsg: "I was … 로 써 보세요.", model: "Yesterday I was in the park." },
+   { t: "wr", q: "My family was / were ___.", ko: "우리 가족은 ___ 에 있었어요. (가족 여럿이면 were!)", chips: ["My mum was at work.", "My dad was at home.", "My grandparents were on holiday."], need: /\b(was|were)\b/i, needMsg: "was 나 were 를 넣어 써 보세요.", model: "My mum was in the garden." },
+  ] },
+  { id: "s8", p: 2, min: 6, h: "단어 받아쓰기", lead: "▶를 눌러 듣고 철자를 써요. 뜻이 힌트예요.", qs: [
+   { t: "sp", w: "pet", ko: "반려동물" }, { t: "sp", w: "garden", ko: "정원" }, { t: "sp", w: "holiday", ko: "방학" }, { t: "sp", w: "jumper", ko: "스웨터" }, { t: "sp", w: "sunny", ko: "해가 쨍쨍한" },
+  ] },
+ ] };
+
+const G6 = {
+ tab: "Year 7",
+ intro: "Year 7 · 1일차. have와 have got (영국식), was / were를 규칙 정리부터 빈칸, 바꿔 쓰기, 오류 고치기, 독해와 요약, 영작까지 연습해요. 오늘의 단어 5개도 익혀요. 1교시 40분, 2교시 40분이에요.",
+ words: [
+  { w: "anxious", ko: "불안한, 걱정하는", ex: "She was anxious before the maths test.", exko: "그녀는 수학 시험 전에 불안했다." },
+  { w: "relieved", ko: "안도한, 마음이 놓인", ex: "We were relieved when the bus finally arrived.", exko: "버스가 마침내 왔을 때 우리는 안도했다." },
+  { w: "belongings", ko: "소지품, 가진 물건", ex: "Please check your belongings before you leave.", exko: "떠나기 전에 소지품을 확인해 주세요." },
+  { w: "librarian", ko: "(도서관) 사서", ex: "The librarian has got a list of lost items.", exko: "사서는 분실물 목록을 가지고 있다." },
+  { w: "valuable", ko: "값비싼, 소중한", ex: "Has your bag got anything valuable in it?", exko: "네 가방에 값비싼 물건이 들어 있니?" },
+ ],
+ rules: [
+  { h: "have = have got", p: ["뜻은 같아요. 영국 영어에서는 말할 때 have got을 아주 많이 써요.", "줄임말: I've got / he's got / they've got", "have breakfast, have a shower처럼 '행동'을 말할 땐 got을 쓰지 않아요."], ex: ["Tom <b>has</b> two sisters. = Tom <b>has got</b> two sisters.", "I'<b>ve got</b> a headache."] },
+  { h: "부정과 질문", p: ["부정: don't / doesn't have = haven't / hasn't got", "질문: Do / Does … have? = Have / Has … got?", "대답 짝 맞추기: Do you have? → Yes, I do. / Have you got? → Yes, I have."], ex: ["She <b>doesn't have</b> a car. = She <b>hasn't got</b> a car.", "<b>Has</b> he <b>got</b> a phone? No, he <b>hasn't</b>."] },
+  { h: "was / were", p: ["I · he · she · it → was / wasn't", "you · we · they → were / weren't", "질문: Was / Were + 주어 …? · 의문사: Why were you …?"], ex: ["The museum <b>wasn't</b> open.", "Where <b>were</b> you last night?"] },
+ ],
+ table: [["주어", "have (현재)", "have got (현재)", "be (과거)"], ["I", "I have / I don't have", "I've got / I haven't got", "I was / I wasn't"], ["you · we · they", "have / don't have", "'ve got / haven't got", "were / weren't"], ["he · she · it", "has / doesn't have", "'s got / hasn't got", "was / wasn't"]],
+ secs: [
+  { id: "w", p: 1, min: 6, h: "오늘의 단어 5개", lead: "단어와 예문을 듣고 따라 말해요. 예문 속 have got / was / were도 함께 봐요.", vocab: true, qs: [] },
+  { id: "wq", p: 1, min: 4, h: "단어 뜻 확인", lead: "예문 속 단어의 뜻을 골라요.", qs: [
+   { t: "mc", q: "She was anxious before the maths test.", ko: "anxious 의 뜻은?", o: ["신이 난", "불안한", "지루한"], a: 1, why: "anxious = 불안한, 걱정하는" },
+   { t: "mc", q: "We were relieved when the bus finally arrived.", ko: "relieved 의 뜻은?", o: ["안도한", "화가 난", "놀란"], a: 0, why: "relieved = 안도한, 마음이 놓인" },
+   { t: "mc", q: "Please check your belongings before you leave.", ko: "belongings 의 뜻은?", o: ["소속", "소지품", "친척"], a: 1, why: "belongings = 소지품" },
+   { t: "mc", q: "Has your bag got anything valuable in it?", ko: "valuable 의 뜻은?", o: ["값비싼, 소중한", "무거운", "쓸모없는"], a: 0, why: "valuable = 값비싼, 소중한" },
+  ] },
+  { id: "r", p: 1, min: 6, h: "규칙 정리", lead: "표와 규칙을 읽고, ▶ 예문을 따라 말해요.", rules: true, qs: [] },
+  { id: "s1", p: 1, min: 9, h: "빈칸 채우기: have 형태", lead: "빈칸에 들어갈 말을 쓰고 Check를 눌러요. (괄호 안 힌트 참고)", qs: [
+   { t: "fi", q: "My sister ___ long hair. (have)", a: ["has"], why: "My sister = she → has" },
+   { t: "fi", q: "___ your dad got a car?", a: ["has"], why: "have got 질문: Has + he/she + got?" },
+   { t: "fi", q: "We ___ any homework today. (not have, 2단어)", a: ["don't have", "do not have", "haven't got", "have not got"], why: "don't have = haven't got 둘 다 정답!" },
+   { t: "fi", q: "___ Minho have a smartphone?", a: ["does"], why: "do 질문에서 Minho = he → Does" },
+   { t: "fi", q: "It's a small flat. It ___ got a garden. (부정)", a: ["hasn't", "has not"], why: "it → hasn't got" },
+   { t: "fi", q: "\"Do you have a rubber?\" \"No, I ___.\"", a: ["don't", "do not"], why: "Do로 물으면 don't로 대답 (rubber = 영국식 지우개)" },
+   { t: "fi", q: "\"Have they got a dog?\" \"Yes, they ___.\"", a: ["have"], why: "Have로 물으면 have로 대답 (got은 빼요)" },
+   { t: "fi", q: "I can't come to football. I've ___ a bad cold.", a: ["got"], why: "I've got = I have" },
+  ] },
+  { id: "s2", p: 1, min: 7, h: "바꿔 쓰기: have ↔ have got", lead: "같은 뜻의 다른 문장으로 바꿔 써요. 마침표·물음표까지 써 보세요.", qs: [
+   { t: "fi", wide: true, q: "Tom has two sisters. → (have got)", a: ["Tom has got two sisters.", "Tom's got two sisters."], why: "has → has got (줄임 Tom's got)" },
+   { t: "fi", wide: true, q: "They don't have a garage. → (have got)", a: ["They haven't got a garage.", "They have not got a garage."], why: "don't have → haven't got" },
+   { t: "fi", wide: true, q: "Does she have a bike? → (have got)", a: ["Has she got a bike?"], why: "Does she have → Has she got" },
+   { t: "fi", wide: true, q: "I've got a headache. → (have)", a: ["I have a headache."], why: "I've got → I have" },
+  ] },
+  { id: "s3", p: 1, min: 8, h: "was · were · wasn't · weren't", lead: "알맞은 말을 써요.", qs: [
+   { t: "fi", q: "Last year Jiwoo ___ 11, so she is 12 now.", a: ["was"], why: "작년 → was" },
+   { t: "fi", q: "\"___ you at the library yesterday?\" \"Yes, I was.\"", a: ["were"], why: "you → Were you …?" },
+   { t: "fi", q: "The museum ___ open on Monday, so we went on Tuesday.", a: ["wasn't", "was not"], why: "월요일에 문을 안 열어서 화요일에 갔어요 → wasn't" },
+   { t: "fi", q: "My parents ___ at home last night. They were at a concert.", a: ["weren't", "were not"], why: "집에 없었으니 weren't" },
+   { t: "fi", q: "The test ___ difficult. It was easy!", a: ["wasn't", "was not"], why: "쉬웠으니 wasn't" },
+   { t: "fi", q: "\"Why ___ you late this morning?\" \"The bus was late.\"", a: ["were"], why: "Why were you …?" },
+  ] },
+  { id: "s4", p: 2, min: 6, h: "틀린 문장 고치기", lead: "올바른 문장을 골라요.", qs: [
+   { t: "mc", q: "She have got a new phone.", o: ["She has got a new phone.", "She have a new phone.", "She got has a new phone."], a: 0, why: "she → has got" },
+   { t: "mc", q: "Do you got a brother?", o: ["Do you have got a brother?", "Have you got a brother?", "Are you got a brother?"], a: 1, why: "Have you got …? 또는 Do you have …?" },
+   { t: "mc", q: "We was at the beach last summer.", o: ["We were at the beach last summer.", "We are at the beach last summer.", "We wasn't at the beach last summer."], a: 0, why: "we → were" },
+   { t: "mc", q: "He doesn't has a bike.", o: ["He doesn't got a bike.", "He doesn't have a bike.", "He don't have a bike."], a: 1, why: "doesn't 뒤에는 동사원형 have" },
+  ] },
+  { id: "s5", p: 2, min: 14, h: "독해: The Lost Backpack", lead: "글을 듣고 두 번 읽어요. 질문에 답한 뒤, 마지막엔 글 전체를 가장 잘 요약한 문장을 골라요.",
+   story: { title: "The Lost Backpack", lines: [
+    "Last Saturday, Seo-yeon was at the city library with her friend Leo. They were there for three hours.",
+    "When they left, Seo-yeon's backpack wasn't on her chair. \"Have you got my backpack?\" she asked Leo. \"No, I haven't,\" he said. \"What has it got in it?\"",
+    "\"It's got all my belongings: my notebook, my pencil case and my new tablet. The tablet is really valuable!\" They were both very anxious, so they went to the front desk.",
+    "The librarian smiled. \"Was it a green backpack with a yellow star?\" \"Yes, it was!\" Someone found it in the reading room.",
+    "Seo-yeon was so relieved. Now she has got a new rule: she always checks her chair before she leaves."],
+    ko: "지난 토요일, 서연이는 친구 레오와 시립 도서관에 있었다. 둘은 세 시간 동안 그곳에 있었다. 나갈 때 서연이의 가방이 의자에 없었다. \"내 가방 가지고 있니?\" \"아니.\" \"안에 뭐가 들었는데?\" \"내 소지품 전부야. 공책, 필통, 새 태블릿. 태블릿은 정말 비싸!\" 둘은 매우 불안해서 안내 데스크에 갔다. 사서가 미소 지었다. \"노란 별이 있는 초록 가방이었니?\" \"네!\" 누군가 열람실에서 찾았다. 서연이는 정말 안도했다. 이제 서연이에게는 새 규칙이 있다. 나가기 전에 항상 의자를 확인한다." },
+   qs: [
+   { t: "mc", q: "Where were Seo-yeon and Leo last Saturday?", o: ["in a park", "at the city library", "at school"], a: 1, why: "Seo-yeon was at the city library with her friend Leo." },
+   { t: "mc", q: "\"Has Leo got the backpack?\" Choose the right answer.", o: ["No, he hasn't.", "No, he doesn't.", "No, he wasn't."], a: 0, why: "Has … got? → No, he hasn't." },
+   { t: "mc", q: "What has the backpack got in it?", o: ["a notebook, a pencil case and a tablet", "books from the library", "a phone and some money"], a: 0, why: "It's got … my notebook, my pencil case and my new tablet." },
+   { t: "mc", q: "Why were they anxious?", o: ["Because the library was closed.", "Because the bag had valuable things in it and it was missing.", "Because Leo was late."], a: 1, why: "값비싼 태블릿이 든 가방이 없어져서 불안했어요." },
+   { t: "mc", q: "Who had the backpack?", o: ["Leo", "the librarian", "Seo-yeon's mum"], a: 1, why: "사서(librarian)가 가방에 대해 물었어요. 누군가 열람실에서 찾아 맡겼어요." },
+   { t: "mc", q: "How did Seo-yeon feel at the end?", o: ["angry", "bored", "relieved"], a: 2, why: "Seo-yeon was so relieved. (안도했다)" },
+   { t: "mc", sum: true, q: "이 글을 가장 잘 요약한 문장은?", o: ["Leo took Seo-yeon's backpack as a joke.", "Seo-yeon lost her backpack at the library, but it was found, and now she always checks her chair.", "Seo-yeon bought a new tablet at the library."], a: 1, why: "잃어버림 → 찾음 → 새 습관, 세 부분을 모두 담은 문장이 요약이에요." },
+  ] },
+  { id: "s6", p: 2, min: 6, h: "질문 문장 만들기", lead: "단어 카드를 순서대로 눌러 질문을 만들어요.", qs: [
+   { t: "sc", w: ["interesting?", "the", "Was", "film"], a: "Was the film interesting?", ko: "그 영화 재미있었어? (film = 영국식 movie)" },
+   { t: "sc", w: ["you", "last night?", "Where", "were"], a: "Where were you last night?", ko: "어젯밤 어디 있었어?" },
+   { t: "sc", w: ["got?", "brothers", "she", "How many", "has"], a: "How many brothers has she got?", ko: "그녀는 형제가 몇 명이야?" },
+   { t: "sc", w: ["anxious", "Why", "you", "were", "yesterday?"], a: "Why were you anxious yesterday?", ko: "어제 왜 불안했어?" },
+  ] },
+  { id: "s7", p: 2, min: 10, h: "영작: 나의 이야기", lead: "각 문제의 조건에 맞게 써요. Check를 누르면 조건을 지켰는지 알려 주고 예시 답안을 보여 줘요.", qs: [
+   { t: "wr", q: "내가 가진 것 1개와 가지지 않은 것 1개를 have got으로 써요.", need: /\b(i've|i have)\s+got\b/i, need2: /\b(haven'?t|have not)\s+got\b/i, needMsg: "I've got … 와 I haven't got … 를 둘 다 써 보세요.", model: "I've got a bike. I haven't got a pet." },
+   { t: "wr", q: "어제 오후 3시에 어디에 있었나요? was를 써서 2문장으로.", need: /\bwas\b/i, needMsg: "was를 넣어 써 보세요.", model: "At 3:00 yesterday afternoon, I was at my piano lesson. My brother was at home." },
+   { t: "wr", q: "불안했던(anxious) 때와 안도했던(relieved) 때를 써요.", need: /\banxious\b/i, need2: /\brelieved\b/i, needMsg: "anxious 와 relieved 를 둘 다 넣어 써 보세요.", model: "I was anxious before my English test. I was relieved when it was over." },
+   { t: "wr", q: "친구에게 할 질문 2개: Have you got …? 하나, Were you …? 하나.", need: /\bhave\s+you\s+got\b/i, need2: /\bwere\s+you\b/i, needMsg: "Have you got …? 와 Were you …? 를 둘 다 써 보세요.", model: "Have you got any valuable belongings? Were you at school yesterday?" },
+  ] },
+  { id: "s8", p: 2, min: 4, h: "단어 받아쓰기", lead: "▶를 눌러 듣고 철자를 써요.", qs: [
+   { t: "sp", w: "anxious", ko: "불안한" }, { t: "sp", w: "relieved", ko: "안도한" }, { t: "sp", w: "belongings", ko: "소지품" }, { t: "sp", w: "librarian", ko: "사서" }, { t: "sp", w: "valuable", ko: "값비싼" },
+  ] },
+ ] };
+
+const GA = {
+ tab: "성인",
+ intro: "성인 · 1일차. 영국식 have got과 have의 차이(소유 vs 행동, 과거형 had), was / were와 there was / there were를 직장·일상 상황으로 연습해요. 오늘의 단어 5개도 익혀요. 1교시 40분, 2교시 40분이에요.",
+ words: [
+  { w: "commute", ko: "통근, 통근하다", ex: "My commute was terrible this morning.", exko: "오늘 아침 출근길이 끔찍했어요." },
+  { w: "appointment", ko: "(병원·업무) 예약, 약속", ex: "I've got a dentist appointment at three.", exko: "3시에 치과 예약이 있어요." },
+  { w: "deadline", ko: "마감 기한", ex: "We haven't got much time before the deadline.", exko: "마감까지 시간이 별로 없어요." },
+  { w: "colleague", ko: "직장 동료", ex: "My colleague wasn't in the office yesterday.", exko: "제 동료는 어제 사무실에 없었어요." },
+  { w: "exhausted", ko: "기진맥진한, 녹초가 된", ex: "We were exhausted after the long meeting.", exko: "긴 회의 후에 우리는 녹초가 됐어요." },
+ ],
+ rules: [
+  { h: "have got은 '소유·상태'에만", p: ["영국 구어에서는 가진 것·가족·병·일정을 말할 때 have got을 아주 많이 써요.", "식사·샤워·회의 같은 '행동'에는 have만: have lunch, have a shower, have a meeting (진행 중이면 I'm having lunch).", "'일정이 잡혀 있다'는 소유처럼 보고 have got 가능: I've got a meeting at ten."], ex: ["She's <b>got</b> two children. = She <b>has</b> two children.", "I <b>have</b> a shower every morning. (got ✗)"] },
+  { h: "부정·질문을 섞지 않기", p: ["have 계열: don't / doesn't have, Do / Does … have?", "have got 계열: haven't / hasn't got, Have / Has … got?", "섞으면 틀려요: Do you have got …? ✗ · I don't have got ✗", "과거는 had / didn't have / Did you have …? (had got으로 소유를 말하지 않아요)"], ex: ["<b>Have</b> you <b>got</b> a minute? No, I <b>haven't</b>.", "<b>Did</b> you <b>have</b> a car in London?"] },
+  { h: "was / were, there was / there were", p: ["I · he · she · it → was / wasn't, you · we · they → were / weren't", "있었다: There was + 단수·셀 수 없는 명사, There were + 복수 명사", "질문: Was / Were + 주어 …? · Were there any …?"], ex: ["<b>There was</b> a lot of traffic.", "<b>Were there</b> any messages for me?"] },
+ ],
+ table: [["", "현재 (have)", "현재 (have got)", "과거"], ["긍정", "I have / she has", "I've got / she's got", "I had / she had"], ["부정", "I don't have / she doesn't have", "I haven't got / she hasn't got", "I didn't have"], ["질문", "Do you have …? / Does she have …?", "Have you got …? / Has she got …?", "Did you have …?"], ["be 과거", "I · he · she · it was", "you · we · they were", "there was / there were"]],
+ secs: [
+  { id: "w", p: 1, min: 6, h: "오늘의 단어 5개", lead: "단어와 예문을 듣고 따라 말해요. 예문 속 have got · was · were도 함께 봐요.", vocab: true, qs: [] },
+  { id: "wq", p: 1, min: 4, h: "단어 뜻 확인", lead: "예문 속 단어의 뜻을 골라요.", qs: [
+   { t: "mc", q: "My commute was terrible this morning.", ko: "commute 의 뜻은?", o: ["회의", "통근", "점심시간"], a: 1, why: "commute = 통근(길)" },
+   { t: "mc", q: "I've got a dentist appointment at three.", ko: "appointment 의 뜻은?", o: ["예약, 약속", "임명", "실망"], a: 0, why: "여기서 appointment = (치과) 예약" },
+   { t: "mc", q: "We haven't got much time before the deadline.", ko: "deadline 의 뜻은?", o: ["출발 시간", "마감 기한", "점심 마감"], a: 1, why: "deadline = 마감 기한" },
+   { t: "mc", q: "We were exhausted after the long meeting.", ko: "exhausted 의 뜻은?", o: ["신이 난", "지루한", "녹초가 된"], a: 2, why: "exhausted = 기진맥진한" },
+  ] },
+  { id: "r", p: 1, min: 6, h: "규칙 정리", lead: "표와 규칙을 읽고, ▶ 예문을 따라 말해요.", rules: true, qs: [] },
+  { id: "s1", p: 1, min: 9, h: "빈칸 채우기: have / have got / had", lead: "빈칸에 들어갈 말을 쓰고 Check를 눌러요. 괄호 안 조건을 지켜요.", qs: [
+   { t: "fi", q: "___ you got a minute?", a: ["have"], why: "have got 질문: Have you got …?" },
+   { t: "fi", q: "Our office ___ got a car park. (부정)", a: ["hasn't", "has not"], why: "office = it → hasn't got" },
+   { t: "fi", q: "\"Does your company have a gym?\" \"Yes, it ___.\"", a: ["does"], why: "Does로 물으면 does로 대답" },
+   { t: "fi", q: "I usually ___ lunch at my desk. (have / have got 중 알맞은 것)", a: ["have"], why: "식사는 행동 → have만 (have got ✗)" },
+   { t: "fi", q: "She ___ a meeting at ten, so she can't talk now. (have got, 줄임형)", a: ["'s got", "’s got", "has got"], why: "예정된 일정은 have got 가능: She's got a meeting." },
+   { t: "fi", q: "We ___ enough chairs for everyone. (not have got)", a: ["haven't got", "have not got"], why: "we → haven't got" },
+   { t: "fi", q: "Last year we ___ an office in Manchester. (have의 과거)", a: ["had"], why: "소유의 과거는 had (had got ✗)" },
+   { t: "fi", q: "\"Has he got your number?\" \"No, he ___.\"", a: ["hasn't", "has not"], why: "Has … got? → No, he hasn't." },
+  ] },
+  { id: "s2", p: 1, min: 7, h: "have got을 쓸 수 있을까?", lead: "자연스러운 쪽을 골라요. '소유·상태'인지 '행동'인지 먼저 생각해요.", qs: [
+   { t: "mc", q: "I ___ a shower every morning.", o: ["have", "'ve got"], a: 0, why: "샤워는 행동 → have" },
+   { t: "mc", q: "She ___ two children.", o: ["has", "'s got", "둘 다 가능"], a: 2, why: "가족은 소유 → 둘 다 가능" },
+   { t: "mc", q: "We ___ a great time at the party last night.", o: ["had", "had got"], a: 0, why: "과거·경험 → had" },
+   { t: "mc", q: "___ a car when you lived in London?", o: ["Did you have", "Had you got"], a: 0, why: "과거 소유 질문은 Did you have …?" },
+   { t: "mc", q: "I can't come. I ___ a terrible cold.", o: ["'ve got", "'m having got"], a: 0, why: "병·증상은 have got 가능 (I've got a cold)" },
+  ] },
+  { id: "s3", p: 1, min: 8, h: "was / were / there was / there were", lead: "알맞은 말을 써요. (2단어 답도 있어요)", qs: [
+   { t: "fi", q: "___ a lot of traffic on the way to work. (2단어)", a: ["there was"], why: "traffic은 셀 수 없음 → There was" },
+   { t: "fi", q: "___ any messages for me while I was out? (2단어)", a: ["were there"], why: "messages(복수) 질문 → Were there …?" },
+   { t: "fi", q: "The trains ___ on time yesterday, so I was late. (부정)", a: ["weren't", "were not"], why: "trains(복수) → weren't" },
+   { t: "fi", q: "\"___ the presentation OK?\" \"Yes, it went really well.\"", a: ["was"], why: "presentation(단수) → Was …?" },
+   { t: "fi", q: "Where ___ you on Friday afternoon?", a: ["were"], why: "you → were" },
+   { t: "fi", q: "I ___ at home when you called. I was at the gym.", a: ["wasn't", "was not"], why: "집에 없었으니 wasn't" },
+  ] },
+  { id: "s4", p: 2, min: 6, h: "틀린 문장 고치기", lead: "올바른 문장을 골라요.", qs: [
+   { t: "mc", q: "Do you have got a pen?", o: ["Do you got a pen?", "Have you got a pen?", "Have you a got pen?"], a: 1, why: "have got 질문은 Have you got …? (또는 Do you have …?)" },
+   { t: "mc", q: "There was three people in the room.", o: ["There were three people in the room.", "There are three people in the room yesterday.", "There was three peoples in the room."], a: 0, why: "people(복수) → There were" },
+   { t: "mc", q: "Did you had a good weekend?", o: ["Did you have a good weekend?", "Had you got a good weekend?", "Did you got a good weekend?"], a: 0, why: "did 뒤에는 동사원형 have" },
+   { t: "mc", q: "She's got lunch at twelve every day.", o: ["She has lunch at twelve every day.", "She's having got lunch at twelve.", "She got lunch at twelve every day."], a: 0, why: "식사(행동)·습관 → has lunch" },
+  ] },
+  { id: "s5", p: 2, min: 14, h: "독해: 동료의 이메일", lead: "이메일을 듣고 두 번 읽어요. 질문에 답한 뒤, 마지막엔 전체 내용을 가장 잘 요약한 문장을 골라요.",
+   story: { title: "Re: Monday's meeting", lines: [
+    "Hi Daniel,",
+    "Sorry I wasn't at the meeting on Monday. My commute was a nightmare: there were no trains because of the strike, and the buses were completely full. By the time I got to the office, I was exhausted and the meeting was over.",
+    "I've got the notes from Priya, so I know the main points. The deadline for the report is now the 15th, and we haven't got much time.",
+    "Have you got any time on Thursday morning? I've got a dentist appointment at eleven, but I'm free from nine to half past ten.",
+    "Also, were the clients happy with the new design? Priya said there were a few questions about the price.",
+    "Thanks, Emma"],
+    ko: "다니엘에게, 월요일 회의에 못 가서 미안해요. 출근길이 악몽이었어요. 파업 때문에 기차가 없었고 버스는 꽉 찼어요. 사무실에 도착했을 땐 녹초였고 회의는 끝나 있었어요. 프리야에게 회의록을 받아서 요점은 알아요. 보고서 마감이 15일로 바뀌었고 시간이 많지 않아요. 목요일 오전에 시간 있어요? 11시에 치과 예약이 있지만 9시부터 10시 반까지는 괜찮아요. 그리고 고객들은 새 디자인을 마음에 들어 했나요? 프리야 말로는 가격에 대해 질문이 몇 개 있었다고 하네요. 고마워요, 엠마" },
+   qs: [
+   { t: "mc", q: "Why wasn't Emma at the meeting?", o: ["She was ill.", "She had travel problems.", "She was with a client."], a: 1, why: "기차가 없고 버스가 꽉 차서 늦었어요 (commute was a nightmare)." },
+   { t: "mc", q: "How does Emma know the main points?", o: ["She has got Priya's notes.", "Daniel phoned her.", "She was at the end of the meeting."], a: 0, why: "I've got the notes from Priya." },
+   { t: "mc", q: "What is the new deadline?", o: ["Thursday", "the 15th", "Monday"], a: 1, why: "The deadline for the report is now the 15th." },
+   { t: "mc", q: "When is Emma free on Thursday?", o: ["from 9 to 10:30", "at 11", "all afternoon"], a: 0, why: "I'm free from nine to half past ten. (11시는 치과)" },
+   { t: "mc", q: "What does Emma want to know about the clients?", o: ["if they were happy with the new design", "if they have got a new office", "if they were late"], a: 0, why: "Were the clients happy with the new design?" },
+   { t: "mc", sum: true, q: "이 이메일을 가장 잘 요약한 문장은?", o: ["Emma was ill on Monday and can't work this week.", "Emma missed Monday's meeting because of travel problems and wants to meet Daniel on Thursday to work on the report before the deadline.", "Daniel has got a dentist appointment on Thursday morning."], a: 1, why: "결석 이유 → 마감 → 목요일 일정 제안, 핵심을 모두 담았어요." },
+  ] },
+  { id: "s6", p: 2, min: 6, h: "문장 만들기", lead: "단어 카드를 순서대로 눌러 문장을 만들어요.", qs: [
+   { t: "sc", w: ["got", "Have", "a minute?", "you"], a: "Have you got a minute?", ko: "잠깐 시간 있어요?" },
+   { t: "sc", w: ["any", "Were", "problems?", "there"], a: "Were there any problems?", ko: "문제가 있었나요?" },
+   { t: "sc", w: ["your", "How", "commute?", "was"], a: "How was your commute?", ko: "출근길은 어땠어요?" },
+   { t: "sc", w: ["hasn't", "got", "The office", "a printer."], a: "The office hasn't got a printer.", ko: "사무실에 프린터가 없어요." },
+  ] },
+  { id: "s7", p: 2, min: 10, h: "영작: 나의 상황", lead: "조건에 맞게 써요. Check를 누르면 조건을 지켰는지 알려 주고 예시 답안을 보여 줘요.", qs: [
+   { t: "wr", q: "동료에게 메시지: 오늘 아침 회의에 늦은 이유를 was 또는 were로 2문장.", need: /\b(was|were)\b/i, needMsg: "was 나 were 를 넣어 써 보세요.", model: "Sorry I was late this morning. There was an accident on the motorway and the traffic was awful." },
+   { t: "wr", q: "요즘 나의 상황: have got 긍정 1문장, 부정 1문장.", need: /\b(i've|i have)\s+got\b/i, need2: /\b(haven'?t|have not)\s+got\b/i, needMsg: "I've got … 와 I haven't got … 를 둘 다 써 보세요.", model: "I've got a lot of work this week. I haven't got time for the gym." },
+   { t: "wr", q: "지난 주말 묘사: There was 와 There were 를 모두 사용.", need: /\bthere\s+was\b/i, need2: /\bthere\s+were\b/i, needMsg: "There was … 와 There were … 를 둘 다 써 보세요.", model: "There was a small market near my flat. There were lots of people, so it was busy." },
+   { t: "wr", q: "일정 잡기: Have you got …? 로 묻고, appointment 나 deadline 을 넣어 이유를 말해요.", need: /\bhave\s+you\s+got\b/i, need2: /\b(appointment|deadline)\b/i, needMsg: "Have you got …? 와 appointment / deadline 을 넣어 써 보세요.", model: "Have you got any time on Friday? I've got an appointment on Thursday, and the deadline is next Monday." },
+  ] },
+  { id: "s8", p: 2, min: 4, h: "단어 받아쓰기", lead: "▶를 눌러 듣고 철자를 써요.", qs: [
+   { t: "sp", w: "commute", ko: "통근" }, { t: "sp", w: "appointment", ko: "예약" }, { t: "sp", w: "deadline", ko: "마감" }, { t: "sp", w: "colleague", ko: "동료" }, { t: "sp", w: "exhausted", ko: "녹초가 된" },
+  ] },
+ ] };
+
+// ---------- state ----------
+const KEY = "ws-2026-12-26" + ((/^#only-([26a])$/.exec(location.hash) || [])[1] ? "-" + location.hash.slice(6) : "");
+let st = { g: "2", a: {} };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.a) st = s; } catch (_) {}
+const hot = self.claude && self.claude.hot;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {} };
+if (hot) hot.snapshot(() => st);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = s => String(s).trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").replace(/[.?!]+$/, "");
+const D = () => st.g === "6" ? G6 : st.g === "a" ? GA : G2;
+const ans = id => st.a[st.g + ":" + id];
+const setAns = (id, v) => { st.a[st.g + ":" + id] = v; save(); };
+const shuffleOnce = (id, arr) => { const k = id + ":order"; let o = ans(k); if (!o) { o = arr.map((_, i) => i).sort(() => Math.random() - .5); setAns(k, o); } return o.map(i => arr[i]); };
+
+function speak(text) {
+ try { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = st.g === "2" ? 0.8 : 0.95; speechSynthesis.speak(u); } catch (_) {}
+}
+
+// ---------- render ----------
+function qHTML(sec, q, i) {
+ const id = sec.id + "-" + i, a = ans(id), num = `<span class="n">${i + 1}</span>`;
+ if (q.t === "mc") {
+  const done = a !== undefined, ok = done && a === q.a;
+  const qtext = q.q.replace("___", "<u></u>");
+  return `<div class="q ${done ? (ok ? "ok" : "no") : ""}" id="q-${id}"><p class="qt">${num}${q.sum ? "<span>요약 고르기 · </span>" : ""}${qtext}</p>${q.ko ? `<p class="ko">${esc(q.ko)}</p>` : ""}
+   <div class="opts ${q.o.some(o => o.length > 14) ? "col" : ""}">${q.o.map((o, k) => `<button type="button" data-mc="${id}" data-k="${k}" class="${done ? (k === q.a ? "right" : k === a ? "wrong" : "") : ""}" ${done ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>
+   ${done ? `<p class="why">${ok ? "정답! " : "아쉬워요. "}${esc(q.why)}</p>` : ""}</div>`;
+ }
+ if (q.t === "fi") {
+  const done = a && a.checked, ok = done && a.ok;
+  const parts = q.q.split("___");
+  const field = `<input class="f ${q.wide ? "" : "s"}" id="in-${id}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(a ? a.v : "")}" ${done && ok ? "disabled" : ""} aria-label="답">`;
+  return `<div class="q ${done ? (ok ? "ok" : "no") : ""}" id="q-${id}"><p class="qt">${num}${q.wide ? esc(q.q) : esc(parts[0]) + "<u></u>" + esc(parts[1] || "")}</p>
+   <div class="row">${field}<button class="btn" type="button" data-fi="${id}">Check</button>${done && !ok ? `<button class="btn ghost" type="button" data-show="${id}">정답 보기</button>` : ""}</div>
+   ${done ? `<p class="why">${ok ? "정답! " : a.shown ? "정답: " + esc(q.a[0]) + " · " : "다시 해 봐요. "}${ok || a.shown ? esc(q.why) : ""}</p>` : ""}</div>`;
+ }
+ if (q.t === "sc") {
+  const built = (a && a.b) || [];
+  const tiles = shuffleOnce(id, q.w);
+  const done = a && a.checked, ok = done && a.ok;
+  return `<div class="q ${done ? (ok ? "ok" : "no") : ""}" id="q-${id}"><p class="qt">${num}${esc(q.ko)}</p>
+   <div class="built" aria-live="polite">${built.map(w => `<span>${esc(w)}</span>`).join("") || '<span style="background:none;color:var(--sub);font-weight:600">카드를 눌러요</span>'}</div>
+   <div class="tiles">${tiles.map((w, k) => `<button type="button" data-sc="${id}" data-w="${esc(w)}" ${built.includes(w) || ok ? "disabled" : ""}>${esc(w)}</button>`).join("")}</div>
+   <div class="row"><button class="btn" type="button" data-scc="${id}" ${built.length < q.w.length || ok ? "disabled" : ""}>Check</button><button class="btn ghost" type="button" data-scr="${id}">다시</button>
+   ${q.a && st.g ? `<button class="play" type="button" data-say="${esc(q.a)}">▶ 듣기</button>` : ""}</div>
+   ${done ? `<p class="why">${ok ? "정답! " + esc(q.a) : "순서를 다시 생각해 봐요. 문장은 대문자로 시작해요."}</p>` : ""}</div>`;
+ }
+ if (q.t === "sp") {
+  const done = a && a.checked, ok = done && a.ok;
+  return `<div class="q ${done ? (ok ? "ok" : "no") : ""}" id="q-${id}"><p class="qt">${num}<button class="play" type="button" data-say="${esc(q.w)}">▶ 듣기</button> <span class="ko" style="margin:0">(${esc(q.ko)})</span></p>
+   <div class="row"><input class="f s" id="in-${id}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(a ? a.v : "")}" ${ok ? "disabled" : ""} aria-label="철자"><button class="btn" type="button" data-sp="${id}">Check</button>${done && !ok ? `<button class="btn ghost" type="button" data-sps="${id}">정답 보기</button>` : ""}</div>
+   ${done ? `<p class="why">${ok ? "정답! " + esc(q.w) : a.shown ? "정답: " + esc(q.w) : "철자를 다시 확인해 봐요."}</p>` : ""}</div>`;
+ }
+ if (q.t === "wr") {
+  const v = a ? a.v : "", fb = a && a.fb;
+  return `<div class="q ${fb ? (fb.ok ? "ok" : "no") : ""}" id="q-${id}"><p class="qt">${num}${esc(q.q)}</p>${q.ko ? `<p class="ko">${esc(q.ko)}</p>` : ""}
+   ${q.chips ? `<div class="chips">${q.chips.map(c => `<button type="button" data-chip="${id}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
+   <div class="row"><textarea class="f" id="in-${id}" rows="2" aria-label="영어로 쓰기">${esc(v)}</textarea></div>
+   <div class="row"><button class="btn" type="button" data-wr="${id}">Check</button><button class="play" type="button" data-sayin="${id}">▶ 내 문장 듣기</button></div>
+   ${fb ? `<p class="why">${esc(fb.msg)}</p><p class="model">예시 답안: ${esc(q.model)}</p>` : ""}</div>`;
+ }
+ return "";
+}
+function secHTML(s, d, n) {
+ const head = `<h2>${n}. ${esc(s.h)} <span class="min">${s.min}분</span></h2><p class="lead">${esc(s.lead)}</p>`;
+ let body = "";
+ if (s.vocab) body = `<div class="words">${d.words.map(w => `<div class="box word"><div class="ww"><button class="play big" type="button" data-say="${esc(w.w)}">▶</button><span>${esc(w.w)}</span></div><p class="wk">${esc(w.ko)}</p><p class="ex"><button class="play" type="button" data-say="${esc(w.ex)}">▶</button> ${esc(w.ex)}</p><p class="ko" style="margin:0">${esc(w.exko)}</p></div>`).join("")}</div>`;
+ if (s.rules) body = `<div class="rule">${d.rules.map(r => `<div class="box"><h3>${esc(r.h)}</h3>${r.p.map(x => `<p>${x}</p>`).join("")}${r.ex.map(e => `<p class="ex"><button class="play" type="button" data-say="${esc(e.replace(/<[^>]+>/g, "").replace(/→.*/, "").replace(/=.*/, ""))}">▶</button> ${e}</p>`).join("")}</div>`).join("")}</div>
+  ${d.table ? `<div class="scrollx" style="margin-top:16px"><table>${d.table.map((r, i) => `<tr>${r.map(c => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join("")}</tr>`).join("")}</table></div>` : ""}`;
+ if (s.story) body = `<div class="story"><h3>${esc(s.story.title)}</h3>${s.story.lines.map(l => `<p>${esc(l)}</p>`).join("")}
+   <div class="row"><button class="play" type="button" data-say="${esc(s.story.lines.join(" "))}">▶ 글 전체 듣기</button><button class="play" type="button" data-ko="${s.id}">우리말 뜻 보기</button></div>
+   <p class="ko" id="ko-${s.id}" hidden style="margin-top:8px">${esc(s.story.ko)}</p></div>`;
+ return `<section class="band" id="${st.g}-${s.id}"><div class="wrap">${head}${body}${s.qs.map((q, i) => qHTML(s, q, i)).join("")}</div></section>`;
+}
+function render() {
+ const d = D();
+ document.getElementById("t2").setAttribute("aria-pressed", String(st.g === "2"));
+ document.getElementById("t6").setAttribute("aria-pressed", String(st.g === "6"));
+ document.getElementById("ta").setAttribute("aria-pressed", String(st.g === "a"));
+ document.getElementById("intro").textContent = d.intro;
+ let n = 0;
+ const num = new Map(d.secs.map(s => [s.id, ++n]));
+ document.getElementById("nav").innerHTML = [1, 2].map(pp => `<a href="#${st.g}-p${pp}" class="pp">${pp}교시</a>` + d.secs.filter(s => s.p === pp).map(s => `<a href="#${st.g}-${s.id}">${num.get(s.id)}. ${esc(s.h)}</a>`).join("")).join("");
+ document.getElementById("main").innerHTML = [1, 2].map(pp => {
+  const list = d.secs.filter(s => s.p === pp), tot = list.reduce((a, s) => a + s.min, 0);
+  return `<div class="period band" id="${st.g}-p${pp}"><div class="wrap"><div class="ph"><strong>${pp}교시</strong><span>${tot}분 · ${list.map(s => s.h).join(" → ")}</span>
+   <div class="timer"><span id="tm${pp}">${fmt(timers[pp].left)}</span><button class="btn" type="button" data-tm="${pp}">${timers[pp].run ? "잠깐 멈춤" : timers[pp].left < 2400 ? "계속" : "40분 시작"}</button><button class="btn ghost" type="button" data-tmr="${pp}">처음으로</button></div></div></div></div>`
+   + list.map(s => secHTML(s, d, num.get(s.id))).join("");
+ }).join("");
+ score();
+}
+const timers = { 1: { left: 2400, run: false, h: null }, 2: { left: 2400, run: false, h: null } };
+const fmt = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+function tick(pp) { const t = timers[pp]; t.left = Math.max(0, t.left - 1); const el = document.getElementById("tm" + pp); if (el) el.textContent = fmt(t.left); if (!t.left) { clearInterval(t.h); t.run = false; render(); } }
+function score() {
+ const d = D(); let tot = 0, ok = 0;
+ d.secs.forEach(s => s.qs.forEach((q, i) => { if (q.t === "wr") return; tot++; const a = ans(s.id + "-" + i); if (q.t === "mc" ? a === q.a : a && a.ok) ok++; }));
+ document.getElementById("scoreTxt").textContent = `${ok} / ${tot} 맞힘`;
+ document.getElementById("scoreBar").style.width = (tot ? ok / tot * 100 : 0) + "%";
+}
+function findQ(id) { const [sid, i] = id.split("-"); const s = D().secs.find(x => x.id === sid); return s && s.qs[+i]; }
+function rerenderQ(id) {
+ const [sid, i] = id.split("-"); const s = D().secs.find(x => x.id === sid);
+ const el = document.getElementById("q-" + id); if (!el) return;
+ const t = document.createElement("div"); t.innerHTML = qHTML(s, s.qs[+i], +i); el.replaceWith(t.firstElementChild); score();
+}
+
+// ---------- events ----------
+document.getElementById("t2").addEventListener("click", () => { st.g = "2"; save(); render(); scrollTo(0, 0); });
+document.getElementById("t6").addEventListener("click", () => { st.g = "6"; save(); render(); scrollTo(0, 0); });
+document.getElementById("ta").addEventListener("click", () => { st.g = "a"; save(); render(); scrollTo(0, 0); });
+let armed = false;
+document.getElementById("reset").addEventListener("click", e => {
+ if (!armed) { armed = true; e.target.textContent = "정말 지울까요?"; setTimeout(() => { armed = false; e.target.textContent = "처음부터"; }, 3000); return; }
+ armed = false; e.target.textContent = "처음부터";
+ Object.keys(st.a).filter(k => k.startsWith(st.g + ":")).forEach(k => delete st.a[k]); save(); render();
+});
+document.getElementById("main").addEventListener("click", e => {
+ const b = e.target.closest("button"); if (!b) return;
+ const ds = b.dataset;
+ if (ds.say) return speak(ds.say);
+ if (ds.tm) { const t = timers[ds.tm]; if (t.run) { clearInterval(t.h); t.run = false; } else { t.run = true; t.h = setInterval(() => tick(ds.tm), 1000); } return render(); }
+ if (ds.tmr) { const t = timers[ds.tmr]; clearInterval(t.h); t.run = false; t.left = 2400; return render(); }
+ if (ds.sp || ds.sps) {
+  const id = ds.sp || ds.sps, q = findQ(id), inp = document.getElementById("in-" + id), v = inp ? inp.value : "";
+  if (ds.sps) { setAns(id, { v, checked: true, ok: false, shown: true }); speak(q.w); return rerenderQ(id); }
+  if (!v.trim()) { inp.focus(); return; }
+  setAns(id, { v, checked: true, ok: norm(v) === norm(q.w) }); return rerenderQ(id);
+ }
+ if (ds.ko) { const p = document.getElementById("ko-" + ds.ko); p.hidden = !p.hidden; b.textContent = p.hidden ? "우리말 뜻 보기" : "우리말 뜻 숨기기"; return; }
+ if (ds.mc) { setAns(ds.mc, +ds.k); const q = findQ(ds.mc); if (+ds.k === q.a) speak(q.sum ? q.o[q.a] : q.q.replace("___", q.o[q.a])); return rerenderQ(ds.mc); }
+ if (ds.fi || ds.show) {
+  const id = ds.fi || ds.show, q = findQ(id), inp = document.getElementById("in-" + id), v = inp ? inp.value : "";
+  if (ds.show) { setAns(id, { v, checked: true, ok: false, shown: true }); return rerenderQ(id); }
+  if (!v.trim()) { inp.focus(); return; }
+  const ok = q.a.some(x => norm(x) === norm(v));
+  setAns(id, { v, checked: true, ok }); if (ok && q.wide) speak(v);
+  return rerenderQ(id);
+ }
+ if (ds.sc) { const a = ans(ds.sc) || { b: [] }; a.b = (a.b || []).concat(ds.w); a.checked = false; setAns(ds.sc, a); return rerenderQ(ds.sc); }
+ if (ds.scr) { setAns(ds.scr, { b: [] }); return rerenderQ(ds.scr); }
+ if (ds.scc) { const q = findQ(ds.scc), a = ans(ds.scc); a.checked = true; a.ok = norm(a.b.join(" ")) === norm(q.a); setAns(ds.scc, a); if (a.ok) speak(q.a); return rerenderQ(ds.scc); }
+ if (ds.chip) { const t = document.getElementById("in-" + ds.chip); t.value = ds.v; setAns(ds.chip, { v: ds.v }); speak(ds.v); return; }
+ if (ds.sayin) { const t = document.getElementById("in-" + ds.sayin); if (t && t.value.trim()) speak(t.value); return; }
+ if (ds.wr) {
+  const q = findQ(ds.wr), v = document.getElementById("in-" + ds.wr).value.trim();
+  if (!v) return;
+  const hasK = /[가-힣]/.test(v);
+  let ok = !hasK && q.need.test(v) && (!q.need2 || q.need2.test(v));
+  let msg;
+  if (hasK) msg = "영어로 써 보세요.";
+  else if (!ok) msg = q.needMsg || "조건에 맞는 말을 넣어 써 보세요.";
+  else {
+   const tips = [];
+   if (!/^[A-Z]/.test(v)) tips.push("문장 첫 글자는 대문자로!");
+   if (!/[.?!]$/.test(v)) tips.push("끝에 마침표(.)나 물음표(?)를 찍어요.");
+   msg = "잘했어요! 조건을 지켰어요." + (tips.length ? " " + tips.join(" ") : "");
+  }
+  setAns(ds.wr, { v, fb: { ok, msg } }); return rerenderQ(ds.wr);
+ }
+});
+document.getElementById("main").addEventListener("input", e => {
+ const t = e.target; if (!t.id || !t.id.startsWith("in-")) return;
+ const id = t.id.slice(3), a = ans(id) || {}; a.v = t.value; setAns(id, a);
+});
+document.getElementById("main").addEventListener("keydown", e => {
+ if (e.key === "Enter" && e.target.matches("input.f")) { const b = e.target.parentNode.querySelector("[data-fi],[data-sp]"); if (b) b.click(); }
+});
+function start(data) { if (data && data.a) st = data; const h = location.hash.slice(1); const lock = /^only-([26a])$/.exec(h); if (lock) { st.g = lock[1]; ["t2", "t6", "ta"].forEach(id => { if (id !== "t" + lock[1]) document.getElementById(id).hidden = true; }); } else if (/^[26a]-/.test(h)) st.g = h[0]; render(); if (h && !lock) { const el = document.getElementById(h); if (el) el.scrollIntoView(); } }
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+}
+</script>
+</body>
+</html>
